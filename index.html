@@ -147,6 +147,15 @@ body{position:fixed;inset:0;width:100%;height:var(--vh,100%);overflow:hidden;tou
 .modal.on{display:flex}
 .card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--gold2);border-radius:16px;padding:20px;animation:pop .2s ease-out;max-height:90%;overflow-y:auto}
 @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+#macv{position:fixed;inset:0;z-index:28;background:#07090a;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 10px);color:#f1ece2}
+#macv.on{display:flex}.mvTop{display:flex;align-items:center;gap:8px}.mvT{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;column-gap:7px;align-items:center}.mvT i{width:12px;height:22px;border-radius:3px;grid-row:1/3;border:1px solid #fff3}.mvT b{font-family:var(--cond);font-size:22px;letter-spacing:.04em;line-height:1}.mvT small{font-size:11px;color:#b9b0a2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mvT.r{grid-template-columns:1fr auto;text-align:right}.mvT.r i{grid-column:2;grid-row:1/3}.mvT.r b,.mvT.r small{grid-column:1}
+.mvS{text-align:center;flex:none}.mvS span{display:block;font-family:var(--cond);font-size:34px;font-weight:800;line-height:1;min-width:92px}.mvS em{font-style:normal;font-family:var(--cond);font-size:14px;color:#ffd23f}
+.mvPos{display:flex;align-items:center;gap:8px;margin:6px 0 6px;font-family:var(--cond);font-size:13px;color:#b9b0a2}.mvPos div{flex:1;height:5px;border-radius:3px;background:#f4f1ea33;overflow:hidden}.mvPos i{display:block;height:100%;width:50%;transition:width .4s}
+.mvCv{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.mvCv canvas{border-radius:10px;display:block}
+.mvStat{display:flex;justify-content:space-between;font-family:var(--cond);font-size:13px;color:#b9b0a2;margin:5px 2px 2px}.mvStat span{color:#f1ece2;font-weight:700}.mvStat em{font-style:normal}
+#mvFeed{list-style:none;margin:2px 0 6px;padding:0;height:74px;overflow:hidden}#mvFeed li{font-size:12.5px;line-height:1.35;padding:1px 0;color:#cfc6b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mvFeed li:first-child{color:#fff;font-size:13.5px}#mvFeed li span{display:inline-block;min-width:38px;color:#ffd23f;font-family:var(--cond)}#mvFeed li.k-goal.me{color:#4ade80;font-weight:700}#mvFeed li.k-goal.op{color:#f87171;font-weight:700}
+.mvCtl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mvCtl button{padding:10px 4px;border-radius:10px;border:1px solid #ffffff22;background:#161a1b;color:#f1ece2;font-family:var(--cond);font-size:15px;font-weight:700;letter-spacing:.03em}.mvCtl button.on{border-color:#ffd23f;color:#ffd23f}.mvCtl button.go{grid-column:1/4;background:var(--gold);color:#1b1406;border-color:var(--gold);padding:14px;font-size:17px}.mvCtl button:active{filter:brightness(1.4)}
+
 .modal.on{animation:mfade .2s ease-out}@keyframes mfade{from{background:#0000}to{background:#000c}}
 .card.popA{animation:popIn .38s cubic-bezier(.2,.9,.3,1.15) both}
 @keyframes popIn{0%{transform:scale(.58) translateY(28px);opacity:0}55%{transform:scale(1.04);opacity:1}78%{transform:scale(.988)}100%{transform:none;opacity:1}}
@@ -411,7 +420,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.07-1245';
+const APPV='2026.12.07-1400';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -816,7 +825,7 @@ window.addEventListener('click',()=>{const F=FBS;FBS=null;if(!F)return;try{if(!S
   const ev=fbMake(F.s,{title:b?b.textContent.trim():'',ic:ih,label:el.dataset.l?'Keyif':el.dataset.meet?'Sohbet':'Nasıl geçti',kind:el.dataset.l||el.dataset.meet?'life':'act',pr:el.classList.contains('pr')});if(ev){if(Q.length){Q.unshift(ev);showEv()}else queue(ev)}}catch(err){}});
 $('mcard').addEventListener('click',e=>{
   const b=e.target.closest('.ch');if(!b||b.disabled)return;if(!Q.length){$('modal').classList.remove('on');return}
-  const ev=Q.shift();const _x=ev.choices[+b.dataset.i],_s=ev._fb||!S||!S.alive?null:fbSnap();_x.fn();
+  const ev=Q.shift();const _x=ev.choices[+b.dataset.i],_s=ev._fb||ev.nofb||!S||!S.alive?null:fbSnap();_x.fn();
   try{if(_s&&S.alive&&!$('mg').classList.contains('on')){const f=fbMake(_s,{title:_x.t,over:ev.title,back:ev.back,kind:'ev',pr:!!(_x.pr||ev.prem)});if(f)Q.unshift(f)}}catch(e){}
   afterChange();
   if(!S.alive){Q.length=0;$('modal').classList.remove('on');return}
@@ -2481,7 +2490,7 @@ function mgShoot(cb,o){o=o||{};const p=o.p===undefined?.5:o.p;let box=$('ctBox')
   box.classList.add('on');ctSes(true);const fxl=$('ctFx'),pe=$('ctP');
   const sw=ph*170/150,AL=(al>=2?[{x:W-pw*.55,y:yMin+2,f:700,id:'ctA1'},{x:W-pw*.55,y:yMax,f:1300,id:'ctA2'}]:al===1?[{x:W-pw*.55,y:(yMin+yMax)/2,f:900,id:'ctA1'}]:[]),aw=ph*.75*150/112;['ctA1','ctA2'].forEach(id=>{if(!AL.some(a=>a.id===id)){const e=$(id);if(e)e.remove()}});
   const st={hp:HP,kill:0,over:0,raf:0,iv:0,t:0,py:(yMin+yMax)/2,px:W-pw*1.5,en:[],bl:[],pf:0,sp:400,inv:0,spawned:0,last:0};CT=st;
-  const hud=()=>{$('ctHp').textContent='🧍'.repeat(Math.max(0,st.hp));$('ctLeft').textContent=`💀 ${st.kill}/${N}`};
+  const hud=()=>{if(!$('ctHp')||!$('ctLeft'))return;$('ctHp').textContent='🧍'.repeat(Math.max(0,st.hp));$('ctLeft').textContent=`💀 ${st.kill}/${N}`};
   const mk=(cls,html)=>{const e=document.createElement(html||'i');e.className=cls;fxl.appendChild(e);return e};
   const place=(e,x,y)=>{e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`};
   const end=ok=>{if(st.over)return;st.over=1;ctSes(false);if(!ok&&st.hp<=0){pe.src='img/cs_pd0.webp';pe.style.height='auto';pe.style.width=(ph*1.05)+'px';pe.style.opacity=1;place(pe,st.px-ph*.5,st.py-ph*.55)}cancelAnimationFrame(st.raf);clearInterval(st.iv);$('ctMsg').innerHTML=ok?'<b style="color:var(--good)">Sokak temizlendi!</b>':st.hp<=0?'<b style="color:var(--blood)">Vuruldun.</b>':'<b style="color:var(--blood)">Geri çekildin.</b>';setTimeout(()=>{box.classList.remove('on');box.innerHTML='';box.onpointerdown=box.onpointermove=null;CT=null;cb(ok,!ok&&st.hp>0?'run':undefined)},ok?1100:900)};
@@ -2544,7 +2553,7 @@ function mgFight(cb,opp,hard){let box=$('ctBox');if(!box){box=document.createEle
   const place=(o,x,y,dy)=>{o.el.style.transform=`translate(${(x-sw/2).toFixed(1)}px,${(y-sh*272/280+(dy||0)).toFixed(1)}px)`;o.el.style.zIndex=Math.round(y)};
   const P=mk('p');if(BX&&S.box&&S.box.look){const L=S.box.look;P.ov=[];[['g','bx_pg'],['s','bx_ps']].forEach(([k,pre])=>{if(L[k]){const im=document.createElement('img');im.draggable=false;im.alt='';im.style.cssText='position:absolute;left:0;top:0';P.el.appendChild(im);P.ov.push([im,pre+'_'+L[k]])}})}fr(P,'i');
   const st={hp:HP,kill:0,over:0,raf:0,t:0,last:0,en:[],sp:500,spawned:0,lock:0,pf:0,ps:0,ph_:0,phs:0,alt:0,shake:0};CT=st;
-  const hud=()=>{$('ctHp').textContent='❤️'.repeat(Math.max(0,st.hp))||'💔';if(D){const e=st.en[0];$('ctLeft').innerHTML=`<i class="kgBar"><u style="width:${e?Math.max(0,Math.round(e.hp/DHP*100)):100}%"></u></i>`}else $('ctLeft').textContent=`👊 ${st.kill}/${N}`};
+  const hud=()=>{if(!$('ctHp')||!$('ctLeft'))return;$('ctHp').textContent='❤️'.repeat(Math.max(0,st.hp))||'💔';if(D){const e=st.en[0];$('ctLeft').innerHTML=`<i class="kgBar"><u style="width:${e?Math.max(0,Math.round(e.hp/DHP*100)):100}%"></u></i>`}else $('ctLeft').textContent=`👊 ${st.kill}/${N}`};
   const pop=(x,y,cls,txt)=>{const e=document.createElement('i');e.className=cls;if(txt)e.textContent=txt;e.style.left=x+'px';e.style.top=y+'px';e.style.zIndex=2000;fxl.appendChild(e);setTimeout(()=>e.remove(),420)};
   const end=ok=>{if(st.over)return;st.over=1;cancelAnimationFrame(st.raf);if(!ok&&st.hp<=0){fr(P,'d');place(P,cx,gy)}else fr(P,BX&&ok?(O.belt?'vb':'v'):'i');
     $('ctMsg').innerHTML=ok?(BX?'<b style="color:var(--good)">Nakavt! Hakem elini kaldırdı.</b>':'<b style="color:var(--good)">Hepsini yere serdin!</b>'):st.hp<=0?'<b style="color:var(--blood)">Yere serildin.</b>':'<b style="color:var(--blood)">Geri çekildin.</b>';
@@ -2596,7 +2605,7 @@ function mgChase(cb,o){o=o||{};let box=$('ctBox');if(!box){box=document.createEl
   box.classList.add('on');ctSes(true,'kv_ses');for(let i=0;i<12;i++)new Image().src=`img/kv_t${i}.webp`;
   const fxl=$('ctFx'),pe=$('ctP'),road=$('kvRoad');const ph=cw*2.05,py=H-ph-H*.09;
   const st={hp:3+(S.premium?1:0),over:0,raf:0,iv:0,t:0,px:LN[1],tr:[],sp:.5,inv:0,last:0,off:0};CT=st;
-  const hud=()=>{$('ctHp').textContent='❤️'.repeat(Math.max(0,st.hp));$('ctLeft').textContent=`⏱ ${Math.max(0,DUR-st.t).toFixed(1)}`};
+  const hud=()=>{if(!$('ctHp')||!$('ctLeft'))return;$('ctHp').textContent='❤️'.repeat(Math.max(0,st.hp));$('ctLeft').textContent=`⏱ ${Math.max(0,DUR-st.t).toFixed(1)}`};
   const end=ok=>{if(st.over)return;st.over=1;ctSes(false);cancelAnimationFrame(st.raf);$('ctMsg').innerHTML=ok?'<b style="color:var(--good)">Polisi ektin!</b>':'<b style="color:var(--blood)">Yakalandın.</b>';setTimeout(()=>{box.classList.remove('on');box.innerHTML='';box.onpointerdown=box.onpointermove=box.onpointerup=box.onpointercancel=null;CT=null;cb(ok)},900)};
   const step=ts=>{if(st.over)return;const dt=Math.min(.05,st.last?(ts-st.last)/1000:.016);st.last=ts;st.t+=dt;const v=(H*.95)*(1+st.t*.045);
     if(st.kd){const d=(st.kd.r?1:0)-(st.kd.l?1:0);if(d)st.px=Math.max(xMin,Math.min(xMax,st.px+d*(xMax-xMin)*1.5*dt))}
@@ -6351,16 +6360,16 @@ function yNew(n){if(!pay(M(3e6)))return;S.yap={name:n,cash:0,rep:30,projects:[],
 ACT.ynew=()=>{closeSheet();YD={};yw1()};
 function yw1(){queue({back:'yapim',title:'🎬 Yeni proje · 1/7 Tür',text:'Ne çekiyoruz?',choices:[...Object.entries(YTYPE).map(([k,t])=>({t:`${t[0]} ${t[1]}`,sub:t[4],fn:()=>{YD.type=k;setTimeout(yw2,40)}})),{t:'Vazgeç',fn:()=>{YD=null}}]})}
 function yw2(){const tr=yTrend();queue({back:'yapim',title:'🎬 2/7 Konu',text:`Bu yılın trendi: <b>${tr}</b> (izleyici %30 daha fazla ilgi gösterir).`,choices:[...YGEN.map(g=>({t:g+(g===tr?' 📈':''),fn:()=>{YD.gen=g;setTimeout(yw3,40)}})),{t:'Geri',fn:()=>setTimeout(yw1,40)}]})}
-function yw3(){const sug=[...pick([['Kara','Son','Kayıp','Gece','Derin','Sessiz','Kırık','Yalan']]),''].slice(0,0);const ideas={Aksiyon:['Son Kurşun','Gece Operasyonu','Kurt Kapanı'],Dram:['Kırık Aynalar','Yarım Kalan','Sessiz Ev'],Komedi:['Aile Arasında Kaos','Komşu Kavgası','Düğün Telaşı'],Gerilim:['Karanlık Oda','Kayıp Saatler','İz'],Romantik:['Boğaz’da Bir Yaz','Kalbimdeki Yabancı','Son Mektup'],Tarihi:['Saray Kapısı','Fetih Gecesi','Son Sultan'],Suç:['Derin Sular','Kanlı Liman','Sessiz Baba'],Aile:['Bizim Mahalle','Konak','Üç Kuşak']}[YD.gen];
+function yw3(){if(typeof YD==='undefined'||!YD||!YD.type)return;const sug=[...pick([['Kara','Son','Kayıp','Gece','Derin','Sessiz','Kırık','Yalan']]),''].slice(0,0);const ideas={Aksiyon:['Son Kurşun','Gece Operasyonu','Kurt Kapanı'],Dram:['Kırık Aynalar','Yarım Kalan','Sessiz Ev'],Komedi:['Aile Arasında Kaos','Komşu Kavgası','Düğün Telaşı'],Gerilim:['Karanlık Oda','Kayıp Saatler','İz'],Romantik:['Boğaz’da Bir Yaz','Kalbimdeki Yabancı','Son Mektup'],Tarihi:['Saray Kapısı','Fetih Gecesi','Son Sultan'],Suç:['Derin Sular','Kanlı Liman','Sessiz Baba'],Aile:['Bizim Mahalle','Konak','Üç Kuşak']}[YD.gen];
   queue({back:'yapim',title:'🎬 3/7 İsim',text:'Projenin adını yaz ya da birini seç.'+NAMEBOX('Örn. Kara Gece'),choices:[{t:'✍️ Yazdığım isim',sub:'Kutuya yazıp dokun',fn:()=>{YD.title=typedName()||ideas[0];setTimeout(yw4,40)}},...ideas.map(n=>({t:n,fn:()=>{YD.title=n;setTimeout(yw4,40)}})),{t:'Geri',fn:()=>setTimeout(yw2,40)}]})}
-function yw4(){queue({back:'yapim',title:'🎬 4/7 Afiş',text:`<b>${YD.title}</b> için afiş tasarımını seç.<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px">${YPOST.map((p,i)=>posterHTML(i,YD.title,66)).join('')}</div>`,choices:[...YPOST.map((p,i)=>({t:`${yIco(i,30)}&nbsp; ${YPN[i]}`,sub:`Afiş ${i+1}`,fn:()=>{YD.post=i;setTimeout(yw5,40)}})),{t:'Geri',fn:()=>setTimeout(yw3,40)}]})}
-function yw5(){if(!YD.pool)YD.pool={yaz:yTalent('yaz',3),yon:yTalent('yon',3),erkek:yTalent('erkek',3),kadin:yTalent('kadin',3)};const step=YD.yaz?YD.yon?YD.er?YD.ka?null:'kadin':'erkek':'yon':'yaz';if(!step)return setTimeout(yw6,40);
+function yw4(){if(typeof YD==='undefined'||!YD||!YD.type)return;queue({back:'yapim',title:'🎬 4/7 Afiş',text:`<b>${YD.title}</b> için afiş tasarımını seç.<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px">${YPOST.map((p,i)=>posterHTML(i,YD.title,66)).join('')}</div>`,choices:[...YPOST.map((p,i)=>({t:`${yIco(i,30)}&nbsp; ${YPN[i]}`,sub:`Afiş ${i+1}`,fn:()=>{YD.post=i;setTimeout(yw5,40)}})),{t:'Geri',fn:()=>setTimeout(yw3,40)}]})}
+function yw5(){if(typeof YD==='undefined'||!YD||!YD.type)return;if(!YD.pool)YD.pool={yaz:yTalent('yaz',3),yon:yTalent('yon',3),erkek:yTalent('erkek',3),kadin:yTalent('kadin',3)};const step=YD.yaz?YD.yon?YD.er?YD.ka?null:'kadin':'erkek':'yon':'yaz';if(!step)return setTimeout(yw6,40);
   const lab={yaz:'Senarist',yon:'Yönetmen',erkek:'Başrol (erkek)',kadin:'Başrol (kadın)'}[step];
   queue({back:'yapim',title:`🎬 5/7 Ekip · ${lab}`,text:`Yetenek kaliteyi, ün izleyici ilgisini artırır. İkisi de yüksek olan pahalıdır.${YD.type==='bel'&&step!=='yaz'&&step!=='yon'?' Belgeselde oyuncu gerekmez.':YD.pool[step].map(x=>yCard(x,lab)).join('')}`,choices:[...(YD.type==='bel'&&(step==='erkek'||step==='kadin')?[{t:'Oyuncu yok (anlatıcı)',fn:()=>{YD[step==='erkek'?'er':'ka']={n:'—',q:50,yt:50,un:50,fee:0};setTimeout(yw5,40)}}]:YD.pool[step].map(x=>({t:x.n,sub:`Yetenek %${x.yt} · Ün %${x.un} · ${fmtS(x.fee)}`,fn:()=>{YD[{yaz:'yaz',yon:'yon',erkek:'er',kadin:'ka'}[step]]=x;setTimeout(yw5,40)}}))),{t:'Geri',fn:()=>{YD.yaz=YD.yon=YD.er=YD.ka=null;setTimeout(yw4,40)}}]})}
-function yw6(){const T=YTYPE[YD.type];queue({back:'yapim',title:'🎬 6/7 Bütçe ve çekim yeri',text:'Bütçe görüntü kalitesini, çekim yeri izleyicinin ilgisini belirler.',choices:[...YBUD.map((b,i)=>({t:b,sub:`${YD.type==='tv'?'Sezon başına ':YD.type==='dij'?'8 bölüm ':''}${fmtS(M(T[2][i]))} (oyuncu ve ekip hariç)`,fn:()=>{YD.bud=i;setTimeout(()=>queue({back:'yapim',title:'Çekim yeri',text:'Nerede çekiyoruz?',choices:YLOC.map((l,j)=>({t:l[0],sub:`Maliyet ×${l[1]} · İlgi +${l[2]}`,fn:()=>{YD.loc=j;setTimeout(yw7,40)}}))}),40)}})),{t:'Geri',fn:()=>setTimeout(yw4,40)}]})}
+function yw6(){if(typeof YD==='undefined'||!YD||!YD.type)return;const T=YTYPE[YD.type];queue({back:'yapim',title:'🎬 6/7 Bütçe ve çekim yeri',text:'Bütçe görüntü kalitesini, çekim yeri izleyicinin ilgisini belirler.',choices:[...YBUD.map((b,i)=>({t:b,sub:`${YD.type==='tv'?'Sezon başına ':YD.type==='dij'?'8 bölüm ':''}${fmtS(M(T[2][i]))} (oyuncu ve ekip hariç)`,fn:()=>{YD.bud=i;setTimeout(()=>queue({back:'yapim',title:'Çekim yeri',text:'Nerede çekiyoruz?',choices:YLOC.map((l,j)=>({t:l[0],sub:`Maliyet ×${l[1]} · İlgi +${l[2]}`,fn:()=>{YD.loc=j;setTimeout(yw7,40)}}))}),40)}})),{t:'Geri',fn:()=>setTimeout(yw4,40)}]})}
 function yCost(D){const T=YTYPE[D.type];const c=M(T[2][D.bud])*YLOC[D.loc][1]+D.yaz.fee+D.yon.fee+D.er.fee+D.ka.fee;return Math.round(c*(1-ySk('cfo')/1000))}
 function yQual(D){const T=x=>x.yt===undefined?x.q:x.yt,U=x=>x.un===undefined?x.q:x.un;const st=D.type==='bel'?(T(D.yaz)*.5+T(D.yon)*.5):(T(D.yaz)*.32+T(D.yon)*.28+((T(D.er)+T(D.ka))/2*.5+(U(D.er)+U(D.ka))/2*.5)*.25);return clamp(Math.round(st+D.bud*4+YLOC[D.loc][2]+ySk('cco')/12+R(-8,8)+(T(D.yaz)>80&&T(D.yon)>80?4:0)))}
-function yw7(){const T=YTYPE[YD.type];const cost=yCost(YD);const deal=YD.type==='tv'?pick(YCH):YD.type==='dij'?pick(YPL):null;YD.deal=deal;
+function yw7(){if(typeof YD==='undefined'||!YD||!YD.type)return;const T=YTYPE[YD.type];const cost=yCost(YD);const deal=YD.type==='tv'?pick(YCH):YD.type==='dij'?pick(YPL):null;YD.deal=deal;
   queue({back:'yapim',title:'🎬 7/7 Yeşil ışık',text:`<div style="text-align:center">${posterHTML(YD.post,YD.title,110)}</div><br>${T[0]} ${T[1]} · ${YD.gen}<br>✍️ ${YD.yaz.n} · 🎬 ${YD.yon.n}${YD.type!=='bel'?`<br>⭐ ${YD.er.n} & ${YD.ka.n}`:''}<br>${YBUD[YD.bud]} · ${YLOC[YD.loc][0]}<br>Toplam maliyet <b>${fmt(cost)}</b> · Çekim ${T[3]} çeyrek${deal?`<br>${YD.type==='tv'?'Yayın':'Platform'}: <b>${deal}</b>`:''}<br>%40 şimdi, kalanı çekim boyunca şirket kasasından.`,choices:[
     {t:'🎬 Çekimlere başla',sub:`Peşin ${fmtS(cost*.4)}`,dis:yC()<cost*.4,fn:()=>yStart(cost)},
     {t:'Geri',fn:()=>setTimeout(yw6,40)},{t:'Vazgeç',fn:()=>{YD=null}}]})}
@@ -7472,35 +7481,471 @@ ACT.tak=a=>{const c=S.club;if(!c)return;const T=takEns(c);const [op,...rest]=a.s
 /* --- canlı maç --- */
 const MSC={gol:['{p} ceza sahası dışından vurdu, top ağlarda!','{p} savunmanın arkasına sarktı, kaleciyle karşı karşıya… GOL!','Kornerden gelen topa {p} kafayı vurdu: GOL!','{p} iki kişiyi geçti, plasesini köşeye bıraktı!','Kaleci topu elinden kaçırdı, {p} tamamladı!'],yedi:['{o} hızlı hücumda golü buldu.','Savunma uyudu; {o} boş kaleye attı.','Serbest vuruştan {o} golü attı.','{o} uzaktan çok sert vurdu, kaleci çaresiz.'],kac:['{p} karşı karşıya kaçırdı!','{p}\'in şutu direkten döndü.','{p} kafayı vurdu, top az farkla auta çıktı.'],kurt:['Kalecin {k} harika uzandı, köşeden çıkardı!','{k} birebirde devleşti.','{o} vurdu, {k} iki hamlede kontrol etti.'],sari:['{p} sert girdi, sarı kart gördü.'],bos:['Orta sahada mücadele var, pozisyon çıkmıyor.','Tribünler bir an bile susmuyor.','Oyun durgunlaştı, iki takım da kontrollü.']};
 const msc=(k,d)=>pick(MSC[k]).replace('{p}',d.p||'').replace('{o}',d.o||'').replace('{k}',d.k||'');
+/* ============ Maç motoru (Football Life'tan): güce dayalı, olasılıksal, kuşbakışı izlenir ============ */
+// Mac motoru: gucu oyuncu ozelliklerine dayali, olasiliksal (rastgele) mac simulasyonu.
+// Saha: 105 x 68 m. Ev sahibi yukari (y=0 yonune) hucum eder.
+const FENG = (() => {
+  const L = 105, W = 68;
+  // Ayar sabitleri: sinif farki etkisi (pas, calim, sut) ve sut sikligi
+  const KP = 0.002, KD = 0.004, KX = 0.01, Z1 = 0.18, Z2 = 0.045, Z3 = 0.01, XB = 0.55;
+  const R = { s: 1 };
+  function rnd() { // mulberry32
+    let t = (R.s += 0x6d2b79f5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) * 1.732; // ortalama 0, sapma 1
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  // 4-3-3: x (soldan), d (kendi kalesinden derinlik)
+  const SHAPE = [
+    ['GK', 34, 3], ['DF', 9, 22], ['DF', 26, 17], ['DF', 42, 17], ['DF', 59, 22],
+    ['MF', 20, 40], ['MF', 34, 34], ['MF', 48, 40], ['FW', 12, 62], ['FW', 34, 68], ['FW', 56, 62]
+  ];
+  const FIRST = ['Emre','Kerem','Burak','Mert','Arda','Yusuf','Onur','Can','Baran','Efe','Deniz','Tolga','Serkan','Hakan','Alp','Ozan','Kaan','Batu','Eren','Umut','Selim','Cenk'];
+  const LAST = ['Aydın','Kaya','Demir','Şahin','Çelik','Yıldız','Öztürk','Arslan','Doğan','Koç','Kurt','Polat','Aksoy','Erdem','Tekin','Bulut','Karaca','Duman','Uçar','Sezer','Toprak','Ateş'];
+  const FIRST2 = ['Luca','Mateo','Jonas','Hugo','Nico','Leon','Marco','Theo','Rafa','Elias','Tomas','Iker','Bruno','Pablo','Milan','Noah','Adrien','Lars','Dario','Enzo'];
+  const LAST2 = ['Moreau','Rossi','Keller','Navarro','Brandt','Ferrer','Costa','Lambert','Vogel','Romero','Bianchi','Dupont','Weber','Ortega','Marchetti','Kraus','Silva','Blanc','Hoffmann','Rinaldi'];
+
+  function makeTeam(name, short, strength, foreign) {
+    const used = new Set();
+    const nm = () => { let n; do { n = foreign ? pick(FIRST2) + ' ' + pick(LAST2) : pick(FIRST) + ' ' + pick(LAST); } while (used.has(n)); used.add(n); return n; };
+    const base = 4 + strength / 7.5; // 50 -> 10.7, 90 -> 16
+    const a = (bonus = 0) => clamp(Math.round(base + bonus + (rnd() - 0.5) * 5), 3, 20);
+    const nums = [1, 2, 4, 5, 3, 8, 6, 10, 7, 9, 11];
+    const players = SHAPE.map(([pos, bx, bd], i) => {
+      const fw = pos === 'FW', mf = pos === 'MF', df = pos === 'DF';
+      return {
+        name: nm(), num: nums[i], pos, bx, bd,
+        pas: a(mf ? 1.5 : fw ? 0 : df ? -1 : -3),
+        sut: a(fw ? 2 : mf ? 0 : -4),
+        dri: a(fw ? 2 : mf ? 1 : -2),
+        def: a(df ? 2 : mf ? 0 : -4),
+        hiz: a(fw ? 1 : df ? 0 : 0),
+        gk: pos === 'GK' ? a(1) : 1,
+        sta: a(0),
+        cons: 6 + Math.floor(rnd() * 13), form: 1, // tutarlilik (gizli) ve gunun formu
+        yellow: 0, off: false, goals: 0, shots: 0
+      };
+    });
+    return { name, short, strength, players };
+  }
+
+  // Oyundan gelen gerçek ilk 11 (sıra: KL, 4 DF, 3 OS, 3 FV). fe: oyuncunun oyundaki formu (-0.06..0.06)
+  function hazirTakim(t) {
+    const nums = [1, 2, 4, 5, 3, 8, 6, 10, 7, 9, 11];
+    return { name: t.name, short: t.short, strength: t.strength, players: t.players.map(hazirP) };
+  }
+  // Tek oyuncu (Derin Dünya: mevki ve yer dizilişten gelir; oyuncu değişikliğinde de kullanılır)
+  function hazirP(p, i) {
+    const nums = [1, 2, 4, 5, 3, 8, 6, 10, 7, 9, 11];
+    return ({
+      id: p.id, name: p.ad, num: p.num != null ? p.num : nums[i], pos: p.pos || SHAPE[i][0], bx: p.bx != null ? p.bx : SHAPE[i][1], bd: p.bd != null ? p.bd : SHAPE[i][2], t0: p.t0 || 0,
+      pas: p.oz.pas, sut: p.oz.sut, dri: p.oz.dri, def: p.oz.def, hiz: p.oz.hiz, gk: p.oz.gk, sta: p.oz.sta * (0.7 + 0.3 * (p.kondisyon != null ? p.kondisyon : 100) / 100),
+      cons: p.cons, fe: p.form || 0, form: 1, yellow: 0, off: false, goals: 0, shots: 0, assists: 0 });
+  }
+  // Maç günü hazırlığı (tasarim/mac-gunu-hazirligi.md). Sınırlar: takım ±0,02 form (= ±2 HP), oyuncu ±0,04.
+  // Giriş: opts.hz = [ev, dep] (takım), opts.oyuncuHz = { oyuncuId: hz } (oyundan gelen oyuncular). rnd() çağırmaz;
+  // hazırlık 0 iken maç eskisiyle birebir aynıdır (x + 0 === x). Burak sınırı değiştirirse yalnız HZ.takim değişir.
+  const HZ = { takim: 0.02, oyuncu: 0.04 };
+  const hzTakim = (o, ti) => clamp((o && o.hz && o.hz[ti]) || 0, -HZ.takim, HZ.takim);
+  const hzOyuncu = (o, p) => clamp((o && o.oyuncuHz && p.id != null && o.oyuncuHz[p.id]) || 0, -HZ.oyuncu, HZ.oyuncu);
+  function createMatch(home, away, seed, opts) {
+    R.s = seed >>> 0 || 1;
+    const teams = [home.players ? hazirTakim(home) : makeTeam(home.name, home.short, home.strength, false), away.players ? hazirTakim(away) : makeTeam(away.name, away.short, away.strength, false)];
+    // Gunun formu: takimin o gunku havasi + oyuncunun kendi gunu (tutarsiz oyuncuda oynaklik buyuk)
+    teams.forEach((tm, ti) => {
+      tm.day = gauss() * 0.03 + hzTakim(opts, ti);
+      tm.players.forEach(p => { p.form = clamp(1 + tm.day + (p.fe || 0) + hzOyuncu(opts, p) + gauss() * 0.045 * (1.4 - p.cons / 20), 0.82, 1.18); });
+      tm.form = tm.players.reduce((s, p) => s + p.form, 0) / 11 - 1;
+    });
+    // Sinif farki: takimlarin genel kalite farki buyudukce etkisi katlanarak artar (yakin guclerde neredeyse sifir)
+    const qual = tm => { const o = tm.players.filter(p => p.pos !== 'GK'); return o.reduce((s, p) => s + (p.pas + p.dri + p.def + p.sut + p.hiz) / 5 * p.form, 0) / o.length; };
+    const gq = qual(teams[0]) - qual(teams[1]);
+    const e0 = clamp(gq * Math.abs(gq), -12, 12);
+    return {
+      edge: [e0, -e0], teams, ha: opts && opts.neutral ? 0 : 1, t: 0, half: 1, extra: [60 + Math.floor(rnd() * 180), 120 + Math.floor(rnd() * 240)],
+      poss: 0, carrier: 9, bx: 34, bd: 52.5, over: false,
+      score: [0, 0], st: [stats(), stats()], possTime: [0, 0], events: [], momentum: 0
+    };
+  }
+  const stats = () => ({ shots: 0, onT: 0, xg: 0, corners: 0, fouls: 0, yellow: 0, red: 0, passes: 0, passOk: 0 });
+
+  const minute = m => Math.floor(m.t / 60);
+  const minLabel = m => {
+    const s = m.t, limit = m.half === 1 ? 2700 : 5400;
+    if (s >= limit) return (m.half === 1 ? 45 : 90) + '+' + (Math.floor((s - limit) / 60) + 1) + "'";
+    return (Math.floor(s / 60) + 1) + "'";
+  };
+  // oyuncunun yorgunluk etkili degeri
+  function v(m, p, k) {
+    const fat = 1 - (Math.max(0, m.t - (p.t0 || 0)) / 5400) * 0.14 * (1.2 - p.sta / 20);
+    return p[k] * fat * (p.form || 1);
+  }
+  const active = team => team.players.filter(p => !p.off);
+
+  // Takim T icin top derinligi (T'nin kendi kalesinden)
+  const depthFor = (m, T) => (T === m.poss ? m.bd : L - m.bd);
+  const absY = (T, d) => (T === 0 ? L - d : d);
+
+  // Tum oyuncularin anlik konumu (cizim ve karar icin)
+  function layout(m) {
+    const out = [[], []];
+    for (let T = 0; T < 2; T++) {
+      const bD = depthFor(m, T), has = T === m.poss;
+      const tm = m.teams[T];
+      const missing = 11 - active(tm).length;
+      tm.players.forEach((p, i) => {
+        if (p.off) { out[T][i] = null; return; }
+        let d, x;
+        if (p.pos === 'GK') {
+          d = clamp(2 + (has ? bD * 0.14 : Math.max(0, 30 - bD) * -0.05 + 3), 1.5, 18);
+          x = 34 + (m.bx - 34) * 0.15;
+        } else {
+          const shift = has ? (bD - 38) * 0.55 : (bD - 58) * 0.42;
+          d = p.bd + shift - (has ? 0 : missing * 1.5);
+          const lim = { DF: [5, 62], MF: [12, 84], FW: [22, 96] }[p.pos];
+          d = clamp(d, lim[0], lim[1]);
+          x = clamp(p.bx + (m.bx - 34) * 0.32, 3, 65);
+        }
+        out[T][i] = { x, d, y: absY(T, d) };
+      });
+    }
+    return out;
+  }
+
+  function nearOpp(m, lay, x, d, n) {
+    const O = 1 - m.poss, y = absY(m.poss, d);
+    return m.teams[O].players
+      .map((p, i) => ({ p, i, q: lay[O][i] }))
+      .filter(o => o.q && o.p.pos !== 'GK')
+      .map(o => ({ ...o, dist: Math.hypot(o.q.x - x, o.q.y - y) }))
+      .sort((a, b) => a.dist - b.dist).slice(0, n);
+  }
+  function pressure(m, lay, x, d) {
+    const near = nearOpp(m, lay, x, d, 3);
+    let s = 0, w = 0;
+    near.forEach(o => { const k = 1 / (1 + o.dist / 8); s += k * (v(m, o.p, 'def') * 0.7 + v(m, o.p, 'hiz') * 0.3); w += k; });
+    return { r: w ? s / w : 8, crowd: near.filter(o => o.dist < 9).length, near };
+  }
+
+  function ev(m, kind, text, team) { const e = { min: minLabel(m), kind, text, team }; m.events.push(e); return e; }
+  const TN = (m, T) => m.teams[T].short;
+
+  function turnover(m, lay, x, d) {
+    // top rakibe gecer; rakibin en yakin oyuncusu alir
+    const near = nearOpp(m, lay, x, d, 1)[0];
+    m.poss = 1 - m.poss; m.bd = L - d; m.bx = x; m.lastPass = null;
+    m.carrier = near ? near.i : 6; m.momentum = 0;
+  }
+
+  function restart(m, T, d, x, carrierPos) {
+    m.poss = T; m.bd = d; m.bx = x;
+    const c = m.teams[T].players.findIndex(p => p.pos === carrierPos && !p.off);
+    m.carrier = c < 0 ? 0 : c; m.momentum = 0;
+  }
+
+  // Bir aksiyon uret ve uygula. Animasyon bilgisi dondurur.
+  function step(m) {
+    if (m.over) return null;
+    const lay = layout(m);
+    const T = m.poss, O = 1 - T, tm = m.teams[T];
+    let c = tm.players[m.carrier];
+    if (!c || c.off) { m.carrier = tm.players.findIndex(p => !p.off && p.pos === 'MF'); c = tm.players[m.carrier]; }
+    const home = (T === 0 ? 1 : -1) * m.ha;
+    const ed = m.edge[T];
+    const fromX = m.bx, fromY = absY(T, m.bd);
+    const out = { t0: m.t, half: m.half, type: 'pass', team: T, fromX, fromY, toX: fromX, toY: fromY, loft: 0, events: [] };
+    const d = m.bd, x = m.bx;
+    const goalDist = Math.hypot(34 - x, L - d);
+    const pr = pressure(m, lay, x, d);
+    let dt = 3;
+    let roll = rnd();
+    const zoneShoot = (goalDist < 17 ? Z1 : goalDist < 26 ? Z2 : goalDist < 32 ? Z3 : 0) * ((m.zs && m.zs[T]) || 1);
+
+    if (c.pos !== 'GK' && roll < zoneShoot) {
+      // SUT (forvetin pası bırakıp ikinci adama şut fırsatı vermesi: goller tek oyuncuda toplanmasın)
+      if (c.pos === 'FW' && rnd() < 0.32) {
+        const alt = tm.players.map((p, i) => [p, i]).filter(([p]) => !p.off && p !== c && (p.pos === 'FW' || p.pos === 'MF'));
+        if (alt.length) { const [p, i] = pick(alt); m.lastPass = [T, m.carrier, m.t]; c = p; m.carrier = i; }
+      }
+      out.type = 'shot';
+      const st = m.st[T]; st.shots++; c.shots++;
+      const gk = m.teams[O].players.find(p => p.pos === 'GK' && !p.off) || { gk: 5, sta: 10, form: 1, name: 'kaleci' };
+      const angle = Math.abs(34 - x) / 34;
+      let xg = clamp(XB * Math.exp(-goalDist / 8.5) * (1 - angle * 0.5), 0.02, 0.6);
+      xg *= clamp(1 + (v(m, c, 'sut') - 13) * 0.03 - pr.crowd * 0.09, 0.4, 1.5);
+      xg *= clamp(1 - (v(m, gk, 'gk') - 13) * 0.02, 0.7, 1.3);
+      xg *= clamp(1 + ed * KX, 0.6, 1.5);
+      st.xg += xg;
+      const onTp = clamp(0.34 + (v(m, c, 'sut') - 10) * 0.018, 0.2, 0.6);
+      const r2 = rnd();
+      out.toX = 34 + (rnd() - 0.5) * 7; out.toY = T === 0 ? -0.5 : L + 0.5; out.loft = 0.3;
+      dt = 3 + rnd() * 2;
+      if (r2 < xg) {
+        st.onT++; m.score[T]++; c.goals++;
+        const lp = m.lastPass, asist = lp && lp[0] === T && m.t - lp[2] < 25 && tm.players[lp[1]] !== c ? tm.players[lp[1]] : null;
+        if (asist) asist.assists = (asist.assists || 0) + 1;
+        out.type = 'goal'; out.scorer = c; out.assist = asist;
+        out.events.push(ev(m, 'goal', `GOL! ${c.name} (${TN(m, T)}) ağları sarstı. ${m.score[0]}-${m.score[1]}`, T));
+        m.t += dt; dt = 0;
+        m.t += 50 + rnd() * 40;
+        restart(m, O, 52.5, 34, 'FW');
+      } else if (r2 < xg + (onTp - xg * 0.5) * 0.6) {
+        st.onT++;
+        out.toX = 34 + (rnd() - 0.5) * 5; out.toY = T === 0 ? 2 : L - 2;
+        const big = xg > 0.25;
+        if (big || rnd() < 0.35) out.events.push(ev(m, 'save', `${c.name} ${big ? 'net pozisyonda vurdu,' : 'çaprazdan denedi,'} ${gk.name} kurtardı.`, T));
+        m.t += dt; dt = 0;
+        if (rnd() < 0.32) {
+          st.corners++;
+          m.t += 25;
+          corner(m, T, out);
+        } else restart(m, O, 3, 34, 'GK');
+      } else {
+        if (xg > 0.25) out.events.push(ev(m, 'miss', `${c.name} büyük fırsatı kaçırdı!`, T));
+        out.toX = 34 + (rnd() < 0.5 ? -1 : 1) * (4 + rnd() * 8);
+        m.t += dt; dt = 0; m.t += 20;
+        if (pr.crowd >= 2 && rnd() < 0.3) { m.st[T].corners++; corner(m, T, out); }
+        else restart(m, O, 5, 34, 'GK');
+      }
+    } else if (c.pos !== 'GK' && roll < zoneShoot + (1 - zoneShoot) * (d > 60 ? 0.3 : 0.16)) {
+      // CALIM / TOPLA ILERLEME
+      out.type = 'run';
+      const pSucc = clamp(0.52 + (v(m, c, 'dri') - pr.r) * 0.02 - pr.crowd * 0.07 + home * 0.015 + ed * KD, 0.2, 0.85);
+      const gain = 5 + rnd() * 10;
+      const nx = clamp(x + (rnd() - 0.5) * 10 + (34 - x) * (d > 75 ? 0.25 : 0), 3, 65);
+      if (rnd() < pSucc) {
+        m.bd = clamp(d + gain, 0, 103); m.bx = nx; m.momentum++;
+        out.toX = nx; out.toY = absY(T, m.bd);
+        dt = 2 + gain / 6;
+      } else {
+        dt = 1.5 + rnd() * 2;
+        const tackler = pr.near[0];
+        if (rnd() < 0.33 && tackler) {
+          // FAUL
+          m.st[O].fouls++;
+          const fp = tackler.p;
+          const card = rnd();
+          m.t += dt; dt = 0;
+          if (card < 0.004 || (card < 0.02 && fp.yellow === 1)) {
+            fp.off = true; m.st[O].red++;
+            out.events.push(ev(m, 'red', `Kırmızı kart! ${fp.name} (${TN(m, O)}) oyundan atıldı.`, O));
+          } else if (card < 0.115) {
+            fp.yellow++; m.st[O].yellow++;
+            out.events.push(ev(m, 'yellow', `Sarı kart: ${fp.name} (${TN(m, O)}).`, O));
+          }
+          if (d > 88.5 && Math.abs(x - 34) < 20 && rnd() < 0.06) {
+            out.events.push(ev(m, 'pen', `Penaltı! ${c.name} ceza sahasında düşürüldü.`, T));
+            m.t += 60;
+            penalty(m, T, out);
+          } else {
+            m.t += 15 + rnd() * 15; m.bd = d; m.bx = x;
+            if (d > 75 && rnd() < 0.12) freeKick(m, T, out, c);
+          }
+        } else {
+          out.toX = nx; out.toY = absY(T, Math.min(d + 2, 103));
+          turnover(m, lay, nx, d + 2);
+        }
+      }
+    } else {
+      // PAS
+      out.type = 'pass';
+      m.st[T].passes++;
+      const cand = [];
+      tm.players.forEach((p, i) => {
+        const q = lay[T][i];
+        if (!q || i === m.carrier) return;
+        if (p.pos === 'GK' && d > 30) return;
+        const fwd = q.d - d;
+        const dist = Math.hypot(q.x - x, q.d - d);
+        if (dist < 5 || dist > 45 || fwd < -22) return;
+        let w = Math.exp(fwd / (d < 40 ? 16 : 22)) / (1 + dist / 25);
+        if (q.d > 92) w *= 0.6;
+        cand.push({ i, q, w, dist });
+      });
+      if (!cand.length) { turnover(m, lay, x, d); dt = 2; }
+      else {
+        let s = cand.reduce((a, b) => a + b.w, 0) * rnd(), t = cand[0];
+        for (const k of cand) { s -= k.w; if (s <= 0) { t = k; break; } }
+        const tx = clamp(t.q.x + (rnd() - 0.5) * 4, 2, 66), td = clamp(t.q.d + rnd() * 4, 1, 101);
+        const recv = pressure(m, lay, tx, td);
+        let p = 0.95 + (v(m, c, 'pas') - (pr.r + recv.r) / 2) * 0.012 - t.dist * 0.004 - recv.crowd * 0.03 + home * 0.01 + ed * KP;
+        if (td > 85) p -= 0.2;
+        p = clamp(p, 0.4, 0.96);
+        dt = 1.5 + t.dist / 13 + rnd() * 1.5;
+        out.toX = tx; out.toY = absY(T, td); out.loft = t.dist > 28 ? 0.6 : 0;
+        if (rnd() < p) {
+          m.st[T].passOk++;
+          m.lastPass = [T, m.carrier, m.t];
+          m.carrier = t.i; m.bd = td; m.bx = tx;
+          if (td > d + 10) m.momentum++;
+        } else {
+          const mx = x + (tx - x) * (0.5 + rnd() * 0.4), md = d + (td - d) * (0.5 + rnd() * 0.4);
+          out.toX = mx; out.toY = absY(T, md);
+          if (td > 92 && rnd() < 0.18) { m.st[T].corners++; m.t += dt + 20; dt = 0; corner(m, T, out); }
+          else turnover(m, lay, mx, md);
+        }
+      }
+    }
+    m.possTime[T] += dt;
+    m.t += dt;
+    out.t1 = m.t;
+    // devre ve mac sonu
+    if (m.half === 1 && m.t >= 2700 + m.extra[0]) {
+      m.half = 2; m.t = 2700;
+      out.events.push(ev(m, 'ht', `İlk yarı sona erdi: ${m.teams[0].short} ${m.score[0]}-${m.score[1]} ${m.teams[1].short}`));
+      restart(m, 1, 52.5, 34, 'FW'); out.reset = true;
+    } else if (m.half === 2 && m.t >= 5400 + m.extra[1]) {
+      m.over = true; m.t = 5400 + m.extra[1];
+      out.events.push(ev(m, 'ft', `Maç bitti: ${m.teams[0].short} ${m.score[0]}-${m.score[1]} ${m.teams[1].short}`));
+    }
+    return out;
+  }
+
+  function corner(m, T, out) {
+    const tm = m.teams[T], O = 1 - T;
+    out.events.push(ev(m, 'corner', `${TN(m, T)} korner kazandı.`, T));
+    m.bd = 104; m.bx = rnd() < 0.5 ? 1 : 67;
+    if (rnd() < 0.3) {
+      const hd = active(tm).filter(p => p.pos !== 'GK').sort((a, b) => (b.def + b.hiz) - (a.def + a.hiz))[Math.floor(rnd() * 3)];
+      const xg = 0.08 + (hd.hiz - 13) * 0.004;
+      m.st[T].shots++; m.st[T].xg += xg; hd.shots++;
+      if (rnd() < xg) {
+        m.st[T].onT++; m.score[T]++; hd.goals++;
+        out.events.push(ev(m, 'goal', `GOL! Kornerde ${hd.name} kafayla buluşturdu. ${m.score[0]}-${m.score[1]}`, T));
+        m.t += 60; restart(m, O, 52.5, 34, 'FW'); return;
+      }
+      if (rnd() < 0.4) { m.st[T].onT++; out.events.push(ev(m, 'save', `${hd.name} kafayı vurdu, kaleci yerinde.`, T)); }
+    }
+    restart(m, O, 6, 34, 'GK');
+  }
+
+  function freeKick(m, T, out, c) {
+    const tm = m.teams[T];
+    const taker = active(tm).filter(p => p.pos !== 'GK').sort((a, b) => b.sut - a.sut)[0];
+    const xg = 0.06 + (taker.sut - 10) * 0.006;
+    m.st[T].shots++; m.st[T].xg += xg; taker.shots++;
+    out.events.push(ev(m, 'fk', `Tehlikeli serbest vuruş, topun başında ${taker.name}.`, T));
+    if (rnd() < xg) {
+      m.st[T].onT++; m.score[T]++; taker.goals++;
+      out.events.push(ev(m, 'goal', `GOL! ${taker.name} frikikten köşeye bıraktı. ${m.score[0]}-${m.score[1]}`, T));
+      m.t += 60; restart(m, 1 - T, 52.5, 34, 'FW');
+    } else restart(m, 1 - T, 5, 34, 'GK');
+  }
+
+  function penalty(m, T, out) {
+    const tm = m.teams[T];
+    const taker = active(tm).filter(p => p.pos !== 'GK').sort((a, b) => b.sut - a.sut)[0];
+    const gk = m.teams[1 - T].players.find(p => p.pos === 'GK');
+    const xg = clamp(0.76 + (taker.sut - gk.gk) * 0.012, 0.6, 0.9);
+    m.st[T].shots++; m.st[T].xg += xg; taker.shots++;
+    if (rnd() < xg) {
+      m.st[T].onT++; m.score[T]++; taker.goals++;
+      out.events.push(ev(m, 'goal', `GOL! ${taker.name} penaltıyı gole çevirdi. ${m.score[0]}-${m.score[1]}`, T));
+      m.t += 60; restart(m, 1 - T, 52.5, 34, 'FW');
+    } else {
+      if (rnd() < 0.7) m.st[T].onT++;
+      out.events.push(ev(m, 'save', `${gk.name} penaltıyı kurtardı!`, 1 - T));
+      restart(m, 1 - T, 6, 34, 'GK');
+    }
+  }
+
+  function simulate(home, away, seed, opts) {
+    const m = createMatch(home, away, seed, opts);
+    while (!m.over) step(m);
+    return m;
+  }
+
+  return { createMatch, step, layout, simulate, minLabel, L, W, absY, HZ, hazirP };
+})();
+
+/* ---- Derin Dünya bağlantısı: kadro → motor, kuşbakışı maç ekranı ---- */
+const MVCAL=-2;
+const mvAt=v=>Math.max(3,Math.min(20,4+v/7.5));
+const mvShort=n=>{const w=String(n).replace(/[^A-Za-zÇĞİÖŞÜçğıöşü ]/g,'').trim().split(/\s+/).filter(Boolean);return (w.length>=3?w.slice(0,3).map(x=>x[0]).join(''):w.length===2?w[0][0]+w[1].slice(0,2):(w[0]||'TKM').slice(0,3)).toLocaleUpperCase('tr-TR')};
+function mvShape(f){const a=FORMS[f]||FORMS['4-4-2'],out=[[34,3]];const rw=(n,d,e)=>{const sp=n>1?Math.min(17,50/(n-1)):0;for(let i=0;i<n;i++)out.push([34+(i-(n-1)/2)*sp,d+(n>=3&&(i===0||i===n-1)?e:0)])};rw(a[0],17,5);rw(a[1],36,4);rw(a[2],a[2]>=3?68:66,-6);return out}
+function mvP(c,p,i,t0){plEns(p);const sl=fSlots(c.tak.f)[i],sh=mvShape(c.tak.f)[i],pen=posPen(p,sl),adj=(c.coach?c.coach.b:0)+(c.morale||0)+MVCAL,a=k=>mvAt((p.at[k]||p.r)-pen+adj);
+  return{id:p.id,ad:p.n,num:[1,2,4,5,3,8,6,10,7,9,11][i],pos:{KL:'GK',DF:'DF',OS:'MF',FV:'FW'}[sl],bx:sh[0],bd:sh[1],t0:t0||0,oz:{pas:a('pas'),sut:a('sut'),dri:a('tek'),def:a('def'),hiz:a('hiz'),gk:sl==='KL'?a('kal'):1,sta:a('fiz')},cons:6+bH(String(p.id))%13,form:0}}
+function mvMake(c,O,T){const xi=T.xi.map((id,i)=>{const p=id&&plBy(c,id);return p?mvP(c,p,i):null});
+  /* eksik oyuncu varsa yerini zayıf bir altyapı oyuncusu doldurur ki motor 11 kişiyle çalışsın */
+  const me={name:c.name,short:mvShort(c.name),strength:clubStr(c),players:xi.map((p,i)=>p||mvP(c,{id:'x'+i,n:'Altyapı oyuncusu',pos:fSlots(c.tak.f)[i],r:Math.max(30,LEAGUES[c.lv].base-18)},i))};
+  const op={name:O.t.n,short:mvShort(O.t.n),strength:O.t.str};const mi=O.home?0:1;
+  const m=FENG.createMatch(O.home?me:op,O.home?op:me,(Date.now()&0xffffff)+R(1,9999));m.mi=mi;mvSty(m,T.sty||'denge');return m}
+function mvSty(m,k){m.sty=k;const a=k==='hucum'?[1.25,1.2]:k==='savunma'?[.8,.74]:[1,1];m.zs=[1,1];m.zs[m.mi]=a[0];m.zs[1-m.mi]=a[1]}
+function mvResult(c,m,M){const mi=m.mi;M.g=m.score[mi];M.o=m.score[1-mi];(M.used||m.teams[mi].players).forEach(e=>{const p=plBy(c,e.id);if(p&&e.goals)p.g=(p.g||0)+e.goals});
+  M.log=m.events.filter(e=>['goal','red','pen','ht','ft'].includes(e.kind)||(e.kind==='save'&&e.team===1-mi)).map(e=>{const mine=e.team===mi;return e.kind==='goal'?`<b style="color:${mine?'var(--good)':'var(--blood)'}">${e.min} ⚽ ${e.text}</b>`:`${e.min} ${e.text}`});return M}
 function macBasla(){const c=S.club;if(!c||S.jail)return;if(liveLeft(c)<=0){toast('Bu çeyreğin maçları bitti');return}const O=nextOpp(c);if(!O)return;const T=takEns(c);closeSheet();
-  const M={opp:O.t,home:O.home,g:0,o:0,seg:0,xi:[...T.xi],sub:[...T.sub],nsub:0,sty:T.sty||'denge',stam:{},log:[],sc:[],red:0,fast:0};M.xi.forEach(id=>{if(id)M.stam[id]=100});
-  queue({title:`🏟️ ${c.name} – ${O.t.n}`,text:`${O.home?'Kendi sahanda':'Deplasmanda'} ${LEAGUES[c.lv].n} maçı. Rakibin gücü <b>${O.t.str}</b>, senin takımın <b>${clubStr(c)}</b>. Diziliş ${T.f}, anlayış ${TSTY[M.sty][0].toLowerCase()}.<br><br>Maç on beşer dakikalık bölümler halinde oynanır; her bölümden sonra oyuncu değiştirebilir, taktiği değiştirebilirsin.`,choices:[
-    {t:'Şeref tribününe geç, maç başlasın',fn:()=>macSeg(M)},{t:'Dizilişe bak',fn:()=>setTimeout(()=>openSheet('dizilis'),50)},{t:'Bu maça gitme',fn:()=>{}}]})}
-function macGuc(c,M){const sl=fSlots(c.tak.f);let s=0,n=0;M.xi.forEach((id,i)=>{const p=id&&plBy(c,id);if(p){s+=pEff(p,sl[i])*(.86+.14*(M.stam[id]||100)/100);n++}});let avg=n?s/n:30;avg-=(11-n)*3;return avg+(c.coach?c.coach.b:0)+(c.morale||0)+(M.home?1.5:-1)}
-function macSeg(M){const c=S.club;if(!c)return;const sa=macGuc(c,M),sb=M.opp.str,d=(sa-sb)/10;const st=M.sty==='hucum'?[.28,.24]:M.sty==='savunma'?[-.22,-.3]:[0,0];
-  const la=Math.max(.12,1.4+d*.45+st[0])/6,lb=Math.max(.12,1.1-d*.45+st[1])/6;const m0=M.seg*15,L=[];const sl=fSlots(c.tak.f),kl=M.xi[0]&&plBy(c,M.xi[0]);const on=()=>M.xi.map(id=>id&&plBy(c,id)).filter(Boolean);
-  const ev=[];for(let i=pois(la);i>0;i--)ev.push(['g',R(m0+1,m0+15)]);for(let i=pois(lb);i>0;i--)ev.push(['o',R(m0+1,m0+15)]);if(ch(.5))ev.push([ch(.5)?'kac':'kurt',R(m0+1,m0+15)]);if(ch(.18))ev.push(['sari',R(m0+1,m0+15)]);if(ch(.022))ev.push(['red',R(m0+1,m0+15)]);if(ch(.03))ev.push(['inj',R(m0+1,m0+15)]);
-  if(!ev.length)ev.push(['bos',R(m0+3,m0+13)]);ev.sort((a,b)=>a[1]-b[1]);const on1=id=>pick(on().filter(p=>p.id!==M.xi[0]));
-  ev.forEach(([k,m])=>{if(k==='g'){const p=golcu(c,M.xi);M.g++;if(p){p.g=(p.g||0)+1;M.sc.push(`${p.n} ${m}'`)}L.push(`<b style="color:var(--good)">${m}' ⚽ ${msc('gol',{p:p?p.n:'Takım'})} (${M.g}-${M.o})</b>`)}
-    else if(k==='o'){M.o++;L.push(`<b style="color:var(--blood)">${m}' ⚽ ${msc('yedi',{o:M.opp.n})} (${M.g}-${M.o})</b>`)}
-    else if(k==='kac'){const p=golcu(c,M.xi);L.push(`${m}' ${msc('kac',{p:p?p.n:'Forvet'})}`)}
-    else if(k==='kurt')L.push(`${m}' ${msc('kurt',{k:kl?kl.n:'Kaleci',o:M.opp.n})}`)
-    else if(k==='sari'){const p=on1();if(p)L.push(`${m}' 🟨 ${msc('sari',{p:p.n})}`)}
-    else if(k==='red'){const p=on1();if(p){const i=M.xi.indexOf(p.id);M.xi[i]=null;M.red++;L.push(`<b style="color:var(--blood)">${m}' 🟥 ${p.n} kırmızı kart gördü! Takım ${11-M.red} kişi kaldı.</b>`)}}
-    else if(k==='inj'){const p=on1();if(p){p.inj=QS()+R(1,2);M.injId=p.id;M.stam[p.id]=35;L.push(`<b>${m}' 🩹 ${p.n} yerde kaldı, sakatlandı. Oyundan almazsan topallayarak devam edecek.</b>`)}}
-    else L.push(`${m}' ${msc('bos',{})}`)});
-  M.xi.forEach(id=>{if(id)M.stam[id]=Math.max(30,(M.stam[id]||100)-R(6,11)*(M.sty==='hucum'?1.15:1))});M.seg++;M.log.push(...L);
-  if(M.seg>=6)return macBit(M);
-  const dak=M.seg*15,yor=on().filter(p=>(M.stam[p.id]||100)<62).length;
-  if(M.fast)return setTimeout(()=>macSeg(M),0);
-  queue({title:`🏟️ ${dak}' · ${c.name} ${M.g}-${M.o} ${M.opp.n}`,text:(M.seg===3?'<b>Devre arası.</b><br>':'')+L.join('<br>')+`<br><br><span style="opacity:.75">Anlayış: ${TSTY[M.sty][0]} · Değişiklik hakkı ${3-M.nsub}${yor?` · ${yor} oyuncu yorgun`:''}</span>`,choices:[
-    {t:M.seg===3?'İkinci yarı başlasın':'Devam',fn:()=>macSeg(M)},
-    {t:'Oyuncu değiştir',sub:`${3-M.nsub} hak`,dis:M.nsub>=3||!M.sub.length,fn:()=>macSub(M)},
-    ...Object.keys(TSTY).filter(k=>k!==M.sty).map(k=>({t:k==='hucum'?'Hücuma kalk':k==='savunma'?'Savunmaya çekil':'Dengeli oyna',fn:()=>{M.sty=k;M.log.push(`${dak}' Kenardan işaret: ${TSTY[k][0].toLowerCase()}.`);macSeg(M)}})),
-    {t:'Maçın sonuna atla',fn:()=>{M.fast=1;macSeg(M)}}]})}
-function macSub(M){const c=S.club,sl=fSlots(c.tak.f);const on=M.xi.map((id,i)=>({p:id&&plBy(c,id),i})).filter(z=>z.p).sort((a,b)=>(M.stam[a.p.id]||100)-(M.stam[b.p.id]||100));
-  queue({title:'🔁 Kim çıkıyor?',text:'Yorgun ya da sakat oyuncular üstte.',choices:[...on.slice(0,8).map(z=>({t:z.p.n,sub:`${sl[z.i]} · Kondisyon %${Math.round(M.stam[z.p.id]||100)}${M.injId===z.p.id?' · Sakat':''}`,fn:()=>{const slot=sl[z.i];const B=M.sub.map(id=>plBy(c,id)).filter(Boolean).sort((a,b)=>pEff(b,slot)-pEff(a,slot));
-      queue({title:'🔁 Kim giriyor?',text:`${z.p.n} çıkıyor (${slot}).`,choices:[...B.map(p=>({t:`${p.n} · ${pEff(p,slot)}`,sub:PNM[p.pos]+(p.pos!==slot?' · mevki dışı':''),fn:()=>{M.xi[z.i]=p.id;M.stam[p.id]=100;M.sub=M.sub.filter(id=>id!==p.id);M.nsub++;if(M.injId===z.p.id)M.injId=null;M.log.push(`${M.seg*15}' 🔁 ${z.p.n} çıktı, ${p.n} girdi.`);macSeg(M)}})),{t:'Vazgeç',fn:()=>macSeg(M)}]})}})),{t:'Vazgeç',fn:()=>macSeg(M)}]})}
+  const M={opp:O.t,home:O.home,g:0,o:0,sc:[],log:[],nsub:0,sub:[...T.sub]};
+  queue({nofb:true,title:`🏟️ ${c.name} – ${O.t.n}`,text:`${O.home?'Kendi sahanda':'Deplasmanda'} ${LEAGUES[c.lv].n} maçı. Rakibin gücü <b>${O.t.str}</b>, senin takımın <b>${clubStr(c)}</b>. Diziliş ${T.f}, anlayış ${TSTY[T.sty||'denge'][0].toLowerCase()}.<br><br>Maçı şeref tribününden kuşbakışı izlersin. Oyun kendi kendine oynanır; sen kenardan oyuncu değiştirir, anlayışı değiştirirsin.`,choices:[
+    {t:'Şeref tribününe geç, maç başlasın',fn:()=>macLive(c,O,T,M)},{t:'Maçı izlemeden sonucu al',sub:'Aynı motor, anında sonuç',fn:()=>{const m=mvMake(c,O,T);while(!m.over)FENG.step(m);mvGoals(m,M,true);macBit(mvResult(c,m,M))}},{t:'Dizilişe bak',fn:()=>setTimeout(()=>openSheet('dizilis'),50)},{t:'Bu maça gitme',fn:()=>{}}]})}
+function mvGoals(m,M,all){const mi=m.mi;m.events.forEach(e=>{if(e.kind==='goal'&&e.team===mi&&!e._c){e._c=1;const p=m.teams[mi].players.concat(M.used||[]).find(p=>e.text.includes(p.name));M.sc.push(`${p?p.name:'Gol'} ${e.min}`)}})}
+let MV=null;
+function macLive(c,O,T,M){const m=mvMake(c,O,T),mi=m.mi;M.used=[...m.teams[mi].players];
+  let el=document.getElementById('macv');if(!el){el=document.createElement('div');el.id='macv';document.body.appendChild(el)}
+  const kt=c.kit||{c1:'#b3312c',c2:'#ffffff'},hh=bH(O.t.n)%360,oc=[`hsl(${hh},62%,${Math.abs(hh-0)<25||hh>335?30:44}%)`,'#f4f1ea'];
+  const col=[null,null];col[mi]={b:kt.c1,n:kitLum(kt.c1)>.6?'#141414':'#fff',gk:'#ffb703'};col[1-mi]={b:kitLum(kt.c1)>.6?oc[0]:oc[1],n:kitLum(kt.c1)>.6?'#fff':'#13253f',gk:'#3ab7e0'};
+  el.innerHTML=`<div class="mvTop"><div class="mvT"><i style="background:${col[0].b}"></i><b>${m.teams[0].short}</b><small>${m.teams[0].name}</small></div><div class="mvS"><span id="mvSc">0 - 0</span><em id="mvMin">1'</em></div><div class="mvT r"><i style="background:${col[1].b}"></i><b>${m.teams[1].short}</b><small>${m.teams[1].name}</small></div></div>
+<div class="mvPos"><span id="mvP0">50%</span><div><i id="mvPb" style="background:${col[0].b}"></i></div><span id="mvP1">50%</span></div>
+<div class="mvCv"><canvas id="mvPitch"></canvas></div><div id="mvStat" class="mvStat"></div><ul id="mvFeed"></ul>
+<div class="mvCtl"><button id="mvPlay">Duraklat</button><button id="mvSpd">Hız 1x</button><button id="mvHl" class="on">Özet</button><button id="mvSub">Değişiklik</button><button id="mvTak">Anlayış</button><button id="mvFin">Sona atla</button></div>`;
+  el.classList.add('on');
+  const E=FENG,$m=id=>document.getElementById(id),cv=$m('mvPitch'),cx=cv.getContext('2d'),MX=3,MY=3,B={x:34,y:52.5,h:0,ox:0,oy:0,trail:[]};
+  const V=MV={m,M,c,run:true,hl:true,spd:0,act:null,clock:0,el:0,last:0,shown:[0,0],flashU:0,flashT:'',pauseU:performance.now()+900,tempo:1,S:6,pos:null,targets:null,dead:false,done:false};
+  const SPD=[4,9,20];
+  const resize=()=>{const dpr=Math.min(window.devicePixelRatio||1,2),box=cv.parentNode,maxH=Math.max(220,box.clientHeight),w=Math.min(box.clientWidth,maxH*(E.W+2*MX)/(E.L+2*MY));cv.style.width=w+'px';cv.style.height=(w*(E.L+2*MY)/(E.W+2*MX))+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(w*(E.L+2*MY)/(E.W+2*MX)*dpr);V.S=cv.width/(E.W+2*MX)};
+  const P=(x,y)=>[(x+MX)*V.S,(y+MY)*V.S];
+  const addFeed=e=>{const f=$m('mvFeed');const li=document.createElement('li');li.className='k-'+e.kind+(e.team===mi?' me':e.team===1-mi?' op':'');li.innerHTML=`<span>${e.min}</span>${e.kind==='goal'?'⚽ ':e.kind==='yellow'?'🟨 ':e.kind==='red'?'🟥 ':e.kind==='sub'?'🔁 ':''}${e.text}`;f.prepend(li);while(f.children.length>4)f.lastChild.remove()};
+  const board=()=>{$m('mvSc').textContent=V.shown[0]+' - '+V.shown[1];const a=V.act,h=a?a.half:m.half,lim=h===1?2700:5400,t=Math.max(V.clock,h===2?2700:0);$m('mvMin').textContent=m.over&&!a?'MS':t>=lim?(h===1?45:90)+'+'+(Math.floor((t-lim)/60)+1)+"'":(Math.floor(t/60)+1)+"'";
+    const tp=m.possTime[0]+m.possTime[1],p0=tp?Math.round(m.possTime[0]/tp*100):50;$m('mvPb').style.width=p0+'%';$m('mvP0').textContent=p0+'%';$m('mvP1').textContent=(100-p0)+'%';
+    const s0=m.st[0],s1=m.st[1];$m('mvStat').innerHTML=`<span>${s0.shots} (${s0.onT})</span><em>Şut (isabetli)</em><span>${s1.shots} (${s1.onT})</span>`};
+  const flush=a=>{if(a.flushed)return;a.flushed=true;a.events.forEach(e=>{if(e.kind==='goal'){V.shown[e.team]++;V.flashU=performance.now()+1800;V.flashT='GOL!'}if(e.kind==='ht'){V.flashU=performance.now()+1500;V.flashT='DEVRE ARASI'}if(e.kind==='ft'){V.flashU=performance.now()+2500;V.flashT='MAÇ SONU'}addFeed(e)});mvGoals(m,M);board()};
+  const next=()=>{if(m.over){V.act=null;V.run=false;finish();return}const pc={T:m.poss,i:m.carrier},a=E.step(m);a.pc=pc;a.nc={T:m.poss,i:m.carrier};a.sx=B.x;a.sy=B.y;const cp=V.pos[pc.T]&&V.pos[pc.T][pc.i];a.cx0=cp?cp.x:a.fromX;a.cy0=cp?cp.y:a.fromY;
+    const g=a.events.find(e=>e.kind==='goal');if(g){a.netX=a.type==='goal'?a.toX:34+(B.x>34?1.6:-1.6);a.netY=g.team===0?-1.2:E.L+1.2}
+    const dist=a.type==='run'?Math.hypot(a.toX-a.cx0,a.toY-a.cy0):Math.hypot(a.toX-a.sx,a.toY-a.sy);a.move=a.type==='shot'||a.type==='goal'?.65:a.type==='run'?.7+dist*.05:.5+dist*.03;let ex=.4;a.events.forEach(e=>{ex+={goal:2.6,yellow:1.2,red:1.6,corner:.9,fk:1,pen:1.4,save:.6,miss:.6}[e.kind]||0});a.total=a.move+ex;a.flushed=false;
+    if(V.act&&a.half!==V.act.half){V.clock=a.t0;V.pauseU=performance.now()+1500}V.act=a;V.targets=E.layout(m)};
+  const finish=()=>{if(V.done)return;V.done=true;board();const w=m.score[mi]>m.score[1-mi],d=m.score[mi]===m.score[1-mi];$m('macv').querySelector('.mvCtl').innerHTML=`<button id="mvEnd" class="go">${w?'Galibiyet! ':d?'Berabere. ':'Yenilgi. '}Stattan çık</button>`;$m('mvEnd').onclick=()=>{mvClose();macBit(mvResult(c,m,M))}};
+  const feet=h=>{const q=V.pos[h.T]&&V.pos[h.T][h.i];if(!q)return{x:m.bx,y:E.absY(m.poss,m.bd),h:0};return{x:q.x+.5,y:q.y+(h.T===0?-1.9:1.9),h:0}};
+  const ballT=()=>{const a=V.act;if(!a)return feet({T:m.poss,i:m.carrier});const p=Math.max(0,Math.min(1,V.el/a.move));
+    if(p<1){if(a.type==='run'){const q=V.pos[a.pc.T][a.pc.i],dx=a.toX-a.cx0,dy=a.toY-a.cy0,d=Math.hypot(dx,dy);if(!q||d<.8)return feet(a.pc);const e2=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,touch=1-((d*e2/3.2)%1),lead=1.8+1.5*touch*Math.sin(Math.PI*Math.min(1,p*1.15));return{x:q.x+dx/d*lead,y:q.y+dy/d*lead,h:0}}
+      const shot=a.type==='shot'||a.type==='goal',e2=shot?1-Math.pow(1-p,1.25):1-Math.pow(1-p,2.1),dist=Math.hypot(a.toX-a.sx,a.toY-a.sy);return{x:a.sx+(a.toX-a.sx)*e2,y:a.sy+(a.toY-a.sy)*e2,h:a.loft*Math.sin(Math.PI*p)*Math.min(dist,40)*.08}}
+    if(a.netX!=null&&V.el<a.total-.5)return{x:a.netX,y:a.netY,h:0};if(a.type==='shot'&&V.el<a.move+.35)return{x:a.toX,y:a.toY,h:0};return feet(a.nc)};
+  const moveBall=dt=>{const t=ballT(),k=1-Math.exp(-dt*18*V.tempo),px=B.x,py=B.y;let dx=(t.x-B.x)*k,dy=(t.y-B.y)*k;const st=Math.hypot(dx,dy),mx=40*dt*V.tempo;if(st>mx){dx*=mx/st;dy*=mx/st}B.x+=dx;B.y+=dy;B.h+=(t.h-B.h)*Math.min(1,k*1.5);B.ox+=(B.x-px)*V.S*.45;B.oy+=(B.y-py)*V.S*.45;B.trail.push({x:px,y:py,h:B.h});if(B.trail.length>7)B.trail.shift()};
+  const drawPitch=()=>{const S_=V.S,w=cv.width,h=cv.height;cx.fillStyle='#123d24';cx.fillRect(0,0,w,h);for(let i=0;i<14;i++){cx.fillStyle=i%2?'#1a5330':'#1e5c36';const y0=P(0,i*E.L/14)[1],y1=P(0,(i+1)*E.L/14)[1];cx.fillRect(MX*S_,y0,E.W*S_,y1-y0+1)}
+    cx.strokeStyle='rgba(255,255,255,.8)';cx.lineWidth=Math.max(1,.14*S_);const rect=(x,y,ww,hh)=>{const q=P(x,y);cx.strokeRect(q[0],q[1],ww*S_,hh*S_)},circ=(x,y,r,s0,s1,fill)=>{const q=P(x,y);cx.beginPath();cx.arc(q[0],q[1],r*S_,s0==null?0:s0,s1==null?Math.PI*2:s1);if(fill){cx.fillStyle='rgba(255,255,255,.85)';cx.fill()}else cx.stroke()};
+    rect(0,0,E.W,E.L);const a=P(0,E.L/2),b=P(E.W,0);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],a[1]);cx.stroke();circ(34,E.L/2,9.15);circ(34,E.L/2,.35,0,7,1);
+    [0,1].forEach(end=>{const gy=end?E.L:0,dir=end?-1:1;rect(13.84,end?E.L-16.5:0,40.32,16.5);rect(24.84,end?E.L-5.5:0,18.32,5.5);circ(34,gy+dir*11,.35,0,7,1);const a0=Math.acos(5.5/9.15);if(end)circ(34,gy-11,9.15,-Math.PI/2-a0,-Math.PI/2+a0);else circ(34,gy+11,9.15,Math.PI/2-a0,Math.PI/2+a0);cx.save();cx.lineWidth=Math.max(1.5,.3*S_);cx.strokeStyle='#fff';rect(30.34,end?E.L:-2,7.32,2);cx.restore()})};
+  const drawPlayers=dt=>{const S_=V.S,rate=Math.min(1,dt*V.tempo*2.6),a=V.act,drib=a&&a.type==='run'&&V.el<a.move,dribOk=drib&&a.nc.T===a.pc.T&&a.nc.i===a.pc.i,lay=V.targets,O2=1-m.poss;let presser=-1,best=1e9;
+    lay[O2].forEach((q,i)=>{if(!q||m.teams[O2].players[i].pos==='GK')return;const d=Math.hypot(q.x-B.x,q.y-B.y);if(d<best){best=d;presser=i}});
+    [0,1].forEach(T2=>{m.teams[T2].players.forEach((pl,i)=>{const q=lay[T2][i];if(!q||pl.off)return;let tx=q.x,ty=q.y;if(T2===m.poss&&i===m.carrier){tx=m.bx;ty=E.absY(m.poss,m.bd)}if(T2===O2&&i===presser&&best<22){const k=2.5/Math.max(best,2.5);tx=B.x+(q.x-B.x)*k;ty=B.y+(q.y-B.y)*k}
+      const c2=V.pos[T2][i]||(V.pos[T2][i]={x:tx,y:ty});if(drib&&T2===a.pc.T&&i===a.pc.i){const p=V.el/a.move,e2=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,k=dribOk?1:.6;c2.x=a.cx0+(a.toX-a.cx0)*e2*k;c2.y=a.cy0+(a.toY-a.cy0)*e2*k}else{c2.x+=(tx-c2.x)*rate;c2.y+=(ty-c2.y)*rate}
+      const q2=P(c2.x,c2.y),r=1.9*S_,gk=pl.pos==='GK',K=col[T2];cx.beginPath();cx.arc(q2[0]+.25*S_,q2[1]+.35*S_,r,0,7);cx.fillStyle='rgba(0,0,0,.3)';cx.fill();cx.beginPath();cx.arc(q2[0],q2[1],r,0,7);cx.fillStyle=gk?K.gk:K.b;cx.fill();
+      if(T2===m.poss&&i===m.carrier){cx.lineWidth=.5*S_;cx.strokeStyle='#ffd23f'}else{cx.lineWidth=.2*S_;cx.strokeStyle=gk?'#0008':K.n==='#fff'?'rgba(255,255,255,.75)':'rgba(0,0,0,.6)'}cx.stroke();
+      cx.fillStyle=gk?'#13253f':K.n;cx.font=`700 ${1.9*S_}px "Barlow Condensed",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(pl.num,q2[0],q2[1]+.1*S_)})})};
+  const drawBall=()=>{const S_=V.S,q=P(B.x,B.y),a=q[0],b0=q[1],r=(1.15+B.h*.12)*S_,b=b0-B.h*S_,t0=B.trail[0];if(t0&&Math.hypot(t0.x-B.x,t0.y-B.y)>2.2)B.trail.forEach((z,i)=>{const w=P(z.x,z.y);cx.beginPath();cx.arc(w[0],w[1]-z.h*S_,r*(.4+.08*i),0,7);cx.fillStyle=`rgba(255,255,255,${.03+.03*i})`;cx.fill()});
+    cx.beginPath();cx.ellipse(a+.25*S_+B.h*S_*.6,b0+.4*S_+B.h*S_*.3,r*.95,r*.62,0,0,7);cx.fillStyle='rgba(0,0,0,.38)';cx.fill();cx.beginPath();cx.arc(a,b,r*1.5,0,7);cx.fillStyle='rgba(255,255,255,.14)';cx.fill();
+    cx.beginPath();cx.arc(a,b,r,0,7);cx.fillStyle='#fff';cx.fill();cx.lineWidth=Math.max(1,.14*S_);cx.strokeStyle='#0b1410';cx.stroke();cx.beginPath();cx.arc(a+Math.cos(B.ox/9)*r*.35,b+Math.sin(B.oy/9)*r*.35,r*.34,0,7);cx.fillStyle='#111';cx.fill()};
+  const drawFlash=now=>{if(now>V.flashU)return;const k=Math.min(1,(V.flashU-now)/400);cx.save();cx.globalAlpha=k;cx.fillStyle='rgba(8,18,12,.6)';cx.fillRect(0,cv.height*.42,cv.width,cv.height*.16);cx.fillStyle='#ffd23f';cx.font=`800 ${Math.round(cv.height*.085)}px "Barlow Condensed",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(V.flashT,cv.width/2,cv.height/2);cx.restore()};
+  let lastB=0;
+  const frame=now=>{if(V.dead)return;const dt=Math.min(.1,(now-V.last)/1000||0);V.last=now;const a=V.act;
+    if(V.run&&!Q.length&&now>V.pauseU&&a){const dep=a.team===0?E.L-a.toY:a.toY,calm=!a.events.length&&a.type!=='shot'&&a.type!=='goal'&&dep<72;V.tempo=SPD[V.spd]*(V.hl&&calm?6:1);V.el+=dt*V.tempo;V.clock=a.t0+(a.t1-a.t0)*Math.min(1,V.el/a.total);if(V.el>=a.move)flush(a);let g=0;while(V.act&&V.el>=V.act.total&&g++<30){const left=V.el-V.act.total;flush(V.act);next();V.el=left;if(V.act)V.clock=V.act.t0}if(now-lastB>200){lastB=now;board()}}
+    else V.tempo=1;
+    drawPitch();moveBall(dt);drawPlayers(dt);drawBall();drawFlash(now);requestAnimationFrame(frame)};
+  V.finishNow=()=>{let g=0;while(V.act&&g++<5000){flush(V.act);next()}V.clock=m.t;board()};
+  $m('mvPlay').onclick=()=>{V.run=!V.run;$m('mvPlay').textContent=V.run?'Duraklat':'Devam'};
+  $m('mvSpd').onclick=()=>{V.spd=(V.spd+1)%3;$m('mvSpd').textContent='Hız '+['1x','2x','4x'][V.spd]};
+  $m('mvHl').onclick=()=>{V.hl=!V.hl;$m('mvHl').classList.toggle('on',V.hl)};
+  $m('mvFin').onclick=()=>V.finishNow();
+  $m('mvTak').onclick=()=>{if(V.done)return;queue({title:'📣 Kenardan işaret',text:`Şu an: <b>${TSTY[m.sty][0]}</b>. ${TSTY[m.sty][1]||'İki yönde de dengeli oynuyorsunuz.'}`,choices:[...Object.keys(TSTY).filter(k=>k!==m.sty).map(k=>({t:k==='hucum'?'Hücuma kalk':k==='savunma'?'Savunmaya çekil':'Dengeli oyna',sub:TSTY[k][1]||'İki yönde dengeli',fn:()=>{mvSty(m,k);addFeed({min:FENG.minLabel(m),kind:'sub',team:mi,text:`Kenardan işaret: ${TSTY[k][0].toLowerCase()}.`})}})),{t:'Vazgeç',fn:()=>{}}]})};
+  $m('mvSub').onclick=()=>{if(V.done)return;if(M.nsub>=3){toast('Üç değişiklik hakkın da bitti');return}const sl=fSlots(c.tak.f),bench=M.sub.map(id=>plBy(c,id)).filter(Boolean);if(!bench.length){toast('Yedek kulübesi boş');return}
+    const on=m.teams[mi].players.map((e,i)=>({e,i,p:plBy(c,e.id)})).filter(z=>!z.e.off).sort((a,b)=>(a.p?pEff(a.p,sl[a.i]):0)-(b.p?pEff(b.p,sl[b.i]):0));
+    queue({title:`🔁 Kim çıkıyor? (${3-M.nsub} hak)`,text:'Sahadaki oyuncular, güce göre zayıftan güçlüye.',choices:[...on.map(z=>({t:`${z.e.num} · ${z.e.name}`,sub:`${PNM[sl[z.i]]}${z.p?' · güç '+pEff(z.p,sl[z.i]):''}${z.e.yellow?' · sarı kartlı':''}${z.e.goals?' · '+z.e.goals+' gol':''}`,fn:()=>{const slot=sl[z.i],L=bench.slice().sort((a,b)=>pEff(b,slot)-pEff(a,slot));
+      queue({title:'🔁 Kim giriyor?',text:`${z.e.name} çıkıyor (${PNM[slot]}).`,choices:[...L.map(p=>({t:`${p.n} · güç ${pEff(p,slot)}`,sub:PNM[p.pos]+(p.pos!==slot?' · mevki dışı':''),fn:()=>{const ne=FENG.hazirP(mvP(c,p,z.i,m.t),z.i);ne.num=12+M.nsub;m.teams[mi].players[z.i]=ne;M.used.push(ne);M.sub=M.sub.filter(id=>id!==p.id);M.nsub++;V.targets=FENG.layout(m);addFeed({min:FENG.minLabel(m),kind:'sub',team:mi,text:`${z.e.name} çıktı, ${p.n} girdi.`})}})),{t:'Vazgeç',fn:()=>{}}]})}})),{t:'Vazgeç',fn:()=>{}}]})};
+  V.ro=()=>resize();window.addEventListener('resize',V.ro);resize();const lay=E.layout(m);V.pos=lay.map(t=>t.map(q=>q&&{x:q.x,y:q.y}));V.targets=lay;
+  addFeed({min:"1'",kind:'ko',text:`Başlama düdüğü: ${m.teams[0].name} – ${m.teams[1].name}`});board();next();requestAnimationFrame(frame)}
+function mvClose(){const el=document.getElementById('macv');if(MV){MV.dead=true;try{window.removeEventListener('resize',MV.ro)}catch(e){}MV=null}if(el){el.classList.remove('on');el.innerHTML=''}}
 function macBit(M){const c=S.club,T=c.season.teams,rd=c.season.sch[c.season.round];if(!rd)return;
   rd.forEach(([a,b])=>{const A=T[a],B=T[b];let ga,gb;if(A.me||B.me){ga=A.me?M.g:M.o;gb=A.me?M.o:M.g}else{const d=(A.str-B.str)/10;ga=pois(Math.max(.15,1.4+d*.45));gb=pois(Math.max(.15,1.1-d*.45))}
     A.P++;B.P++;A.GF+=ga;A.GA+=gb;B.GF+=gb;B.GA+=ga;if(ga>gb){A.W++;A.Pts+=3;B.L++}else if(ga<gb){B.W++;B.Pts+=3;A.L++}else{A.D++;B.D++;A.Pts++;B.Pts++}});
