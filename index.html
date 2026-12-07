@@ -411,7 +411,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.04-1700';
+const APPV='2026.12.07-1245';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -796,24 +796,28 @@ function showEv(){
 }
 /* ============ Sonuç penceresi: her etkinlikten ve seçimden sonra geri bildirim ============ */
 const fbOn=()=>{try{return localStorage.getItem('mafya-fb')!=='0'}catch(e){return true}};
-const fbSnap=()=>({li:S.log.length,n:S.log[S.log.length-1].lines.length,h:S.happy||0,s:S.health||0,r:S.respect||0,m:S.money||0});
+const fbSnap=()=>({li:S.log.length,n:S.log[S.log.length-1].lines.length,h:S.happy||0,s:S.health||0,r:S.respect||0,m:S.money||0,t:S.heat||0});
 function fbMake(sn,o){if(!S||!S.alive||!fbOn()||S.log.length!==sn.li)return null;const L=S.log[S.log.length-1].lines.slice(sn.n);if(!L.length||L.every(l=>l.c==='dim'))return null;
   const g=L.filter(l=>l.c==='good'||l.c==='gold').length,b=L.filter(l=>l.c==='bad').length,dm=(S.money||0)-sn.m;
-  const sc=Math.round(Math.max(4,Math.min(100,50+((S.happy||0)-sn.h)*4+((S.health||0)-sn.s)*3+((S.respect||0)-sn.r)*3+Math.min(g,1)*12+(g>1?4:0)-Math.min(b,2)*24+(dm>0?6:0)+R(-9,6))));
+  /* Yalnızca gerçekten yaşanan şeyler: karakterin hâli değiştiyse ya da olayın iyi/kötü bir sonucu varsa. Düzenleme, alım satım, yönetim işleri pencere açmaz. */
+  const dS=(S.happy||0)!==sn.h||(S.health||0)!==sn.s||(S.respect||0)!==sn.r||(S.heat||0)!==sn.t,jd=L.some(l=>l.c==='good'||l.c==='bad');
+  if(o.pr||/^👑/.test(String(o.over||''))||/^👑/.test(String(o.title||'')))return null;
+  if(o.kind==='act'&&!dS)return null;if(o.kind==='ev'&&!dS&&!jd)return null;const bar=dS||o.kind==='life';
+  const sc=Math.round(Math.max(4,Math.min(100,50+((S.happy||0)-sn.h)*4+((S.health||0)-sn.s)*3+((S.respect||0)-sn.r)*3+Math.min(g,1)*12+(g>1?4:0)-Math.min(b,2)*24-Math.max(0,(S.heat||0)-sn.t)*2+(dm>0?6:0)+R(-9,6))));
   const tone=b&&!g?3:sc>=66?1:sc>=36?2:3;
-  const f={title:String(o.title||'Sonuç').replace(/^👑\s*/,''),over:o.over||'',ic:o.ic||'',lines:L.slice(0,5).map(l=>({t:l.t,c:l.c||''})),more:Math.max(0,L.length-5),sc:tone===3?Math.min(sc,34):sc,tone,label:o.label||'Nasıl geçti'};
+  const f={title:String(o.title||'Sonuç').replace(/^👑\s*/,''),over:o.over||'',ic:o.ic||'',lines:L.slice(0,5).map(l=>({t:l.t,c:l.c||''})),more:Math.max(0,L.length-5),sc:tone===3?Math.min(sc,34):sc,bar,tone,label:o.label||'Nasıl geçti'};
   return{_fb:f,back:o.back,title:f.title,text:'',choices:[{t:'Tamam',fn:()=>{}}]}}
 function fbHtml(f){const col=f.tone===1?'#2fbf71':f.tone===2?'#e6b54c':'#e0483e',vd=f.sc>=85?'Harika':f.sc>=66?'İyi':f.sc>=36?'İdare eder':'Kötü';
-  return `<div class="fbIc t${f.tone}">${f.ic||(f.tone===1?'🎉':f.tone===2?'🙂':'💢')}</div>${f.over?`<div class="fbOv">${f.over}</div>`:''}<h2>${f.title}</h2><div class="fbTx">${f.lines.map(l=>`<div class="${l.c}">${l.t}</div>`).join('')}${f.more?`<div class="dim">ve ${f.more} gelişme daha, günlükte.</div>`:''}</div><div class="fbBar"><div class="hd"><span>${f.label}</span><b style="color:${col}"><span class="fbN">0</span>% · ${vd}</b></div><div class="tr"><i style="--w:${f.sc}%;background:linear-gradient(90deg,${col}99,${col})"></i></div></div><button class="ch fbOk" data-i="0"><b>Tamam</b></button>`}
+  return `<div class="fbIc t${f.tone}">${f.ic||(f.tone===1?'🎉':f.tone===2?'🙂':'💢')}</div>${f.over?`<div class="fbOv">${f.over}</div>`:''}<h2>${f.title}</h2><div class="fbTx">${f.lines.map(l=>`<div class="${l.c}">${l.t}</div>`).join('')}${f.more?`<div class="dim">ve ${f.more} gelişme daha, günlükte.</div>`:''}</div>${f.bar===false?'':`<div class="fbBar"><div class="hd"><span>${f.label}</span><b style="color:${col}"><span class="fbN">0</span>% · ${vd}</b></div><div class="tr"><i style="--w:${f.sc}%;background:linear-gradient(90deg,${col}99,${col})"></i></div></div>`}<button class="ch fbOk" data-i="0"><b>Tamam</b></button>`}
 function fbRun(c,f){const el=c.querySelector('.fbN');if(!el)return;const t0=Date.now()+260,D=900;const tick=()=>{if(!el.isConnected)return;const k=Math.max(0,Math.min(1,(Date.now()-t0)/D));el.textContent=Math.round(f.sc*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};tick()}
 let FBS=null;
 window.addEventListener('click',e=>{FBS=null;try{if(!S||!S.alive||!fbOn()||Q.length)return;const el=e.target.closest&&e.target.closest('[data-x],[data-l],[data-meet]');if(!el||el.closest('#mcard'))return;FBS={s:fbSnap(),el}}catch(err){}},true);
 window.addEventListener('click',()=>{const F=FBS;FBS=null;if(!F)return;try{if(!S||!S.alive||$('mg').classList.contains('on')||(Q[0]&&Q[0]._fb))return;const el=F.el,b=el.querySelector('.tx b')||el.querySelector('b'),ic=el.querySelector('.ic');let ih='';if(ic){if(ic.querySelector('img'))ih=ic.innerHTML;else if([...ic.textContent.trim()].length<=3)ih=ic.textContent.trim()}
-  const ev=fbMake(F.s,{title:b?b.textContent.trim():'',ic:ih,label:el.dataset.l?'Keyif':el.dataset.meet?'Sohbet':'Nasıl geçti'});if(ev){if(Q.length){Q.unshift(ev);showEv()}else queue(ev)}}catch(err){}});
+  const ev=fbMake(F.s,{title:b?b.textContent.trim():'',ic:ih,label:el.dataset.l?'Keyif':el.dataset.meet?'Sohbet':'Nasıl geçti',kind:el.dataset.l||el.dataset.meet?'life':'act',pr:el.classList.contains('pr')});if(ev){if(Q.length){Q.unshift(ev);showEv()}else queue(ev)}}catch(err){}});
 $('mcard').addEventListener('click',e=>{
   const b=e.target.closest('.ch');if(!b||b.disabled)return;if(!Q.length){$('modal').classList.remove('on');return}
   const ev=Q.shift();const _x=ev.choices[+b.dataset.i],_s=ev._fb||!S||!S.alive?null:fbSnap();_x.fn();
-  try{if(_s&&S.alive&&!$('mg').classList.contains('on')){const f=fbMake(_s,{title:_x.t,over:ev.title,back:ev.back});if(f)Q.unshift(f)}}catch(e){}
+  try{if(_s&&S.alive&&!$('mg').classList.contains('on')){const f=fbMake(_s,{title:_x.t,over:ev.title,back:ev.back,kind:'ev',pr:!!(_x.pr||ev.prem)});if(f)Q.unshift(f)}}catch(e){}
   afterChange();
   if(!S.alive){Q.length=0;$('modal').classList.remove('on');return}
   showEv();
