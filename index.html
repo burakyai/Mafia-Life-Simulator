@@ -422,7 +422,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.08-0500';
+const APPV='2026.12.08-0525';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -8949,7 +8949,7 @@ const FSND={ctx:null,g:null,on:()=>{try{return localStorage.getItem('mafya-macse
   stop(){try{if(this.src){this.src.stop();this.src.disconnect()}}catch(e){}this.src=null;this.g=null}};
 
 /* ============ Futbol 3: teknik ekip ve yönetim kadrosu ============ */
-const FROLE={td:{n:'Teknik direktör',ic:'📋',d:'Takım gücünü artırır; dizilişi, on biri ve oyun anlayışını o kurar, oyuncuları geliştirir'},sd:{n:'Sportif direktör',ic:'🧠',d:'Kadroyu o kurar: eksik mevkiye oyuncu alır, fazlayı satar, sözleşmeleri yeniler'},sc:{n:'Baş gözlemci',ic:'🔭',d:'Gözlemci turlarını o planlar, umut vadeden gençleri akademiye alır'},ak:{n:'Akademi müdürü',ic:'🎓',d:'Altyapıdan çıkan gençlerin kalitesini ve gelişimini artırır'},dr:{n:'Sağlık ekibi şefi',ic:'🩺',d:'Sakatlıkları azaltır, sakat oyuncuyu daha çabuk döndürür'},tic:{n:'Ticari direktör',ic:'💼',d:'Mağaza, loca ve ticari gelirleri büyütür'},gm:{n:'Kulüp müdürü',ic:'👔',d:'Tesis yatırımlarını planlar, kulüp içi olayları senin yerine çözer, federasyonla arayı düzeltir'}};
+const FROLE={td:{n:'Teknik direktör',ic:'📋',d:'Takım gücünü artırır; dizilişi, on biri ve oyun anlayışını o kurar, oyuncuları geliştirir'},sd:{n:'Sportif direktör',ic:'🧠',d:'Kadroyu o kurar: eksik mevkiye oyuncu alır, fazlayı satar, sözleşmeleri yeniler'},sc:{n:'Baş gözlemci',ic:'🔭',d:'Gözlemci turlarını o planlar, umut vadeden gençleri akademiye alır'},ak:{n:'Akademi müdürü',ic:'🎓',d:'Altyapıdan çıkan gençlerin kalitesini ve gelişimini artırır'},dr:{n:'Kulüp doktoru',ic:'🩺',d:'Sakatlıkları azaltır, sakat oyuncuyu daha çabuk döndürür'},tic:{n:'Ticari direktör',ic:'💼',d:'Mağaza, loca ve ticari gelirleri büyütür'},gm:{n:'Kulüp müdürü',ic:'👔',d:'Tesis yatırımlarını planlar, kulüp içi olayları senin yerine çözer, federasyonla arayı düzeltir'}};
 const fY=(c,r)=>{const x=r==='td'?c.coach:c.st&&c.st[r];return x?(x.yet||0):0};
 const fAuto=c=>c.stAuto!==false;
 const fSal=(c,y)=>Math.round(LEAGUES[c.lv].rev*(.003+Math.pow(y/100,3)*.03)/1000)*1000;
