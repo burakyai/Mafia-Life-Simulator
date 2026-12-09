@@ -7,7 +7,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        // Sallayınca çıkan "Geri Al: Yazma" uyarısını kapat (oyunda yazı alanı var, sallama geri alması istenmiyor)
+        application.applicationSupportsShakeToEdit = false
         return true
     }
 
