@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.10-0030';
+const APPV='2026.12.11-0225';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -563,7 +563,7 @@ const ch=p=>Math.random()<p;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
 const fmt=n=>'₺'+Math.round(n).toLocaleString('tr-TR');
-const fmtS=n=>{const a=Math.abs(n);const s=n<0?'-':'';if(a>=1e9)return s+'₺'+(a/1e9).toLocaleString('tr-TR',{maximumFractionDigits:1})+' Mr';if(a>=1e6)return s+'₺'+(a/1e6).toLocaleString('tr-TR',{maximumFractionDigits:1})+' Mn';return fmt(n)};
+const fmtS=n=>{const a=Math.abs(n);const s=n<0?'-':'';if(a>=1e15)return s+'₺'+(a/1e15).toLocaleString('tr-TR',{maximumFractionDigits:1})+' Kt';if(a>=1e12)return s+'₺'+(a/1e12).toLocaleString('tr-TR',{maximumFractionDigits:1})+' Tr';if(a>=1e9)return s+'₺'+(a/1e9).toLocaleString('tr-TR',{maximumFractionDigits:1})+' Mr';if(a>=1e6)return s+'₺'+(a/1e6).toLocaleString('tr-TR',{maximumFractionDigits:1})+' Mn';return fmt(n)};
 let uid=0;
 
 /* ============ Veri ============ */
@@ -5497,7 +5497,7 @@ ACT.firm=id=>{const f=firmOf(id);if(!f)return;closeSheet();const sc=SEC(f.sec);c
       ...(f.pub&&f.own>.1?[{t:'📉 Hisse sat (%10)',sub:fmt(Math.round(f.pub.price*f.pub.lots*.1)),fn:()=>{const a=Math.round(f.pub.price*f.pub.lots*.1);f.own=Math.round((f.own-.1)*100)/100;S.money+=a;log(`${f.pub.tk}: %10 hisse sattın, ${fmt(a)}. Payın %${Math.round(f.own*100)}.`,'good')}}]:[]),
       {t:'🤝 Şirketi sat',sub:`${fmt(Math.round(v*f.own))}`,fn:()=>{const a=Math.round(v*f.own);S.money+=a;S.firms=S.firms.filter(x=>x!==f);log(`${f.name}'ı ${fmt(a)}'ye sattın.`,'gold');news(`${f.name} el değiştirdi`,1);danTeklif(f.name,'🏭',a)}},
       {t:'Kapat',fn:()=>{}}]})};
-function parseAmt(t){t=String(t||'').toLocaleLowerCase('tr-TR').replace(/₺|tl/g,'').trim();let m=1;if(/milyar|mr/.test(t))m=1e9;else if(/milyon|mn|m$/.test(t))m=1e6;else if(/bin|k$/.test(t))m=1e3;t=t.replace(/[a-zçğıöşü\s]/g,'');if(m>1)t=t.replace(',','.');else t=t.replace(/[.,]/g,'');const n=parseFloat(t);return isNaN(n)?0:Math.round(n*m)}
+function parseAmt(t){t=String(t||'').toLocaleLowerCase('tr-TR').replace(/₺|tl/g,'').trim();let m=1;if(/katrilyon|kt/.test(t))m=1e15;else if(/trilyon|tr$/.test(t))m=1e12;else if(/milyar|mr/.test(t))m=1e9;else if(/milyon|mn|m$/.test(t))m=1e6;else if(/bin|k$/.test(t))m=1e3;t=t.replace(/[a-zçğıöşü\s]/g,'');if(m>1)t=t.replace(',','.');else t=t.replace(/[.,]/g,'');const n=parseFloat(t);return isNaN(n)?0:Math.round(n*m)}
 function capModal(fid){const f=firmOf(fid);const mx=Math.max(0,S.money);queue({back:'sirket',title:`➕ ${f.name}'a sermaye`,text:`Cüzdanında ${fmt(mx)} var. Tutarı yaz (örn. 250000000, 250 milyon ya da 1,5 milyar).`+`<input id="nmBox" inputmode="decimal" autocomplete="off" placeholder="Tutar" oninput="window._nm=this.value" style="display:block;width:100%;margin-top:12px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--gold2);background:#0008;color:var(--text,#eee);font-size:18px;font-family:inherit;box-sizing:border-box">`,
   choices:[{t:'✍️ Yazdığım tutarı koy',fn:()=>{const a=Math.min(parseAmt((document.getElementById('nmBox')||{}).value||window._nm),S.money);if(a<=0){toast('Geçerli bir tutar yaz');return}spend(a);f.cash+=a;log(`${f.name}'a ${fmt(a)} sermaye koydun.`,'good')}},
     ...[1e6,1e7,1e8,1e9].filter(a=>a<=mx).map(a=>({t:fmt(a),fn:()=>{spend(a);f.cash+=a;log(`${f.name}'a ${fmt(a)} sermaye koydun.`,'good')}})),
