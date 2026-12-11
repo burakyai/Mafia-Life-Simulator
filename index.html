@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.11-0225';
+const APPV='2026.12.11-1100';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -3540,10 +3540,21 @@ function coQuarter(){const co=S.co;if(!co)return;
   co.projects=co.projects.filter(p=>p.state!=='done');
   if(co.mak){const busy=co.projects.filter(p=>p.state==='build').length;const idle=Math.max(0,co.mak-busy*2);if(idle){const m=M(80000)*idle;S.co.cash+=m;S.taxInc=(S.taxInc||0)+m;log(`🚜 ${idle} iş makinen kirada, ${fmt(m)} getirdi.`,'dim')}}
 }
+/* inşaattan kendine daire ayırma: sayıyı oyuncu seçer; inşaat sürerken rezerve edilir, bitince evlerine geçer */
+const pjAyirMax=p=>{const t=PJ(p.t);if(!t.res)return 0;if(p.state==='sale')return Math.max(0,p.units-p.presold-p.sold);if(p.state!=='build')return 0;return Math.max(0,Math.floor((p.units-Math.max(p.presold,Math.floor(p.units*.3)))*(p.sh||1)))};
+function pjAyirDo(p,n){const t=PJ(p.t);n=Math.min(n,Math.max(0,p.units-p.presold-p.sold));if(n<=0)return 0;const hid=COHK[t.id]?coHid(p.reg||'kartal',t.id):'rezidans';for(let i=0;i<n;i++)S.houses.push({uid:'h'+Date.now()+'_'+i+'_'+R(0,9999),t:hid,q:1,ten:null});p.sold+=n;if(!S.home)S.home=S.houses[S.houses.length-n].uid;if(p.units-p.presold-p.sold<=0&&p.state==='sale'){if(p.def){S.co.cash+=p.def;p.def=0}p.state='done';S.co.done++}return n}
+function pjKeepDo(p){if(!(p.keep>0))return;const n=pjAyirDo(p,p.keep);p.keep=0;if(n>0)log(`🔑 ${PJ(p.t).n}: ayırdığın ${n} ${n>1?'daire':'daire'} tapuya geçti, evlerine eklendi.`,'good')}
+function pjAyir(p){const t=PJ(p.t),mx=pjAyirMax(p),bld=p.state==='build',cur=p.keep||0;if(mx<=0&&!cur){toast('Ayrılabilecek daire kalmadı');return}
+  const opts=[...new Set([1,2,3,5,10,20,50,100].filter(n=>n<mx).concat(mx>0?[mx]:[]))];
+  queue({nofb:true,back:'insaat',title:`🔑 ${t.n} · Kendine ayır`,text:bld?`İnşaat sürerken ayırdığın daireler satışa çıkmaz; bina bitince tapuları sana geçer ve evlerine eklenir. Şu an ayrılmış: <b>${cur}</b>. En fazla <b>${mx}</b> daire ayırabilirsin (${p.units} birimin ${p.presold} tanesi ön satışta${(p.sh||1)<1?', kat karşılığı payın %'+Math.round(p.sh*100):''}).<br><br>Ayırdığın her daire şirketin satış gelirinden düşer.`:`Satılmamış <b>${mx}</b> birim var. Kaç tanesini kendine ayırmak istiyorsun? Seçtiklerin hemen evlerine eklenir; oturabilir, kiraya verebilir ya da ileride satabilirsin.<br><br>Ayırdığın her daire şirketin satış gelirinden düşer.`,choices:[
+    ...opts.map(n=>({t:n===mx?`Hepsi: ${n} daire`:`${n} daire`,sub:bld&&n===cur?'Şu anki seçim':'',fn:()=>{if(bld){p.keep=n;log(`🔑 ${t.n}: ${n} daireyi kendine ayırdın. Bina bitince evlerine eklenecek.`,'good')}else{const k=pjAyirDo(p,n);log(`🔑 ${t.n}'den ${k} birimi kendine ayırdın: ${HT(S.houses[S.houses.length-1].t).n}.`,'good')}afterChange()}})),
+    ...(bld&&cur?[{t:'Ayırmaktan vazgeç',sub:`${cur} daire yeniden satışa çıkar`,fn:()=>{p.keep=0;log(`${t.n}: ayırdığın daireleri satışa geri verdin.`,'dim');afterChange()}}]:[]),
+    {t:'Geri',fn:()=>{}}]})}
 ACT.pj=uid=>{const p=S.co.projects.find(x=>x.uid===uid);if(!p)return;const t=PJ(p.t);closeSheet();
   if(p.state==='build'){pjEnsure(p);const rem=Math.round(p.cost-p.paid),inst=Math.round(p.cost*.8/t.q),avail=Math.floor(p.units*.3)-p.presold,left=p.endT-Date.now(),sp=Math.round(p.cost*.05);
     return queue({back:'insaat',title:t.n,text:`${pjStage(p)[1]} aşamasında (%${pjPct(p)})${p.reg?` · 📍 ${RG(p.reg)[1]}`:''}${p.land==='kat'?' · Kat karşılığı':''}${p.contract?` · Hakediş ${fmt(p.contract)}`:''}<br>Kalan süre: <b><span data-cd="${p.endT}">${fmtT(left)}</span></b> (gerçek saat). Taksitler ${Math.min(p.prog,t.q)}/${t.q} ödendi, çeyreklik ${fmt(inst)}. Kalan ödeme ${fmt(rem)}; süre bitince kalan borç tek seferde ödenir.${p.delay?` ${p.delay} taksit gecikti.`:''} ${p.launder?`Projeye gömülen kayıt dışı para: ${fmt(p.launder)}.`:''}${p.loan?`<br>🏦 Banka kredisi: ${fmt(p.loan)} (taksitlerin %70'i bankadan)`:''}`,choices:[
       ...(left>0?[{t:`🎟 ${tixNeed(left)} bilet: hemen bitir`,sub:`Elinde ${tix()} bilet · 1 bilet = 30 dk${rem>0?` · Kalan borç ${fmtS(rem)} de ödenir`:''}`,dis:rem>0&&!cCan(rem),fn:()=>{if(!tixUse(tixNeed(p.endT-Date.now())))return;p.endT=Date.now();pjCheck(p);log(`🎟 Biletle ${t.n} inşaatı hemen bitti.`,'dim')}}]:[]),
+      ...(t.res&&(pjAyirMax(p)>0||p.keep)?[{t:'🔑 Kendine daire ayır',sub:p.keep?`${p.keep} daire ayrıldı · değiştir`:`Bitince evlerine eklenir · en fazla ${pjAyirMax(p)}`,fn:()=>setTimeout(()=>pjAyir(p),50)}]:[]),
       {t:'⚡ Ekstra vardiya',sub:left>0?`${fmtS(sp)} · Kalan süre yarıya iner`:'İnşaat bitti',dis:left<=0||!cCan(sp),fn:()=>{if(!cPay(sp))return;p.endT=Date.now()+Math.round((p.endT-Date.now())/2);log(`${t.n}: vardiyalar ikiye çıktı, kalan süre yarıya indi.`,'good')}},
       ...(left<=0&&rem>0?[{t:'Kalan borcu öde, teslim al',sub:fmtS(rem),dis:!cCan(rem),fn:()=>{pjCheck(p)}}]:[]),
       ...(avail>0&&t.u>1?[{t:'Ön satış yap',sub:`${avail} birim · %80 fiyatla ${fmt(Math.round(avail*upNow(p)*.8))}`,fn:()=>{const m=pjCash(p,Math.round(avail*upNow(p)*.8));S.co.cash+=m;p.presold+=avail;S.taxInc=(S.taxInc||0)+Math.round(m*.3);log(`${t.n}: ${avail} birim maketten satıldı, ${fmt(m)}.`,'good')}}]:[]),
@@ -3561,7 +3572,7 @@ ACT.pj=uid=>{const p=S.co.projects.find(x=>x.uid===uid);if(!p)return;const t=PJ(
      {t:'👑 Yabancıya dövizle sat',sub:!S.premium?'Dayı Paketi':p.fy===S.age?'Bu yıl yapıldı':`Arap ve Rus alıcılar · ${Math.ceil(left*.3)} birim tam fiyat +%5 · yılda bir`,dis:S.premium&&p.fy===S.age,pr:true,fn:()=>{if(!S.premium)return dayiShop();const n=Math.ceil(left*.3);const m=pjCash(p,Math.round(n*pr*1.05));S.co.cash+=m;p.sold+=n;p.fy=S.age;S.taxInc=(S.taxInc||0)+Math.max(0,m-p.cost*n/p.units);log(`👑 ${t.n}: ${n} birim yabancı alıcılara dövizle satıldı, ${fmt(m)}.`,'gold');if(p.units-p.presold-p.sold<=0){p.state='done';S.co.done++}}},
      ...(t.res?[{t:'👑 Kuruma toptan kirala',sub:!S.premium?'Dayı Paketi':`Yurt, otel zinciri ya da kamu kurumu · çeyreklik ~${fmtS(pr*left*.012*(p.sh||1))} · boş daire gideri biter`,pr:true,fn:()=>{if(!S.premium)return dayiShop();p.state='rent';p.bulk=1;log(`👑 ${t.n}: kalan ${left} birim bir kuruma toptan kiralandı.`,'gold')}}]:[])]:[]),
     {t:'Hepsini hemen sat',sub:`%10 iskontoyla ${fmt(Math.round(left*pr*.9*.96*pjGlut(p)*(p.sh||1)))}`,fn:()=>{const m=pjCash(p,Math.round(left*pr*.9*.96*pjGlut(p)));if(p.def){S.co.cash+=p.def;p.def=0}S.co.cash+=m;p.sold+=left;S.taxInc=(S.taxInc||0)+Math.max(0,m-p.cost*left/p.units);p.state='done';S.co.done++;log(`${t.n}: kalan ${left} birim toptan satıldı, ${fmt(m)}.`,'gold')}},
-    ...(t.res&&left>0?[{t:'Bir daireyi kendine ayır',sub:'Evlerine eklenir',fn:()=>{p.sold++;S.houses.push({uid:'h'+Date.now(),t:COHK[t.id]?coHid(p.reg||'kartal',t.id):'rezidans',q:1,ten:null});if(!S.home)S.home=S.houses[S.houses.length-1].uid;log(`${t.n}'den bir birimi kendine ayırdın: ${HT(S.houses[S.houses.length-1].t).n}.`,'good')}}]:[]),
+    ...(t.res&&left>0?[{t:'🔑 Kendine daire ayır',sub:`Kaç tane istersen · ${left} birim satılmadı`,fn:()=>setTimeout(()=>pjAyir(p),50)}]:[]),
     {t:'Kapat',fn:()=>{}}]})};
 
 const KMJ=()=>PROJ.filter(t=>t.kamu);
@@ -3624,7 +3635,7 @@ function pjCheck(p){if(p.state!=='build')return false;pjEnsure(p);if(Date.now()<
   const rem=Math.round(p.cost-p.paid);const my=Math.round(rem*(1-(p.lf||0)));if(rem>0){cFund(my);if(cC()<my){if(!p.wait){p.wait=1;log(`🏗 ${t.n}: inşaat bitti ama kalan ${fmt(my)} ödenmeden teslim alınamıyor.`,'bad')}return false}cSpend(my);p.paid+=rem;p.loan=(p.loan||0)+rem-my}
   if(p.risk||p.imar){co.built=co.built||[];co.built.push({n:t.n,y:gYear(),risk:p.risk||0,imar:p.imar||0,reg:p.reg})}
   if(t.kamu){p.prog=t.q;p.state='done';co.done++;const c=pjCash(p,p.contract||t.cost*1.25);S.co.cash+=c;S.taxInc=(S.taxInc||0)+Math.max(0,c-p.cost);co.rep=clamp(co.rep+6);log(`🏛 ${t.n} devlete teslim edildi. Hakediş: ${fmt(c)}.`,'gold');news(`${co.name} ${t.n} projesini teslim etti`,2);toast(`🏛 ${t.n} teslim edildi`);return true}
-  p.prog=t.q;p.state='sale';log(`🏗 ${t.n} tamamlandı! ${p.units-p.presold} birim satışa hazır.`,'gold');toast(`🏗 ${t.n} tamamlandı!`);if(t.cls>=1)news(`${co.name} ${t.n} projesini teslim etti`,t.cls>=2?2:1);co.rep=clamp(co.rep+(p.qual==='lux'?8:p.qual==='std'?4:1)+(p.tas==='kur'?4:0));
+  p.prog=t.q;p.state='sale';log(`🏗 ${t.n} tamamlandı! ${p.units-p.presold-(p.keep||0)} birim satışa hazır.`,'gold');try{pjKeepDo(p)}catch(e){console.error(e)}toast(`🏗 ${t.n} tamamlandı!`);if(t.cls>=1)news(`${co.name} ${t.n} projesini teslim etti`,t.cls>=2?2:1);co.rep=clamp(co.rep+(p.qual==='lux'?8:p.qual==='std'?4:1)+(p.tas==='kur'?4:0));
   if(p.launder){const back=Math.round(p.launder*.9);S.co.cash+=back;log(`Projeye gömülen ${fmt(p.launder)}, satış geliri olarak temiz döndü: ${fmt(back)}.`,'good')}
   if(p.qual==='ucuz'&&ch(.25)){co.rep=clamp(co.rep-25);add('heat',15);log(`${t.n} binalarında çatlaklar çıktı! Skandal büyüyor.`,'bad');news(`${co.name} binalarında çatlak skandalı`,3)}
   return true}
