@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.11-1100';
+const APPV='2026.12.13-1930';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -1457,7 +1457,7 @@ function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();r
 function ensure(){
   ['cars','jewels','staff','friends','houses'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
   if(S.car===undefined)S.car=null;if(S.home===undefined)S.home=null;if(!S.hidx)S.hidx=1;
-  if(!S.bank)S.bank={dep:0,score:1200,loan:null,card:null};try{hatFix()}catch(e){}if(S.yol===undefined&&S.age>20&&inUW()&&!(S.job&&S.job.id==='avukat'&&!(S.stats&&S.stats.crimes>0)&&!S.family&&!S.org))S.yol='mafya';try{mbBkSync()}catch(e){}
+  if(!S.bank)S.bank={dep:0,score:1200,loan:null,card:null};try{hatFix()}catch(e){}if(S.yol===undefined&&S.age>20&&inUW()&&!(S.job&&S.job.id==='avukat'&&!(S.stats&&S.stats.crimes>0)&&!S.family&&!S.org))S.yol='mafya';try{mbBkSync()}catch(e){}try{bankOnar()}catch(e){console.error(e)}
   if(!S.stocks)S.stocks={};
   try{if(typeof xstSync==='function')xstSync()}catch(e){}
   if(!S.px)S.px={};STOCKS.forEach(s=>{if(!S.px[s.id])S.px[s.id]={p:s.p,h:[s.p],n:gauss()}});
@@ -1773,6 +1773,8 @@ function inherit(id){
     tree:[...(P.tree||[]),{name:`${P.first} ${P.last}`,g:P.gender||'e',by:P.birthYear||1996,age:P.age,rank:rankN(rank()),cause:P.cause,look:P.look,family:P.family,kids:P.kids.map(x=>x.name),heir:k.name,lk:P.lakapN||''}],
     log:[{age:k.age,q:k.age>=14?(P.q||0):undefined,lines:[]}]};
   ['hold','dist','ort','yap','ord2','carUnl','wtm','kv','gsec','artists'].forEach(k=>{if(P[k]!==undefined&&N[k]===undefined)N[k]=P[k]});
+  N.bdep={...(P.bdep||{})};N.myBks=(P.myBks||[]).map(x=>({...x}));
+  {const od=Object.values(P.cards||{}).reduce((t,c)=>t+((c&&c.debt)||0),0);if(od>0)N.money=Math.max(0,N.money-od)}
   S=N;ensure();
   const parentWord=(P.gender==='k'?'Annen':'Baban');
   log(`${parentWord} ${P.first} ${P.last} toprağa verildi. ${S.gen}. kuşak olarak hayat sende devam ediyor.`,'gold');
@@ -2210,7 +2212,7 @@ ACT.svcask=()=>{const J=S.job;if(!J||!J.svc)return;if(!useAct('zam','Zam iste'))
 function svcQuarter(){const J=S.job;if(!J||!J.svc||S.jail)return;{const cap=svcCap(J);if(J.sal>cap){J.sal=cap;log(`İşyerin maaşları yeniden düzenledi. ${J.n} pozisyonunun tavanı yıllık ${fmt(cap)}.`,'dim')}}J.perf=Math.max(0,Math.min(100,J.perf+R(-6,3)+(S.heat>=70?-4:0)));
   if(J.perf<15&&ch(.5)){log(`${J.n} işinden kovuldun. Patron performansından memnun değildi.`,'bad');S.job=null;return}
   if(ch(.04)){const e=pick(['Bir müşteri bahşiş olarak '+fmt(Math.round(5e3*(S.cpi||1)))+' bıraktı.','Patron bayram ikramiyesi dağıttı.']);S.money+=Math.round(5e3*(S.cpi||1));log(e,'good')}}
-EXTRA.meslek=()=>{let h='';const J=S.job;
+EXTRA.meslek=()=>{let h='';const J=S.job;h+=uwMeslekH();
   if(J){h+=`<div class="sum"><div><span>İşin</span><b>${J.n}</b></div>${J.svc?`<div><span>İşyeri</span><b>${SV(J.id)[2]}</b></div>`:''}<div><span>Yıllık maaş</span><b>${fmt(Math.round(J.sal*(1+Math.min(.5,(J.q||0)*.01))))}</b></div><div><span>Çeyreklik maaş</span><b style="color:var(--good)">${fmt(Math.round(J.sal*.25*(1+Math.min(.5,(J.q||0)*.01))))}</b></div><div><span>Kıdem</span><b>${fmtJ((J.q||0)/4)}</b></div>${J.svc?`<div><span>Performans</span><b style="color:${J.perf<30?'var(--bad)':'var(--gold)'}">%${J.perf}</b></div>`:''}</div>`;
     if(J.svc){h+=row('data-x="svcwork:"','💪','Daha çok çalış','Performans artar · Mutluluk biraz düşer',actDone('calis')?'Bitti':'',actDone('calis')||!!S.jail);
       h+=row('data-x="svcask:"','📈',J.lv>=2?'Zam iste':'Terfi iste',J.lv>=2?'En üst kademedesin':`Sıradaki: ${SV(J.id)[3][J.lv+1]} · %70 performans ve 1 yıl kıdem gerekir`,actDone('zam')?'Bitti':'',actDone('zam')||!!S.jail)}
@@ -3858,6 +3860,11 @@ const TERMS=[{q:1,n:'3 ay',b:-.05},{q:2,n:'6 ay',b:-.025},{q:4,n:'1 yıl',b:0},{
 const bkOwn=id=>!!(S&&S.mybank&&S.mybank.bid===id);
 const myBkDef=m=>{const T=MBL[m.logo%10],own=bkOwn(m.id);return{id:m.id,n:own?S.mybank.name:m.name,c:T[0],l:'',my:1,logo:m.logo,d:own?'Kendi bankan. Yatırdığın para bankanın mevduatına eklenir, banka onu krediye çevirir. Bütün kartlar sana açık.':'Senin kurduğun banka. Artık başkasının ama hesabın ve kartın duruyor.',adj:0,g:`linear-gradient(135deg,${T[0]},${T[1]})`,sl:own?'Sahibi sensin':'Kurucusu sensin',f:'Georgia,serif',ac:'#ffffff'}};
 const myBks=()=>((S&&S.myBks)||[]).map(myBkDef);const bkAll=()=>BANKS.concat(myBks());
+/* artık var olmayan bir bankaya bağlı hesaplar ekranı çökertmesin: parası Boğaz vadesize aktarılır */
+function bankOnar(){if(!S||!S.bank)return;let t=0;if(Array.isArray(S.accts)){S.accts=S.accts.filter(a=>{if(a&&BK(a.bank))return true;if(a)t+=a.amt||0;return false})}
+  if(S.bdep)Object.keys(S.bdep).forEach(k=>{if(!BK(k)){t+=S.bdep[k]||0;delete S.bdep[k]}});
+  if(S.cards)Object.keys(S.cards).forEach(k=>{if(!BK(k))delete S.cards[k]});if(S.cardMain&&!kkGet(S.cardMain))S.cardMain=undefined;
+  if(t>0){S.bank.dep=(S.bank.dep||0)+Math.round(t);try{if(S.log&&S.log.length)log(`🏦 Kapanan bir bankadaki hesapların tasfiye edildi: ${fmt(Math.round(t))} Boğaz Bankası vadesiz hesabına aktarıldı.`,'good')}catch(e){}}}
 function mbBkSync(){if(!S)return;S.myBks=S.myBks||[];const mb=S.mybank;if(mb){if(!mb.bid||!S.myBks.some(x=>x.id===mb.bid)){mb.bid=mb.bid||('my'+(S.myBks.length+1));S.myBks.push({id:mb.bid,name:mb.name,logo:mb.logo})}else{const e=S.myBks.find(x=>x.id===mb.bid);e.name=mb.name;e.logo=mb.logo}}}
 const bkT=id=>{if(BKT[id])return BKT[id];const b=BK(id);if(!b||!b.my)return BKT.bogaz;const T=MBL[b.logo%10];return{pg:'#f3f4f7',hd:`linear-gradient(160deg,${T[0]},${T[1]})`,ac:T[0],ac2:T[1],cd:'#fff',tx:'#15171c',sb:'#6f7480',ln:'#dfe2e8',r:14,f:'Georgia,serif'}};
 const kkT=id=>KKT[id]||['Klasik','Gold','Black'];
@@ -6728,7 +6735,7 @@ ACT.gmmg=k=>{if(!gmOK())return;closeSheet();const back=()=>setTimeout(()=>{toast
 EXTRA.gm=()=>{if(!gmOK())return['GM','<p class="note">Kapalı.</p>'];let h='';
   if(!GMP.length){h+='<p class="note" style="color:#6cf">🛠 Yaratıcı mod. Burada yaptığın her değişiklik anında kayda işlenir. Yanlış bir değer oyunu bozabilir; emin olmadığın alanlara dokunma.</p>';
     const Q_=[['money','💰'],['black','🖤'],['health','❤️'],['happy','😊'],['respect','🎖'],['heat','🚨'],['fame','⭐'],['age','🎂'],['kb','🕶'],['guz','💎'],['zek','🧠']];
-    h+='<div class="sec">Yol</div>'+row('data-x="gmyol:"','⚖️','Yol',`Dokun: değiştir`,S.yol==='kabadayi'?'Kabadayı':S.yol==='mafya'?'Mafya':'Seçilmedi',false)+(S.yol==='kabadayi'?row('data-x="gmhz:"','🕊️','Mahalle Huzuru','',String(S.huzur===undefined?50:S.huzur),false)+row('data-x="gmyz:"','🖤','Yozlaşma','',String(S.yoz||0),false)+row('data-x="gmkt:"','🗺️','Kabadayılık aşaması','Dokun: değiştir',KTN[S.kT||0],false):'');
+    h+='<div class="sec">Yol</div>'+row('data-x="gmrutbe:"','🎖','Unvan / rütbe','Dokun: seç (Ayakçı, Tetikçi, Kabadayı…)',rankN(rank()),false)+row('data-x="gmyol:"','⚖️','Yol',`Dokun: değiştir`,S.yol==='kabadayi'?'Kabadayı':S.yol==='mafya'?'Mafya':'Seçilmedi',false)+(S.yol==='kabadayi'?row('data-x="gmhz:"','🕊️','Mahalle Huzuru','',String(S.huzur===undefined?50:S.huzur),false)+row('data-x="gmyz:"','🖤','Yozlaşma','',String(S.yoz||0),false)+row('data-x="gmkt:"','🗺️','Kabadayılık aşaması','Dokun: değiştir',KTN[S.kT||0],false):'');
     h+='<div class="sec">Hızlı ayar</div>';Q_.forEach(([k,ic])=>h+=row(`data-x="gmq:${k}"`,ic,GML[k]||k,'',gmFmt(S[k]===undefined?0:S[k]),false));
     if(S.bank)h+=row('data-x="gmb:"','🏦','Banka vadesiz','',gmFmt(S.bank.dep),false);
     h+='<div class="sec">Şirket kasaları</div>';[['label','💿','Müzik şirketi'],['co','🏗','İnşaat'],['gal','🏪','Galeri'],['yap','🎬','Yapım'],['club','⚽','Kulüp']].forEach(([k,ic,n])=>{if(S[k])h+=row(`data-x="gmc:${k}"`,ic,n+' kasası',S[k].name||'',gmFmt(S[k].cash||0),false)});
@@ -6761,6 +6768,14 @@ EXTRA.gm=()=>{if(!gmOK())return['GM','<p class="note">Kapalı.</p>'];let h='';
     if(ks.length>160)h+=`<p class="note">İlk 160 alan gösteriliyor (${ks.length}).</p>`}
   return['🛠 GM modu',h]};
 ACT.gmq=k=>{closeSheet();gmInput(GML[k]||k,S[k]===undefined?0:S[k],v=>{S[k]=v;if(k==='age')S.q=S.q||0})};
+ACT.gmrutbe=()=>{if(!gmOK())return;closeSheet();const kab=S.yol==='kabadayi',L=kab?KRANK:RANKS.map(r=>r.n),cur=rank();
+  const set=i=>()=>{if(!S.yol)yolSet('mafya',1);S.uw=1;let note='';
+    if(kab){if(i>=4&&!S.org){i=3;note=' Ağa ve üstü için teşkilat gerekir; en yüksek teşkilatsız unvana ayarlandı.'}}
+    else if(!S.org){if(i>=2&&!S.family)S.family=FAMILIES[0].n;S.boss=i>=5&&!!S.family}
+    S.respect=clamp(i>=5?Math.max(S.respect,RANKS[5].r):RANKS[i].r+(i<5?Math.min(5,RANKS[i+1].r-RANKS[i].r-1):0));S.lastRank=rank();save();toast(`Unvan: ${rankN(rank())}.${note}`);afterChange();setTimeout(()=>openSheet('gm'),60)};
+  queue({nofb:true,back:'gm',title:'🎖 Unvan / rütbe',text:`Şu an: <b>${rankN(cur)}</b>${S.yol?'':' (yeraltında değilsin; bir unvan seçersen mafya yoluna girersin)'}. Seçtiğin unvana göre saygı puanın ve gerekiyorsa aile bağın ayarlanır. Yolu (mafya / kabadayı) üstteki "Yol" satırından değiştirirsin.`,choices:[...L.map((n,i)=>({t:n,sub:i===cur&&inUW()?'Şu anki':'',fn:set(i)})),
+    {t:'Sivil ol',sub:'Yeraltından çık: yol, aile ve patronluk sıfırlanır',fn:()=>{S.yol=undefined;S.uw=0;S.family=null;S.boss=false;S.lastRank=rank();save();toast(inUW()?'Yol sıfırlandı; sabıka, kara para ya da teşkilat durdukça yeraltında sayılırsın.':'Artık sivilsin.');afterChange();setTimeout(()=>openSheet('gm'),60)}},{t:'Vazgeç',fn:()=>{}}]})};
+const uwMeslekH=()=>{try{if(S.yol==='polis'||!inUW()||S.age<14)return '';const yer=S.org?S.org.name:S.family||(S.yol==='kabadayi'?'Mahalle':'Bağımsız');return `<div class="sec">Yeraltındaki yerin</div><div class="sum"><div><span>Unvan</span><b style="color:var(--gold)">${rankN(rank())}</b></div><div><span>Bağlı olduğun yer</span><b>${yer}</b></div><div><span>Yol</span><b>${S.yol==='kabadayi'?'Kabadayı':'Mafya'}</b></div></div>`+(gmOK()?row('data-x="gmrutbe:"','🛠','Unvanı değiştir','Yaratıcı mod',rankN(rank()),false):'')}catch(e){return ''}};
 ACT.gmyol=()=>{const y=S.yol==='kabadayi'?'mafya':S.yol==='mafya'?undefined:'kabadayi';if(y)yolSet(y,1);else{S.yol=undefined}openSheet('gm')};ACT.gmhz=()=>{closeSheet();gmInput('Mahalle Huzuru (0-100)',S.huzur||0,v=>S.huzur=clamp(v))};ACT.gmkt=()=>{S.kT=((S.kT||0)+1)%3;if(S.kT)kcEnsure();openSheet('gm')};ACT.gmyz=()=>{closeSheet();gmInput('Yozlaşma (0-100)',S.yoz||0,v=>S.yoz=clamp(v))};
 ACT.gmb=()=>{closeSheet();gmInput('Banka vadesiz',S.bank.dep,v=>S.bank.dep=v)};
 const gmTF=()=>isTestBuild()||window.__gmTF===1;
