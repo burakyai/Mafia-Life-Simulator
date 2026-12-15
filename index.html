@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.14-0945';
+const APPV='2026.12.15-1540';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -10068,7 +10068,7 @@ const SYP=[
   {id:'kok',n:'Kökler Partisi',k:'KÖP',c:'#8a5a2f',y:'Muhafazakâr milliyetçi',d:'Anadolu\'da ve kenar mahallelerde güçlü',v:15},
   {id:'ynp',n:'Yeni Nesil Partisi',k:'YNP',c:'#2f7fe0',y:'Liberal, genç',d:'Üniversitelilerde ve beyaz yakada güçlü',v:12},
   {id:'yap',n:'Yeşil Adalet Partisi',k:'YAP',c:'#2a9d5a',y:'Çevreci sol',d:'Küçük ama sesi yüksek; gençlerde yükselişte',v:7}];
-const SYPf=id=>SYP.find(p=>p.id===id)||SYP[0];
+const SYPf=id=>{if(id==='benim'&&!SYP.some(p=>p.id==='benim'))syPSync();return SYP.find(p=>p.id===id)||SYP[0]};
 /* Kademeler. kol: gk = gençlik kolları (18-30), ana = ana kademe. o: teşkilat gücü eşiği, l: genel başkanla ilişki eşiği, yol: atama | kongre */
 const SYK={
   uye:{n:'Parti üyesi',kol:'ana',s:0},
@@ -10110,7 +10110,7 @@ const syGenelMi=(y,q)=>(y-2023)%5===0&&q===1, syYerelMi=(y,q)=>(y-2024)%5===0&&q
 const syKongreMi=(y,q)=>y%3===0&&q===3, syKurultayMi=(y,q)=>y%3===1&&q===2;
 function syNext(f){let y=syYil(),q=S.q||0;for(let i=0;i<60;i++){q++;if(q>3){q=0;y++}if(f(y,q))return y+' '+SEASONS[q]}return '—'}
 
-function syW(){if(!S.syW){const v={};SYP.forEach(p=>v[p.id]=p.v+R(-3,3));const lid={};SYP.forEach(p=>lid[p.id]=SYAD());S.syW={v,lid,ikt:'ufuk',cb:{ad:lid.ufuk,p:'ufuk',y:syYil()-R(0,4)},il:{},son:[]}}const W=S.syW;if(!W.il[syIl()]){const b={};SYP.forEach(p=>b[p.id]=R(-6,6));W.il[syIl()]=b}return W}
+function syW(){syPSync();if(!S.syW){const v={};SYP.forEach(p=>v[p.id]=p.v+R(-3,3));const lid={};SYP.forEach(p=>lid[p.id]=SYAD());S.syW={v,lid,ikt:'ufuk',cb:{ad:lid.ufuk,p:'ufuk',y:syYil()-R(0,4)},il:{},son:[]}}const W=S.syW;if(!W.il[syIl()]){const b={};SYP.forEach(p=>b[p.id]=R(-6,6));W.il[syIl()]=b}return W}
 const syOy=(pid,yerel)=>{const W=syW(),b=(W.il[syIl()]||{})[pid]||0;return Math.max(1,W.v[pid]+b+(yerel?R(-2,2):0))};
 function sy(){return S.sy}
 const syKirli=()=>!!(inUW()||rank()>0||(S.black||0)>0||(S.stats&&S.stats.crimes>0)||(S.jailYears||0)>0||S.jail);
@@ -10156,6 +10156,7 @@ function syUyar(go){if(!syAktif()||SYONAY)return go();closeSheet();queue({nofb:t
 function syQ(){if(!SIYASET_ON||!S.sy||!(S.sy.p||S.sy.gor))return;const s=S.sy;if(s.yasak)return;
   syKontrol('yeraltı bağlantısı');if(s.yasak)return;
   if(s.aday&&s.aday.kampQ!==undefined&&s.aday.kampQ<QS()){try{syOyla(s.aday,s.aday.kamp||0)}catch(e){console.error(e);s.aday=null}}
+  try{syPartiQ()}catch(e){console.error(e)}
   if(s.p&&s.kad.startsWith('gk_')&&S.age>30)syGkCik();
   const m=syMaas();if(m&&!S.jail){const q=Math.round(m/4);S.money+=q;S.taxInc=(S.taxInc||0)+q;log(`🏛 ${SYG[s.gor.t].n} maaşı: ${fmt(q)}.`,'dim')}
   s.org=clamp(s.org-(s.gor?.4:.8));s.halk=clamp(s.halk-.6);
@@ -10164,7 +10165,7 @@ function syQ(){if(!SIYASET_ON||!S.sy||!(S.sy.p||S.sy.gor))return;const s=S.sy;if
   if(!s.p){if(syYerelMi(y,q))sySecim('yerel');else if(syGenelMi(y,q))sySecim('genel');else{let yy=y,qq=q+1;if(qq>3){qq=0;yy++}if(syYerelMi(yy,qq))syAdayCagri('yerel');else if(syGenelMi(yy,qq))syAdayCagri('genel')}return}
   if(syKongreMi(y,q))syKongre();else if(syKurultayMi(y,q))syKurultay();
   else if(syYerelMi(y,q))sySecim('yerel');else if(syGenelMi(y,q))sySecim('genel');
-  else{const nx=(f)=>{let yy=y,qq=q+1;if(qq>3){qq=0;yy++}return f(yy,qq)};if(nx(syYerelMi))syAdayCagri('yerel');else if(nx(syGenelMi))syAdayCagri('genel');else syAtama()||syEv()}
+  else{const nx=(f)=>{let yy=y,qq=q+1;if(qq>3){qq=0;yy++}return f(yy,qq)},nx2=(f)=>{let yy=y,qq=q+2;if(qq>3){qq-=4;yy++}return f(yy,qq)};if(nx(syYerelMi))syAdayCagri('yerel');else if(nx(syGenelMi))syAdayCagri('genel');else if(nx2(syGenelMi)&&syBenim()&&s.kad==='genel'&&syW().v.benim<SYBARAJ+3&&syIttifak()){}else syAtama()||syEv()}
 }
 /* Gençlik kollarından ana kademeye geçiş (30 yaş) */
 function syGkCik(){const s=S.sy,lv=SYK[s.kad].s;const yeni=lv>=4?'mkyk':lv>=3?'il_yk':lv>=2?'ilce_yk':s.ana||'uye';if(SYK[yeni].s>SYK[s.ana||'uye'].s)s.ana=yeni;const eski=SYK[s.kad].n;s.kad=s.ana;log(`🏛 Otuz yaşını geçtin, gençlik kollarından ayrıldın. ${eski} olarak bıraktığın yerden ana kademede ${SYK[s.kad].n} oldun.`,'gold');syGec(`Gençlik kollarından ana kademeye geçti: ${SYK[s.kad].n}`)}
@@ -10185,7 +10186,7 @@ function syKongre(){const s=S.sy;const nx=Object.entries(SYK).find(([k,v])=>v.us
     {t:'Rakibini destekle, yanına al',fn:()=>{rk.rel=clamp(rk.rel+18);syAdd('org',3);log(`🏛 ${rk.ad} kongreyi kazandı ve sana teşekkür etti. Teşkilatta "uzlaşmacı" diye anılıyorsun.`,'dim')}},
     {t:'Bu kongrede yarışma',fn:()=>log('Kongreyi kenardan izledin.','dim')}]})}
 /* Kurultay (büyük kongre): genel başkanlık yarışı ya da MKYK */
-function syKurultay(){const s=S.sy;const L=syAgR('lider');
+function syKurultay(){const s=S.sy;if(s.kad==='genel')return syLiderKurultay();const L=syAgR('lider');
   if(s.kad==='gby'||(s.kad==='mkyk'&&s.org>=86)){queue({nofb:true,title:'🏛 Olağan kurultay',text:`Kurultay toplanıyor. Genel başkan ${L.ad} yeniden aday. Delegeler arasında "değişim" sesleri var. Karşısına çıkacak mısın?`,choices:[
       {t:'Genel başkanlığa aday ol',fn:()=>{const ben=s.org*.6+s.halk*.3+R(-10,10),o=L.rel*.3+R(45,62);if(ben>o){const W=syW();W.lid[s.p]=`${S.first} ${S.last}`;(s.done=s.done||{}).genel=1;s.kad='genel';s.ana='genel';s.lider=100;L.ad=`${S.first} ${S.last}`;add('respect',8);S.fame=clamp((S.fame||0)+15);log(`👑 Kurultayı kazandın! Artık ${SYPf(s.p).n} Genel Başkanısın.`,'gold');syGec('Genel başkan seçildi');news(`${SYPf(s.p).n}'nin yeni genel başkanı ${S.first} ${S.last}`,4)}else{syAdd('lider',-30);syAdd('org',-12);if(s.kad==='gby'){s.kad='mkyk';s.ana='mkyk'}log(`🗳 Kurultayı ${L.ad} kazandı. Karşısına çıktığın için yönetimden tasfiye edildin.`,'bad');syGec('Kurultayda kaybetti')}}},
       {t:'Genel başkanın yanında dur',fn:()=>{syAdd('lider',12);syAdd('org',2);log(`${L.ad} kurultayı rahat geçti. Sadakatini unutmayacak.`,'good')}}]});return}
@@ -10195,7 +10196,7 @@ function syKurultay(){const s=S.sy;const L=syAgR('lider');
 /* Hangi koltuklar için aday adayı olabilirsin */
 function syKoltuk(tur){const s=S.sy,lv=SYK[s.ana||'uye'].s,gl=SYK[s.kad]&&SYK[s.kad].kol==='gk'?SYK[s.kad].s:0,out=[];if(!s.p)return tur==='yerel'?['ilceBB']:['mv'];
   if(tur==='yerel'){if(lv<4&&!(s.gor&&s.gor.t!=='meclis'))out.push('meclis');if(lv>=2||gl>=3||s.org>=45||s.gor)out.push('ilceBB');if(lv>=4||(s.gor&&s.gor.t==='ilceBB')||s.org>=70)out.push('bsb')}
-  else{const W=syW(),cbN=W.cb&&W.cb.me?(W.cb.n||1):0;out.push('mv');if(s.kad==='genel'&&syW().v[s.p]>=18&&cbN<2)out.push('cb')}
+  else{const W=syW(),cbN=W.cb&&W.cb.me?(W.cb.n||1):0;out.push('mv');if(s.kad==='genel'&&syW().v[s.p]>=18&&cbN<2&&!s.ittifak)out.push('cb')}
   return out}
 function syAdayCagri(tur){const s=S.sy;if(s.aday||(s.acQ||0)===QS())return;s.acQ=QS();const e=syEngel('aday'),ks=syKoltuk(tur);
   const gor=s.gor&&SYG[s.gor.t];
@@ -10207,9 +10208,9 @@ function syBasvur(k){const s=S.sy,G=SYG[k];if(G.fee&&!pay(Math.round(G.fee*(S.cp
   if(!s.p){s.aday={t:k,sira:1,bag:1};log(`📋 ${G.n} için bağımsız adaylığın kabul edildi.`,'gold');syGec(`${G.n} bağımsız adayı`);return}
   /* Genel merkez listeyi belirler: teşkilat gücü, genel başkanla ilişki ve halk desteği */
   if(k==='cb'){s.aday={t:k,sira:1};log('👑 Partin seni Cumhurbaşkanı adayı ilan etti.','gold');news(`${SYPf(s.p).n} Cumhurbaşkanı adayını açıkladı: ${S.first} ${S.last}`,4);return}
-  const sc=s.org*.45+s.lider*.35+s.halk*.2+(s.gor?8:0)+R(-8,8),need=k==='meclis'?25:k==='ilceBB'?48:k==='bsb'?66:45;
+  const sc=s.kad==='genel'?100:s.org*.45+s.lider*.35+s.halk*.2+(s.gor?8:0)+R(-8,8),need=k==='meclis'?25:k==='ilceBB'?48:k==='bsb'?66:45;
   if(sc<need){syAdd('lider',-2);log(`📋 Parti ${G.n} için seni aday göstermedi. "Bir dahaki sefere" dediler.`,'bad');syGec(G.n+' aday adaylığı reddedildi');return}
-  let sira=1;if(k==='mv'||k==='meclis')sira=Math.max(1,Math.round(1+(100-sc)/(k==='mv'?3.2:2.5)));
+  let sira=1;if((k==='mv'||k==='meclis')&&s.kad!=='genel')sira=Math.max(1,Math.round(1+(100-sc)/(k==='mv'?3.2:2.5)));
   s.aday={t:k,sira};log(`📋 ${SYPf(s.p).n} seni <b>${G.n}</b> adayı gösterdi${k==='mv'?`: ${syIl()} listesinde ${sira}. sıradasın`:k==='meclis'?`: listede ${sira}. sıradasın`:''}.`,'gold');syGec(`${G.n} adayı${k==='mv'?' ('+sira+'. sıra)':''}`);if(k!=='meclis')news(`${SYPf(s.p).k}'nin ${G.n.toLocaleLowerCase('tr-TR')} adayı ${S.first} ${S.last}`,2)}
 /* Kampanya: seçim çeyreğinde harcamayı seç, sonra sandık */
 function sySecim(tur){const W=syW();const s=S.sy,a=s&&s.aday&&SYG[s.aday.t].yr===tur?s.aday:null;
@@ -10227,12 +10228,13 @@ function syOyla(a,kamp){const s=S.sy,W=syW(),G=SYG[a.t];let ok,txt;
   const kb=[0,4,8][kamp]+(a.kq||0);
   if(a.bag){const rak=SYP.slice().sort((x,y)=>syOy(y.id,1)-syOy(x.id,1))[0],ben=s.halk*.42+kb+R(-6,6),o=syOy(rak.id,1)+R(-5,5);ok=ben>o;txt=`Bağımsız olarak %${Math.round(clamp(ben,3,70))} aldın, ${rak.k} %${Math.round(clamp(o,3,70))}.`;return syOySon(a,ok,txt)}
   const pp=SYPf(s.p),pay_=syOy(s.p,G.yr==='yerel');
+  if(a.t==='mv'&&s.p==='benim'&&W.v.benim<SYBARAJ&&!s.ittifak)return syOySon(a,false,`${pp.k} ülke genelinde %${String(W.v.benim).replace('.',',')} aldı; %${SYBARAJ} barajının altında kaldı ve Meclis'e giremedi.`);
   if(a.t==='mv'||a.t==='meclis'){const koltuk=a.t==='mv'?35:31,kazan=Math.round(pay_/100*koltuk*1.12+(s.halk-50)/25+kb/4);ok=a.sira<=kazan;txt=`${pp.k} ${syIl()} listesinden ${kazan} ${a.t==='mv'?'milletvekili':'meclis üyesi'} çıkardı; sen ${a.sira}. sıradaydın.`}
   else if(a.t==='cb'){const rak=SYP.filter(p=>p.id!==s.p).sort((x,y)=>W.v[y.id]-W.v[x.id])[0],ben=pay_+(s.halk-50)/2.5+kb+R(-5,5),o=W.v[rak.id]+R(-5,5)+8;const p1=Math.round(clamp(50+(ben-o)/2,20,80)*10)/10;ok=p1>50;txt=`İkinci turda oyların %${p1}'ini aldın. Rakibin ${W.lid[rak.id]} (${rak.k}).`}
   else{const rak=SYP.filter(p=>p.id!==s.p).sort((x,y)=>syOy(y.id,1)-syOy(x.id,1))[0],ben=pay_+(s.halk-50)/3+kb+R(-6,6),o=syOy(rak.id,1)+R(-6,6);ok=ben>o;txt=`Sen %${Math.round(clamp(ben,5,70))}, ${rak.k} adayı %${Math.round(clamp(o,5,70))}.`}
   syOySon(a,ok,txt)}
 function syOySon(a,ok,txt){const s=S.sy,W=syW(),G=SYG[a.t];
-  s.aday=null;
+  s.aday=null;if(G.yr==='genel')s.ittifak=null;
   if(ok){if(s.gor&&s.gor.t!==a.t){s.mvEski=null;syGorevBitti(true)}s.gor={t:a.t,bas:QS(),btc:a.t==='bsb'?M(4e9):a.t==='ilceBB'?M(4e8):0};if(S.job&&S.job.id!=='polis'){log(`💼 Görevin gereği ${S.job.n} işinden ayrıldın.`,'dim');S.job=null}
     syAdd('halk',6);syAdd('org',5);add('respect',a.t==='cb'?12:a.t==='mv'||a.t==='bsb'?6:3);S.fame=clamp((S.fame||0)+(a.t==='cb'?25:a.t==='bsb'||a.t==='mv'?12:a.t==='ilceBB'?7:2));
     if(a.t==='cb'){W.cb={ad:`${S.first} ${S.last}`,p:s.p,y:syYil(),me:1,n:(W.cb&&W.cb.me?(W.cb.n||1)+1:1)};W.ikt=s.p}else if(a.t==='mv'&&s.gor){s.gor.t='mv'}
@@ -10292,10 +10294,66 @@ const SYEV=[
   {id:'meclisg',c:s=>!!s.gor&&s.gor.t==='mv',e:s=>({title:'⚖️ Genel kurul',text:'Gece yarısına kadar süren oturumda partinin önemli bir yasa teklifi oylanıyor. Kendi seçim bölgende bu teklif hiç sevilmiyor.',choices:[
     {t:'Parti çizgisinde oy ver',fn:()=>{syAdd('lider',6);syAdd('halk',-3);log('Grup kararına uydun.','dim')}},
     {t:'Bölgenin sesi ol, ret oyu ver',fn:()=>{syAdd('lider',-10);syAdd('halk',6);log('Ret oyun konuşuldu; grup başkanvekili seni odasına çağırdı.','dim')}}]})},
-  {id:'transfer',c:s=>s.halk>=45&&!s.gor,e:s=>{const o=pick(SYP.filter(p=>p.id!==s.p));return{title:'🚩 Transfer teklifi',text:`${o.n} genel merkezinden aradılar: "Bize gel, seni seçilecek sıraya koyalım."`,choices:[
+  {id:'transfer',c:s=>s.halk>=45&&!s.gor&&s.kad!=='genel',e:s=>{const o=pick(SYP.filter(p=>p.id!==s.p));return{title:'🚩 Transfer teklifi',text:`${o.n} genel merkezinden aradılar: "Bize gel, seni seçilecek sıraya koyalım."`,choices:[
     {t:`${o.k}'ye geç`,fn:()=>{syGec(`${SYPf(s.p).k}'den ${o.k}'ye geçti`);s.p=o.id;s.kad=S.age<=30?'gk_uye':'uye';s.ana='uye';s.org=Math.round(s.org*.5);syAdd('halk',-5);s.lider=55;s.ag=s.ag.filter(x=>x.r==='gaz'||x.r==='is');syAg();log(`🚩 ${o.n}'ne geçtin. Eski partin "dönek" diye açıklama yaptı.`,'dim');news(`${S.first} ${S.last} ${o.k}'ye geçti`,2)}},
-    {t:'Partime sadığım',fn:()=>{syAdd('lider',5);syAdd('org',3);log('Teklifi reddettin; haber genel merkeze ulaştı.','good')}}]}}}];
+    {t:'Partime sadığım',fn:()=>{syAdd('lider',5);syAdd('org',3);log('Teklifi reddettin; haber genel merkeze ulaştı.','good')}}]}}},
+  {id:'kvekil',c:s=>s.p==='benim'&&s.kad==='genel',e:s=>{const o=pick(SYP.filter(p=>p.id!=='benim')),W=syW(),oy=d=>{const v=W.v.benim;W.v.benim=Math.round(clamp(v+d,.5,48)*10)/10;W.v[o.id]=Math.round(clamp(W.v[o.id]-(W.v.benim-v),2,60)*10)/10};return{title:'🚩 Kapını çalan vekil',text:`${o.k}'den tanınmış bir milletvekili partine geçmek istiyor. Seçmeni var, sesi çıkıyor; ama eski partisinde hakkında söylentiler dolaşıyordu.`,choices:[
+    {t:'Rozetini tak, basın toplantısı yap',fn:()=>{syUyg(syZar([{p:.58,o:4,h:2,f:()=>oy(1.5),t:'Katılım töreni ses getirdi; anketlerde kıpırdama var.'},{p:.42,h:-5,c:'bad',f:()=>oy(-1),t:'Bir hafta sonra söylentiler belgeye dönüştü. "Temiz siyaset" diye kurduğun partinin ilk skandalı oldu.'}]))}},
+    {t:'Önce geçmişini araştırt',fn:()=>{syUyg(syZar([{p:.6,o:2,f:()=>oy(.8),t:'Dosyası temiz çıktı; sessiz sedasız katıldı.'},{p:.4,c:'dim',t:'Araştırma uzadı; vekil bekletilmekten sıkılıp başka partiye geçti.'}]))}},
+    {t:'"Bizde transfer olmaz"',fn:()=>{syUyg(syZar([{p:.5,h:3,t:'Bu cümle manşet oldu; ilkeli duruşun beğenildi.'},{p:.5,c:'dim',t:'Kimse fark etmedi. Vekil ertesi hafta rakip bir partinin rozetini taktı.'}]))}}]}}},
+  {id:'khizip',c:s=>s.p==='benim'&&s.kad==='genel'&&!!syAgR('rakip'),e:s=>{const r=syAgR('rakip'),W=syW();return{title:'🗣 Kurucular kurulunda çatlak',text:`${r.ad} ve çevresindeki birkaç kurucu ortak açıklama yaptı: "Parti tek adamın partisi olmamalı." İstifa edebilecekleri konuşuluyor.`,choices:[
+    {t:'Topla, dinle, yetki paylaş',fn:()=>{syUyg(syZar([{p:.62,o:5,f:()=>{r.rel=clamp(r.rel+12)},t:'Uzun bir geceden sonra el sıkıştınız. Parti dışarıya tek ses verdi.'},{p:.38,o:-3,c:'bad',f:()=>{r.guc=clamp(r.guc+10)},t:'Verdiğin her taviz yeni bir isteği doğurdu. Masadan onlar güçlenerek kalktı.'}]))}},
+    {t:'Disipline sevk et',fn:()=>{syUyg(syZar([{p:.42,o:3,h:2,f:()=>{r.guc=clamp(r.guc-12)},t:'Sert tavrın işe yaradı; sesler kesildi.'},{p:.58,o:-8,h:-3,c:'bad',f:()=>{W.v.benim=Math.round(clamp(W.v.benim-1.5,.5,48)*10)/10;r.guc=clamp(r.guc+6)},t:'Toplu istifa geldi. Üç il başkanı aynı gün rozetini çıkardı; kameralar genel merkezin önündeydi.'}]))}},
+    {t:'Duymazdan gel, sahaya çık',fn:()=>{syUyg(syZar([{p:.45,h:3,t:'Meydanlar doluydu; kulis kendi kendine söndü.'},{p:.55,o:-4,c:'bad',f:()=>{r.guc=clamp(r.guc+8)},t:'Sen sahadayken genel merkezde başka bir liste hazırlandı.'}]))}}]}}}];
 function syEv(){const s=S.sy;if(!okE()||(s.evQ||0)>QS()||!ch(.35))return;s.evQ=QS()+2;const pool=SYEV.filter(x=>!s.evL.includes(x.id)&&x.c(s));if(!pool.length){s.evL=[];return}const x=pick(pool);s.evL=[...s.evL,x.id].slice(-6);queue(x.e(s))}
+
+/* ---- Kendi partini kur ---- */
+function syPSync(){try{const b=S&&S.syW&&S.syW.benim,i=SYP.findIndex(p=>p.id==='benim');if(!b){if(i>=0)SYP.splice(i,1);return}const o={id:'benim',n:b.n,k:b.k,c:b.c,y:b.y,d:b.d,v:3};if(i>=0)SYP[i]=o;else SYP.push(o)}catch(e){}}
+const syBenim=()=>!!(S.sy&&S.sy.p==='benim');
+const SYBARAJ=5;
+const SYIDE=[{y:'Merkez sağ',yak:'ufuk',c:'#c9b037',d:'Esnafa ve girişimciye yakın, ölçülü'},{y:'Merkez sol',yak:'hsp',c:'#d94f9a',d:'Emekten ve sosyal devletten yana'},{y:'Muhafazakâr milliyetçi',yak:'kok',c:'#5c6bc0',d:'Gelenek, aile, memleket'},{y:'Liberal, genç',yak:'ynp',c:'#12a5a5',d:'Özgürlükler, teknoloji, girişim'},{y:'Çevreci sol',yak:'yap',c:'#7b4fd6',d:'İklim, hayvan hakları, kent hakkı'},{y:'Merkez, hiçbirine benzemeyen',yak:null,c:'#e0e0e0',d:'Sağın da solun da küskünlerine sesleniyor'}];
+/* gerçek partilerin adı ve kısaltması kullanılamaz */
+const SYYASAK=['adalet ve kalkınma','ak parti','cumhuriyet halk','milliyetçi hareket','iyi parti','halkların demokratik','halkların eşitlik','saadet partisi','gelecek partisi','demokrasi ve atılım','zafer partisi','yeniden refah','refah partisi','memleket partisi','vatan partisi','demokrat parti','anavatan','doğru yol','büyük birlik','türkiye işçi','emek partisi','demokratik sol','yeşil sol','anahtar parti','bağımsız türkiye','fazilet','milli selamet','milli görüş','hür dava','genç parti','sol parti','türkiye komünist','halkın kurtuluş','yeşiller ve sol'],SYYASAKK=['AKP','CHP','MHP','HDP','İYİ','IYI','DEM','TİP','TIP','SP','DP','BBP','DSP','YRP','ZP','DEVA','GP','MP','VP','BTP','HÜDA','ANAP','DYP','TKP','EMEP','HKP','YSP','ANAP','RP','FP','MSP','KP','AP'];
+const syAdOK=n=>{const t=(n||'').toLocaleLowerCase('tr-TR').replace(/\s+/g,' ').trim();if(t.length<4||t.length>34)return 'Parti adı 4 ile 34 harf arasında olmalı.';if(SYYASAK.some(x=>t.includes(x)))return 'Gerçek bir partinin adını kullanamazsın; hayali bir ad seç.';if(SYP.some(p=>p.id!=='benim'&&p.n.toLocaleLowerCase('tr-TR')===t))return 'Bu adda bir parti zaten var.';return ''};
+function syKisalt(n){const w=n.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü ]/g,' ').split(/\s+/).filter(Boolean),U=x=>x.toLocaleUpperCase('tr-TR'),ini=w.map(x=>x[0]).join(''),f=w[0]||'Yeni';
+  const bad=x=>x.length<2||SYYASAKK.includes(x)||SYYASAKK.some(b=>b.length>=3&&x.startsWith(b))||SYP.some(p=>p.id!=='benim'&&p.k===x);
+  const c=[ini.slice(0,4),f.slice(0,2)+ini.slice(1,3),f.slice(0,3),f.slice(0,2)+(w[1]?w[1].slice(0,2):'P'),f.slice(0,4),'Y'+ini.slice(0,3)].map(U);return c.find(x=>!bad(x))||'YNH'}
+const syKurUcret=()=>M(4000000);
+function syKurEngel(){const e=syEngel('uye');if(e)return e;if(S.age<25)return 'Parti kurmak için en az 25 yaşında olmalısın.';if(S.syW&&S.syW.benim)return syBenim()?'Zaten kendi partinin içindesin.':'Kurduğun parti hâlâ duruyor; ikinci bir parti kuramazsın.';if(S.gender!=='k'&&!S.asker&&S.age>=20)return 'Askerliğini yapmadan parti kuramazsın.';try{if(isPol())return 'Kamu görevlisisin; önce emniyetten istifa etmelisin.'}catch(e){}return ''}
+function syKur(){const e=syKurEngel();if(e){toast(e);return}const c=syKurUcret(),s=S.sy,uye=s&&s.p;closeSheet();
+  queue({nofb:true,back:'siyaset',title:'🚩 Kendi partini kur',text:`Bir partiyi sıfırdan kurmak: tüzük, kurucular kurulu, genel merkez binası, seksen bir ilde tabela. Kuruluş masrafı <b>${fmt(c)}</b>.<br><br>Genel başkan sen olursun; yukarıdan atayan, kongrede karşına çıkan kimse yok. Ama arkanda hazır teşkilat da yok: oyun, halk desteğin ve teşkilatın kadar. Genel seçimde <b>%${SYBARAJ} barajını</b> geçemezsen Meclis'e giremezsin.${uye?`<br><br>${SYPf(s.p).n}'nden istifa etmiş sayılırsın; oradaki kademen biter.`:''}<br><br>Önce çizgini seç.`,choices:[...SYIDE.map((I,i)=>({t:I.y,sub:I.d,dis:!canPay(c),fn:()=>setTimeout(()=>syKurAd(i),60)})),{t:'Vazgeç',fn:()=>{}}]})}
+function syKurAd(i){const I=SYIDE[i],c=syKurUcret(),oner=[...new Set([pick(['Yarınlar','Pusula','Çınar','Köprü','Liman','Şafak']),pick(['Ortak Akıl','Yeni Sayfa','Açık Kapı','Temiz Sayfa']),pick(['Rüzgâr','Filiz','Yol Arkadaşları','Fener'])])].map(x=>x+' Partisi');
+  const kur=n=>{n=(n||'').replace(/\s+/g,' ').trim();const er=syAdOK(n);if(er){toast(er);return setTimeout(()=>syKurAd(i),90)}if(!pay(c))return;syKurYap(n,I)};
+  queue({nofb:true,back:'siyaset',title:'🚩 Partinin adı',text:`Çizgi: <b>${I.y}</b>. Partinin adı ne olsun? Kendin yaz ya da önerilerden birini seç. Gerçek partilerin adları kullanılamaz.`+NAMEBOX(oner[0]).replace('maxlength="20"','maxlength="34"'),choices:[{t:'✍️ Yazdığım adla kur',sub:fmt(c),dis:!canPay(c),fn:()=>{const n=String((document.getElementById('nmBox')||{}).value||window._nm||'').replace(/[<>"`]/g,'').replace(/\s+/g,' ').trim().slice(0,34);if(!n){toast('Önce bir ad yaz');return setTimeout(()=>syKurAd(i),90)}kur(n)}},...oner.map(n=>({t:n,sub:fmt(c),dis:!canPay(c),fn:()=>kur(n)})),{t:'Geri',fn:()=>setTimeout(syKur,60)}]})}
+function syKurYap(n,I){const W=syW(),o=S.sy||{},eski=o.p&&o.p!=='benim'?o.p:null,lv=eski?(SYK[o.ana||'uye']||SYK.uye).s:0,halk=Math.max(8,o.halk||0);
+  const v0=Math.round(clamp(.8+halk*.05+(S.fame||0)*.03+(lv>=5?2:lv>=3?1:0)+(o.gor?1.2:0)+R(0,15)/10,1,10)*10)/10;
+  /* oylar: yarısı çizgine en yakın partiden, gerisi herkesten orantılı; eski partinden ayrıca kopuş */
+  const al=(pid,m)=>{const x=Math.min(m,Math.max(0,W.v[pid]-2));W.v[pid]=Math.round((W.v[pid]-x)*10)/10;return x};let got=0;
+  if(I.yak)got+=al(I.yak,v0*.5);if(eski&&eski!==I.yak)got+=al(eski,Math.min(1.5,v0*.2));const kalan=v0-got,tot=SYP.filter(p=>p.id!=='benim').reduce((t,p)=>t+W.v[p.id],0);SYP.filter(p=>p.id!=='benim').forEach(p=>{al(p.id,kalan*W.v[p.id]/tot)});
+  W.benim={n,k:syKisalt(n),c:I.c,y:I.y,d:'Kurucusu '+S.first+' '+S.last,kur:syYil(),yak:I.yak};syPSync();W.v.benim=v0;W.lid.benim=`${S.first} ${S.last}`;
+  S.sy={p:'benim',uy:QS(),kad:'genel',ana:'genel',org:Math.round(clamp(14+halk*.3+(lv*3),10,60)),halk,lider:100,ag:[],gor:o.gor||null,gec:o.gec||[],aday:null,proj:o.proj||[],evL:[],akt:{q:-1,n:0},bag:0,kong:{},kurucu:1,done:{...(o.done||{}),genel:1}};syAg();
+  syGec(`${n}'ni kurdu`);add('respect',5);S.fame=clamp((S.fame||0)+8);log(`🚩 <b>${n}</b> (${W.benim.k}) kuruldu. Kurucu genel başkan: ${S.first} ${S.last}. İlk ankette %${String(v0).replace('.',',')}.`,'gold');news(`Siyasette yeni parti: ${S.first} ${S.last} ${n}'ni kurdu`,4);afterChange();setTimeout(()=>{if(!Q.length)openSheet('siyaset')},80)}
+/* her çeyrek: parti, genel başkanının halk desteği ve teşkilatı kadar büyür ya da erir */
+function syPartiQ(){const s=S.sy,W=syW();if(!W.benim||!W.v.benim)return;const lider=syBenim()&&s.kad==='genel';
+  let d=lider?(s.halk-48)/70+(s.org-45)/110+(s.gor?.12:0)+R(-5,5)/10:R(-6,3)/10;const v=W.v.benim,nv=clamp(v+d,.5,48);d=nv-v;if(!d)return;
+  const tot=SYP.filter(p=>p.id!=='benim').reduce((t,p)=>t+W.v[p.id],0);SYP.filter(p=>p.id!=='benim').forEach(p=>{W.v[p.id]=Math.round(clamp(W.v[p.id]-d*W.v[p.id]/tot,2,60)*10)/10});W.v.benim=Math.round(nv*10)/10}
+/* genel seçimden iki çeyrek önce: barajın altındaysan büyük bir parti ittifak teklif eder */
+function syIttifak(){const s=S.sy,W=syW();if(!syBenim()||s.kad!=='genel'||s.ittQ===QS())return false;s.ittQ=QS();s.ittifak=null;
+  const yak=W.benim.yak,o=SYP.filter(p=>p.id!=='benim').sort((a,b)=>(b.id===yak?100:0)+W.v[b.id]-((a.id===yak?100:0)+W.v[a.id]))[0],v=W.v.benim;
+  queue({nofb:true,title:'🤝 İttifak teklifi',text:`Genel seçime altı ay var. Anketlerde <b>%${String(v).replace('.',',')}</b>'desin; baraj %${SYBARAJ}.<br><br>${o.n} genel başkanı ${W.lid[o.id]} aradı: "Gel ittifak yapalım. Baraj derdin kalmaz, listelerde yerin olur. Cumhurbaşkanlığında bizim adayı desteklersin."`,choices:[
+    {t:`${o.k} ile ittifaka gir`,fn:()=>{s.ittifak={p:o.id,y:syYil()};syUyg(syZar([{p:.6,o:3,t:`${o.k} ile ittifak protokolünü imzaladın. Baraj artık sorun değil.`},{p:.4,h:-4,o:-3,c:'bad',t:`İttifakı imzaladın ama tabanın bir kısmı "onlarla aynı fotoğrafa girdi" diye küstü.`}]));afterChange()}},
+    {t:'Tek başına gir',fn:()=>{syUyg(syZar([{p:.5,h:3,o:2,t:'"Kimsenin arka bahçesi değiliz" dedin. Taban coştu.'},{p:.5,c:'dim',t:'Tek başına gireceğini açıkladın. Yorumcular "barajı zor geçer" diyor.'}]));afterChange()}}]});return true}
+/* kurultay: genel başkanın koltuğu da garanti değil */
+function syLiderKurultay(){const s=S.sy,W=syW(),r=syAgR('rakip')||{ad:SYAD(),guc:30,rel:30},P=SYPf(s.p),tehdit=r.guc+R(-10,10)-s.org*.5-s.halk*.2;
+  if(tehdit<-6){syAdd('org',3);log(`🏛 ${P.k} kurultayında tek aday olarak yeniden genel başkan seçildin.`,'good');syGec('Kurultayda yeniden genel başkan');return}
+  const son=p=>{if(ch(p)){syAdd('org',6);r.guc=clamp(r.guc-15);log(`🏛 Kurultayı kazandın. ${r.ad} tebrik etmeden salondan ayrıldı.`,'gold');syGec('Kurultayda rakibini yendi')}
+    else{W.lid[s.p]=r.ad;s.kad='mkyk';s.ana='mkyk';s.lider=28;const L=syAgR('lider');if(L){L.ad=r.ad;L.rel=28}const yeni=r.ad;r.ad=SYAD();r.guc=R(20,35);r.rel=R(20,40);syAdd('org',-15);log(`🗳 Kurultayı ${yeni} kazandı. ${s.kurucu&&s.p==='benim'?'Kendi kurduğun partide':P.k+"'de"} genel başkanlığı kaybettin; MKYK üyesi olarak kaldın.`,'bad');syGec('Genel başkanlığı kurultayda kaybetti');news(`${P.n}'nde kurultay sürprizi: yeni genel başkan ${yeni}`,4)}afterChange()};
+  queue({nofb:true,title:'🏛 Kurultay: karşına aday çıktı',text:`${r.ad} delegelerden yeterli imzayı toplamış; genel başkanlığa aday. Salonda "değişim" pankartları var. Oylamaya saatler kaldı.`,choices:[
+    {t:'Delegeleri tek tek ara',fn:()=>son(clamp(.5+(s.org-r.guc)/100,.2,.9))},
+    {t:'Kürsüde tarihî bir konuşma yap',fn:()=>son(clamp(.45+(s.halk-50)/120+syYet(),.2,.88))},
+    {t:`${r.ad}'e genel başkan yardımcılığı teklif et`,fn:()=>{if(ch(.62)){r.guc=clamp(r.guc+10);r.rel=clamp(r.rel+15);syAdd('org',2);log(`${r.ad} adaylıktan çekildi; yanına genel başkan yardımcısı olarak oturdu. Koltuğun duruyor ama gölgen büyüdü.`,'dim');syGec('Kurultayda rakibiyle uzlaştı');afterChange()}else{log(`${r.ad} teklifini kürsüden okudu: "Koltuk pazarlığı yapmam." Salon uğuldadı.`,'bad');son(clamp(.35+(s.org-r.guc)/110,.12,.75))}}}]})}
+function syKapat(){const s=S.sy,W=syW(),v=W.v.benim||0,n=W.benim.n,tot=SYP.filter(p=>p.id!=='benim').reduce((t,p)=>t+W.v[p.id],0);SYP.filter(p=>p.id!=='benim').forEach(p=>{W.v[p.id]=Math.round((W.v[p.id]+v*W.v[p.id]/tot)*10)/10});delete W.v.benim;delete W.lid.benim;W.benim=null;if(W.ikt==='benim')W.ikt=SYP.filter(p=>p.id!=='benim').sort((a,b)=>W.v[b.id]-W.v[a.id])[0].id;syPSync();
+  syGec(`${n}'ni kapattı`);const g=s.gor,gec=s.gec;S.sy={p:null,gec,gor:g,ag:[],evL:[],akt:{q:-1,n:0},org:0,halk:Math.max(0,s.halk-8),lider:0,kad:'uye',ana:'uye',proj:s.proj||[]};log(`🚪 ${n} kapatıldı. Tabela indirildi, oylar diğer partilere dağıldı.`,'dim');news(`${n} kendini feshetti`,3)}
 
 /* ---- Siyasette risk: her hamle iyi bitmez; seçim kampanyasında sorular ---- */
 const syYet=()=>{try{return clamp((karizma()-50)/350,-.12,.12)}catch(e){return 0}};
@@ -10402,6 +10460,7 @@ function syKamp(a,kamp){const s=S.sy;a.kamp=kamp;a.kampQ=QS();a.kq=0;const n=a.t
 /* ---- Eylemler ---- */
 ACT.sy=a=>{const i=a.indexOf(':'),op=i<0?a:a.slice(0,i),x=i<0?'':a.slice(i+1);const back=()=>setTimeout(()=>{if(!Q.length)openSheet('siyaset')},60);
   if(op==='katil'){const e=syEngel('uye');if(e){toast(e);return}closeSheet();return queue({nofb:true,back:'siyaset',title:'🚩 Partini seç',text:'Hangi partiye üye olacaksın? Partiler hayalidir.',choices:SYP.map(p=>({t:`${p.n} (${p.k})`,sub:`${p.y} · ${p.d} · Oy %${Math.round(syW().v[p.id])}`,fn:()=>{syInit(p.id);log(`🚩 ${p.n} üyesi oldun${S.age<=30?'; gençlik kollarına yazıldın':''}.`,'gold');back()}}))})}
+  if(op==='kur')return syKur();
   const s=S.sy;if(!syAktif())return;if(!s.p&&!['proje','mvis'].includes(op))return;
   if(op==='saha'){if(!syUse())return;closeSheet();return sySon('🚶 Saha çalışması',syUyg(syZar(SYHAMLE.saha())),back)}
   if(op==='miting'){const c=M(60000);if(!canPay(c)||!syUse())return;pay(c);closeSheet();return sySon('📣 Miting',syUyg(syZar(SYHAMLE.miting())),back)}
@@ -10418,6 +10477,7 @@ ACT.sy=a=>{const i=a.indexOf(':'),op=i<0?a:a.slice(0,i),x=i<0?'':a.slice(i+1);co
   if(op==='proje')return syProje(x);
   if(op==='mvis'){if(!s.gor||(s.gor.t!=='mv'&&s.gor.t!=='bakan'&&s.gor.t!=='cb'))return;if(!syUse())return;closeSheet();
     return sySon(x==='kanun'?'📜 Yasama':x==='soru'?'✍️ Soru önergesi':'🗺 Bölge ziyareti',syUyg(syZar(syMvTab(x,s.gor.t))),back)}
+  if(op==='istifa'&&syBenim()&&s.kad==='genel'){closeSheet();return queue({nofb:true,back:'siyaset',title:'🚪 Partiyi kapat',text:`${SYPf('benim').n} senin kurduğun parti ve genel başkanı sensin. Çekilirsen parti kendini fesheder; oyları diğer partilere dağılır${s.gor?', seçilmiş görevin bağımsız olarak sürer':''}. Geri dönüşü yok.`,choices:[{t:'Partiyi kapat',fn:()=>{syKapat();back()}},{t:'Vazgeç',fn:back}]})}
   if(op==='istifa'){closeSheet();return queue({nofb:true,back:'siyaset',title:'🚪 Partiden istifa',text:`${SYPf(s.p).n}'nden istifa edersen bütün parti görevlerin biter${s.gor?'; seçilmiş görevin bağımsız olarak sürer':''}. Sonra başka bir partiye girebilirsin.`,choices:[
     {t:'İstifa et',fn:()=>{syGec(`${SYPf(s.p).k}'den istifa etti`);const g=s.gor,gec=s.gec;S.sy={p:null,gec,gor:g,ag:[],evL:[],akt:{q:-1,n:0},org:0,halk:s.halk,lider:0,kad:'uye',ana:'uye',proj:s.proj||[]};log('🚪 Partinden istifa ettin.','dim');back()}},{t:'Vazgeç',fn:back}]})}
 };
@@ -10429,11 +10489,11 @@ EXTRA.siyaset=()=>{const W=syW();let h='';const s=S.sy;
   if(!s||!s.p){const e=syEngel('uye');h+=oyH;
     if(s&&s.gor&&!s.yasak){const g=s.gor;h+=`<div class="card" style="padding:14px;margin-bottom:10px"><b style="font-size:16px">🏛 ${SYG[g.t].n} (bağımsız)</b></div>`;if(g.t==='ilceBB'||g.t==='bsb'){h+=`<div class="sec">🏙 Belediye · Bütçe ${fmtS(g.btc||0)}</div>`;SYPROJ.filter(p=>p.bb===g.t||(g.t==='bsb'&&p.bb==='ilceBB')).forEach(p=>{const c=Math.round((g.t==='bsb'?M(4e9):M(4e8))*p.c),on=(s.proj||[]).find(z=>z.id===p.id);h+=row(`data-x="sy:proje:${p.id}"`,p.ic,p.n,on?`Yapımı sürüyor · ${Math.max(0,on.bit-QS())} çeyrek kaldı`:`${p.q} çeyrekte biter`,on?'':fmtS(c),!!on||(g.btc||0)<c||syLeft()<=0)})}if(g.t==='mv')h+=row('data-x="sy:mvis:kanun"','📜','Kanun teklifi ver','','',syLeft()<=0)+row('data-x="sy:mvis:bolge"','🗺','Bölge ziyareti','','',syLeft()<=0)}
     if(s&&s.yasak)h+=`<div class="card" style="padding:14px;margin-bottom:10px;border:1px solid var(--blood)"><b style="color:var(--blood)">🚫 Siyaset sana kapalı</b><div class="note" style="margin:4px 0 0">${s.yasak}</div></div>`;
-    else h+='<div class="sec">Parti</div>'+row('data-x="sy:katil"','🚩','Bir partiye üye ol',e||'Gençlik kollarından ya da ana kademeden başla','›',!!e);
+    else h+='<div class="sec">Parti</div>'+row('data-x="sy:katil"','🚩','Bir partiye üye ol',e||'Gençlik kollarından ya da ana kademeden başla','›',!!e)+row('data-x="sy:kur"','🏗','Kendi partini kur',syKurEngel()||'Genel başkan sen olursun · %'+SYBARAJ+' barajı var',fmtS(syKurUcret()),!!syKurEngel()||!canPay(syKurUcret()));
     if(s&&s.gec&&s.gec.length)h+='<div class="sec">Siyasi geçmişin</div>'+s.gec.slice(0,8).map(g=>`<div class="clip"><small>${g.y}</small><b>${g.t}</b></div>`).join('');
     return['Siyaset',h]}
   const P=SYPf(s.p),K=syKad(),g=s.gor;
-  h+=`<div class="card" style="padding:14px;margin-bottom:10px;border-left:4px solid ${P.c}"><b style="font-size:16px">🏛 ${g?SYG[g.t].n+(g.bk?' · '+g.bk:''):K.n}</b><div class="note" style="margin:2px 0 0">${P.n} (${P.k})${g?' · '+K.n:''} · Bu çeyrek kalan ${S.premium?'sınırsız':syLeft()} hamle</div>${okBar('Teşkilat gücü',Math.round(s.org),'var(--gold)')}${okBar('Halk desteği',Math.round(s.halk),'var(--good)')}${okBar('Genel başkanla ilişki',Math.round(s.lider),P.c)}</div>`;
+  h+=`<div class="card" style="padding:14px;margin-bottom:10px;border-left:4px solid ${P.c}"><b style="font-size:16px">🏛 ${g?SYG[g.t].n+(g.bk?' · '+g.bk:''):K.n}</b><div class="note" style="margin:2px 0 0">${P.n} (${P.k})${g?' · '+K.n:''}${s.kurucu&&s.p==='benim'?' · Kurucu':''}${s.p==='benim'?' · Anket %'+String(W.v.benim).replace('.',',')+(W.v.benim<SYBARAJ?' (baraj altı)':''):''}${s.ittifak?' · '+SYPf(s.ittifak.p).k+' ile ittifak':''} · Bu çeyrek kalan ${S.premium?'sınırsız':syLeft()} hamle</div>${okBar('Teşkilat gücü',Math.round(s.org),'var(--gold)')}${okBar('Halk desteği',Math.round(s.halk),'var(--good)')}${okBar('Genel başkanla ilişki',Math.round(s.lider),P.c)}</div>`;
   const nx=Object.values(SYK).find(v=>v.ust===s.kad);
   if(nx)h+=`<p class="note">Sıradaki basamak: <b>${nx.n}</b> · ${nx.yol==='kongre'?'kongrede seçilir':nx.yol==='kurultay'?'kurultayda seçilir':'üst kademe atar'} · Teşkilat gücü %${nx.o}${nx.l?' ve genel başkanla ilişki %'+nx.l:''} gerekir${nx.kol==='gk'?' · Gençlik kolları 30 yaşına kadar':''}. Sıradaki kongre ${syNext(syKongreMi)}, kurultay ${syNext(syKurultayMi)}.</p>`;
   h+=oyH;
@@ -10452,7 +10512,7 @@ EXTRA.siyaset=()=>{const W=syW();let h='';const s=S.sy;
   h+='<div class="sec">👥 Siyasi ilişkilerin</div>';
   s.ag.filter(p=>!(p.r==='lider'&&s.kad==='genel')).forEach(p=>{const pp=p.pt?SYPf(p.pt):null;h+=row(`data-x="sy:kisi:${p.id}"`,p.r==='lider'?'👑':p.r==='rakip'?'🗣':p.r==='gaz'?'📰':p.r==='is'?'💼':p.r==='karsi'?'🚩':'👥',p.ad,`${SYR[p.r]}${pp?' · '+pp.k:''} · Aranız %${Math.round(p.rel)}${p.guc!==undefined?' · Gücü %'+Math.round(p.guc):''}`,'›',false)});
   if(s.gec.length)h+='<div class="sec">📅 Siyasi geçmişin</div>'+s.gec.slice(0,10).map(x=>`<div class="clip"><small>${x.y}</small><b>${x.t}</b></div>`).join('');
-  h+='<div class="sec">Diğer</div>'+row('data-x="sy:istifa"','🚪','Partinden istifa et','Başka partiye geçebilirsin','',false);
+  h+='<div class="sec">Diğer</div>'+(syBenim()?'':row('data-x="sy:kur"','🏗','Kendi partini kur',syKurEngel()||'İstifa edip sıfırdan başla; genel başkan sen olursun',fmtS(syKurUcret()),!!syKurEngel()||!canPay(syKurUcret())))+(syBenim()&&s.kad==='genel'?row('data-x="sy:istifa"','🚪','Partiyi kapat','Kurduğun partiyi feshedersin','',false):row('data-x="sy:istifa"','🚪','Partinden istifa et','Başka partiye geçebilirsin','',false));
   return['Siyaset',h]};
 PARENT.siyaset='is';
 
