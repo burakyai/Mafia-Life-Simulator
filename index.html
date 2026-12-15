@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.16-0230';
+const APPV='2026.12.16-0300';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -11145,19 +11145,39 @@ function dvVetoQ(){const ikt=tbIkt(),n=tbS(),h=tbHavuz();if(!h.length)return;con
     {t:'Bir kez daha görüşülmek üzere geri gönder',fn:()=>{const ext={};ext[ikt]=-.6;const r2=tbOyla(b,prop,{salt:1,ext});tbKayit(r2);if(r2.ok){tbUygula(b);syAdd('halk',-2)}else syAdd('halk',b.pop>=3?-2:1);
       queue({nofb:true,title:'📜 Geri gönderilen kanun',text:tbSonucH(r2,r2.ok?'Meclis kanunu üye tamsayısının salt çoğunluğuyla aynen kabul etti; yayımlamak zorundasın.':'Meclis 301 kabul oyuna ulaşamadı; kanun yürürlüğe girmedi.'),choices:[{t:'Devam',fn:()=>afterChange()}]})}}]})}
 
+/* GM: sayı girişi */
+function dvNum(t,cur,fn,back,max){max=max||100;window._nm=String(cur);queue({nofb:true,back,title:t,text:`Şu an: <b>${cur}</b> · 0 ile ${max} arası bir değer yaz.<input id="nmBox" inputmode="numeric" autocomplete="off" value="${cur}" oninput="window._nm=this.value" style="display:block;width:100%;margin-top:12px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--gold2);background:#0008;color:var(--text,#eee);font-size:18px;font-family:inherit;box-sizing:border-box">`,choices:[{t:'✍️ Onayla',fn:()=>{const v=parseFloat(String(window._nm||'').replace(',','.'));if(!isFinite(v)){toast('Bir sayı yaz');return}fn(clamp(Math.round(v),0,max))}},{t:'Vazgeç',fn:()=>{}}]})}
+function dvGmKisi(o,ad,back){setTimeout(()=>queue({nofb:true,back,title:`🛠 ${ad}`,text:`${o.ad} · Liyakat ${o.lv} · Sadakat ${o.sd}`,choices:[
+  {t:'Liyakati ayarla',sub:`Şu an ${o.lv}`,fn:()=>setTimeout(()=>dvNum('🛠 Liyakat',o.lv,v=>{o.lv=v;toast(`Liyakat ${v}`);setTimeout(()=>{if(!Q.length)openSheet(back)},60)},back),40)},
+  {t:'Sadakati ayarla',sub:`Şu an ${o.sd}`,fn:()=>setTimeout(()=>dvNum('🛠 Sadakat',o.sd,v=>{o.sd=v;toast(`Sadakat ${v}`);setTimeout(()=>{if(!Q.length)openSheet(back)},60)},back),40)},
+  {t:'İkisini de 100 yap',fn:()=>{o.lv=100;o.sd=100;o.sk=0;setTimeout(()=>{if(!Q.length)openSheet(back)},60)}},
+  {t:'Geri',fn:()=>setTimeout(()=>{if(!Q.length)openSheet(back)},60)}]}),40)}
+function dvGmUlke(){const U=dvU(),s=S.sy;closeSheet();const back='devlet',geri=()=>setTimeout(()=>{if(!Q.length)openSheet(back)},60);
+  queue({nofb:true,back,title:'🛠 Ülkenin durumu',text:'Göstergeleri istediğin değere getir.',choices:[
+    ...DVG.map(([k,n])=>({t:n,sub:`Şu an ${Math.round(U[k])}`,fn:()=>setTimeout(()=>dvNum(`🛠 ${n}`,Math.round(U[k]),v=>{U[k]=v;geri()},back),40)})),
+    {t:'Halk desteğin',sub:`Şu an ${Math.round(s.halk)}`,fn:()=>setTimeout(()=>dvNum('🛠 Halk desteği',Math.round(s.halk),v=>{s.halk=v;geri()},back),40)},
+    {t:'Hazine (milyar ₺)',sub:`Şu an ${fmtH(U.hzn)}`,fn:()=>setTimeout(()=>dvNum('🛠 Hazine (milyar ₺)',Math.round(U.hzn/1e9),v=>{U.hzn=v*1e9;geri()},back,1e6),40)},
+    {t:'Hepsini 100 yap',fn:()=>{DVG.forEach(([k])=>U[k]=100);geri()}},
+    {t:'Geri',fn:geri}]})}
 /* ---- Eylemler ---- */
 ACT.dv=a=>{const i=a.indexOf(':'),op=i<0?a:a.slice(0,i),x=i<0?'':a.slice(i+1);if(!dvCB())return;const D=dvD(),back=(k)=>setTimeout(()=>{if(!Q.length)openSheet(k||'devlet')},60);
   if(op==='dip'){const [id,o]=x.split('|');return dvDip(id,o||'menu')}
   if(op==='savas')return dvSavasMenu();
+  if(op==='kabkur'){closeSheet();return dvKabineKur()}
+  if(op==='gmulke'){if(!gmOK())return;return dvGmUlke()}
+  if(op==='gmbakan'){if(!gmOK())return;const m=D.kab[x],B=DVBf(x);if(!m)return;closeSheet();return dvGmKisi(m,`${B[1]}${x==='cby'?'':' Bakanı'}`,'dvkabine')}
+  if(op==='gmkurum'){if(!gmOK())return;const k=D.kur[x],K=DVKf(x);if(!k)return;closeSheet();return dvGmKisi(k.bas,`${K.n} başkanı`,'dvkurum')}
   if(op==='bakan'){const B=DVBf(x),m=D.kab[x];if(!B)return;closeSheet();const ads=[dvAday('parti'),dvAday('tekno'),dvAday('is')];
     return queue({nofb:true,back:'dvkabine',title:`👔 ${B[1]}${x==='cby'?'':' Bakanlığı'}`,text:m?`Şu anki ${x==='cby'?'yardımcın':'bakan'}: <b>${m.ad}</b> (${DVTIP[m.tip]})<br>Liyakat ${dvNokta(m.lv)} · Sadakat ${dvNokta(m.sd)}`:'Makam boş.',choices:[
       ...ads.map(c=>({t:`${c.ad} · ${DVTIP[c.tip]}`,sub:`Liyakat ${dvNokta(c.lv)} · Sadakat ${dvNokta(c.sd)}`,fn:()=>{const eski=m;D.kab[x]=c;log(`👔 ${c.ad}, ${B[1]}${x==='cby'?' oldu':' Bakanı olarak atandı'}.${eski?` ${eski.ad} görevden alındı.`:''}`,'dim');if(eski&&eski.sd>70)syAdd('org',-2);back('dvkabine')}})),
+      ...(gmOK()&&m?[{t:'🛠 GM: liyakat ve sadakat',fn:()=>dvGmKisi(m,`${B[1]}${x==='cby'?'':' Bakanı'}`,'dvkabine')}]:[]),
       {t:'Vazgeç',fn:()=>back('dvkabine')}]})}
   if(op==='kurum'){const K=DVKf(x),k=D.kur[x];if(!K)return;closeSheet();
     return queue({nofb:true,back:'dvkurum',title:`${K.ic} ${K.n}`,text:`${K.d}.<br>Başkan: <b>${k.bas.ad}</b> · Liyakat ${dvNokta(k.bas.lv)} · Sadakat ${dvNokta(k.bas.sd)}<br>Bütçe: <b>${['Kısık','Normal','Artırılmış'][k.b]}</b> (çeyreklik ${fmtS(dvKC(K,k.b))})${K.pol?`<br>Politika: <b>${K.pol.find(p=>p[0]===k.pol)[1]}</b>`:''}`,choices:[
       ...(K.pol?K.pol.filter(p=>p[0]!==k.pol).map(p=>({t:p[1],sub:p[2],fn:()=>{k.pol=p[0];log(`${K.ic} ${K.n}: politika "${p[1]}" olarak değişti.`,'dim');if(x==='mb')news(`Merkez Bankası politika değiştirdi: ${p[1]}`,2);back('dvkurum')}})):[]),
       {t:'Bütçesini değiştir',fn:()=>setTimeout(()=>queue({nofb:true,back:'dvkurum',title:`${K.ic} Bütçe`,text:'Kurumun çeyreklik bütçesi hazineden karşılanır.',choices:[0,1,2].map(b=>({t:['Kısık','Normal','Artırılmış'][b],sub:fmtS(dvKC(K,b))+' / çeyrek',dis:b===k.b,fn:()=>{k.b=b;back('dvkurum')}}))}),40)},
       {t:'Başkanı değiştir',fn:()=>setTimeout(()=>{const ads=[dvAday('tekno'),dvAday('parti'),dvAday('is')];queue({nofb:true,back:'dvkurum',title:`${K.ic} Yeni başkan`,text:'Atamayı Cumhurbaşkanı kararıyla yaparsın.',choices:[...ads.map(c=>({t:`${c.ad} · ${DVTIP[c.tip]}`,sub:`Liyakat ${dvNokta(c.lv)} · Sadakat ${dvNokta(c.sd)}`,fn:()=>{k.bas=c;log(`${K.ic} ${K.n} başkanlığına ${c.ad} atandı.`,'dim');if(x==='mb')news(`Merkez Bankası'na yeni başkan: ${c.ad}`,2);back('dvkurum')}})),{t:'Vazgeç',fn:()=>back('dvkurum')}]})},40)},
+      ...(gmOK()?[{t:'🛠 GM: başkanın liyakat ve sadakati',fn:()=>dvGmKisi(k.bas,`${K.n} başkanı`,'dvkurum')}]:[]),
       {t:'Geri',fn:()=>back('dvkurum')}]})}
   if(op==='bp'){D.bp=x;log(`📒 Bütçe politikası: ${DVBP[x][0]}.`,'dim');return back('dvic')}
   if(op==='prj'){const P=DVPf(x);if(!P||D.prj.some(p=>p.id===x))return;const c=M(P[3]);if(!syUse())return;dvHzOde(c);D.prj.push({id:x,bit:QS()+P[4]});(D.yap=D.yap||[]).push(x);log(`${P[2]} ${P[1]} projesinin temeli atıldı. ${P[4]} çeyrekte bitmesi planlanıyor.`,'gold');news(`${P[1]} için temel atıldı`,2);return back('dvic')}
@@ -11186,7 +11206,9 @@ EXTRA.tbmm=()=>{const W=syW();dvU();const s=S.sy,g=s&&s.gor;let h=tbKart();
 EXTRA.devlet=()=>{if(!dvCB())return['Devlet','<p class="note">Bu ekran Cumhurbaşkanı olunca açılır.</p>'];const U=dvU(),D=dvD(),s=S.sy,W=syW();
   let h=`<div class="card" style="padding:12px;margin-bottom:10px"><small style="color:var(--muted);letter-spacing:.1em">ÜLKENİN DURUMU · ${syYil()}</small>${DVG.map(([k,n,c])=>okBar(n,Math.round(U[k]),c)).join('')}${okBar('Halk desteğin',Math.round(s.halk),'#e8912d')}<div class="note" style="margin:8px 0 0">Hazine: <b>${fmtH(U.hzn)}</b> · Bütçe: ${DVBP[D.bp][0]}${D.butceRed?' (bütçe reddedildi, kısıtlı)':''}${W.savas?` · <b style="color:var(--blood)">${DVUf(W.savas.c).n} ile savaştasın</b>`:''}</div></div>`;
   if(W.savas)h+=row('data-x="dv:savas"','🎖','Savaş masası',`Cephedeki üstünlük %${Math.round(W.savas.cep)}`,'›',false);
+  if(!Object.keys(D.kab).length)h+=row('data-x="dv:kabkur"','🏛','Kabineni kur','Bakanlıklar boş; önce kabineni açıkla','›',false);
   h+=row('data-go="dvkabine"','👔','Kabine',`${Object.keys(D.kab).length} makam · bakanları sen atarsın`,'›',false);
+  if(gmOK())h+=row('data-x="dv:gmulke"','🛠','GM: Ülkenin durumunu ayarla','Ekonomi, ordu, refah, halk desteği, hazine','›',false);
   h+=row('data-go="dvkurum"','🏢','Kurumlar ve atamalar','Merkez Bankası, emniyet, istihbarat, ordu, yargı, yayın','›',false);
   h+=row('data-go="dvdis"','🌍','Dış ilişkiler','Ziyaret, ticaret, ittifak, kriz ve savaş','›',false);
   h+=row('data-go="dvic"','🏗','İç işler','Bütçe, büyük projeler, kararnameler','›',false);
