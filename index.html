@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.16-0345';
+const APPV='2026.12.16-0410';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -11258,7 +11258,7 @@ const KNA={
  motor:{n:'Polis motosikleti',ic:'🏍',sp:5,c:0,z:0,hp:40,pol:1,gr:['pol'],d:'Önden gider, kavşakları keser'},
  zirhli:{n:'Zırhlı personel aracı',ic:'🚛',sp:6,c:2.5e7,z:5,hp:220,tim:6,gr:['uw','cb'],d:'6 kişilik tim taşır, pusuya karşı kalkan'},
  otobus:{n:'Otobüs',ic:'🚌',sp:7,c:9e6,z:1,hp:130,gr:['sy','is'],d:'Kampanya ya da ekip otobüsü; yavaş ve büyük'}};
-const KNMAX=8,KNKOR=()=>M(45000),KNTIM=()=>M(60000);
+const knyMax=()=>knyGr().includes('cb')?18:8,knyPolMax=()=>knyGr().includes('cb')?8:4;const KNMAX0=8,KNKOR=()=>M(45000),KNTIM=()=>M(60000);
 function knyGr(){const g=[];try{if(inUW())g.push('uw')}catch(e){}const s=S.sy;if(s&&s.p&&!s.yasak)g.push('sy');if(s&&s.gor&&['cb','bakan','bsb'].includes(s.gor.t)&&!s.yasak)g.push('pol');if(s&&s.gor&&s.gor.t==='cb'&&!s.yasak)g.push('cb');try{if(netWorth()>=M(5e7)||S.co||S.firms&&S.firms.length||S.hold)g.push('is')}catch(e){}return g}
 const knyAcik=()=>S.age>=18&&!S.jail&&knyGr().length>0;
 const knyOK=k=>{const a=KNA[k],g=knyGr();return a&&a.gr.some(x=>g.includes(x))};
@@ -11301,32 +11301,36 @@ function knyBasla(hid){const D=knyD();if(!D.a.length)return toast('Önce konvoyu
     document.getElementById('knyx').onclick=()=>{if(KG&&!KG.end)knyBitir(false,'Konvoyu durdurdun ve geri döndün.')}}
   const vs=knyDiz(D),pol=vs.some(v=>KNA[v.t].pol);
   KG={h,vs,x:195,tx:195,hist:[],d:0,L:2400*h.uz,sp:pol?230:205,tr:[],ev:[],t:0,pusu:ch(Math.min(.85,h.p*(h.gr==='uw'?1+(S.heat||0)/120:1))),pz:R(45,70)/100,bar:ch(.6)?R(20,40)/100:null,dmg:0,hit:0,last:performance.now(),pol,end:false,paused:false,yavas:vs.some(v=>v.t==='otobus')?.86:1,msg:null};
-  KG.sp*=KG.yavas;const cv=document.getElementById('knyc');const fit=()=>{const dpr=Math.min(3,window.devicePixelRatio||1),s=Math.min(innerWidth/390,innerHeight/844);cv.style.width=390*s+'px';cv.style.height=844*s+'px';cv.width=Math.round(390*s*dpr);cv.height=Math.round(844*s*dpr)};fit();KG.fit=fit;addEventListener('resize',fit);
+  KG.sp*=KG.yavas;knyOlc(KG);KG.cb=G_cb(h);const cv=document.getElementById('knyc');const fit=()=>{const dpr=Math.min(3,window.devicePixelRatio||1),s=Math.min(innerWidth/390,innerHeight/844);cv.style.width=390*s+'px';cv.style.height=844*s+'px';cv.width=Math.round(390*s*dpr);cv.height=Math.round(844*s*dpr)};fit();KG.fit=fit;addEventListener('resize',fit);
   knySp();knyTr();document.getElementById('knyw').classList.add('on');document.getElementById('knyo').classList.remove('on');requestAnimationFrame(knyKare)}
 /* dizilim: polis önde, sonra koruma, VIP/sedan ortada, tim arkada */
-function knyDiz(D){const o={motor:0,polis:1,suv:2,sedan:3,vip:3,otobus:4,mini:5,zirhli:6};return D.a.slice().sort((a,b)=>o[a.t]-o[b.t]).slice(0,KNMAX)}
+const G_cb=h=>knyGr().includes('cb')&&KG&&KG.pol;
+function knyDiz(D){const o={motor:0,polis:1,suv:2,sedan:3,vip:3,otobus:4,mini:5,zirhli:6};return D.a.slice().sort((a,b)=>o[a.t]-o[b.t]).slice(0,knyMax())}
 const KNR={l:60,r:330},KNLN=4,knLx=i=>KNR.l+(KNR.r-KNR.l)/KNLN*(i+.5);
 const KNYY=250,KNGAP=62;
 function knyKare(now){const G=KG;if(!G)return;const dt=Math.min(.033,(now-G.last)/1000);G.last=now;if(!G.paused&&!G.end)knyAdim(dt);knyCiz();if(!G.end||G.kapat>0){if(G.end)G.kapat-=dt;requestAnimationFrame(knyKare)}else{document.getElementById('knyw').classList.remove('on');removeEventListener('resize',G.fit);KG=null}}
 function knyAdim(dt){const G=KG;G.t+=dt;const v=G.sp*dt;G.d+=v;
   G.x+=(clamp(G.tx,KNR.l+14,KNR.r-14)-G.x)*Math.min(1,dt*7);G.hist.unshift(G.x);if(G.hist.length>400)G.hist.length=400;
   /* trafik: polis eskortu varsa seyrek ve kenara çekilir */
-  const yog=G.pol?.55:1;if(Math.random()<dt*1.15*yog){const ln=Math.floor(Math.random()*KNLN);if(!G.tr.some(c=>Math.abs(c.y+60)<80&&c.ln===ln))G.tr.push({ln,x:knLx(ln),y:-60,vs:R(35,95),k:Math.floor(Math.random()*4)})}
-  G.tr.forEach(c=>{c.y+=v-c.vs*dt;if(G.pol&&c.y>KNYY-330&&c.y<KNYY-40&&!c.kc){c.kc=1;c.hx=c.x<195?KNR.l+8:KNR.r-8}if(c.hx!=null)c.x+=(c.hx-c.x)*Math.min(1,dt*3)});
+  const yog=G.cb?.75:G.pol?.55:1;if(Math.random()<dt*1.15*yog){const ln=Math.floor(Math.random()*KNLN);if(!G.tr.some(c=>Math.abs(c.y+60)<80&&c.ln===ln))G.tr.push({ln,x:knLx(ln),y:-60,vs:R(35,95),k:Math.floor(Math.random()*4)})}
+  G.tr.forEach(c=>{c.y+=v-c.vs*dt;if(G.pol&&!c.kc&&c.y>(G.cb?-80:G.y0-360)&&c.y<G.y0-30){c.kc=1;c.hx=c.x<G.x?KNR.l+9:KNR.r-9;if(G.cb&&!G.yolT){G.yolT=1;knyMsg('🚨 Trafik sağa sola ayrılıp yol veriyor')}}if(c.hx!=null){c.x+=(c.hx-c.x)*Math.min(1,dt*(G.cb?4.5:3));c.vs=Math.max(0,c.vs-dt*90)}});
   G.tr=G.tr.filter(c=>c.y<900);
   /* barikat */
   if(G.bar!=null&&!G.bv&&G.d>G.L*G.bar){G.bv={y:-40,gap:Math.floor(Math.random()*KNLN)};if(G.pol){G.bv.ac=1;knyMsg('🚓 Polis eskortu barikatı açtırdı')}}
   if(G.bv){G.bv.y+=v;if(G.bv.y>900)G.bv=null}
   /* çarpışma */
-  const pos=knyPos();pos.forEach((p,i)=>{const V=G.vs[i];if(V.hp<=0)return;const hl=knyBoy(V.t)[1]/2;
-    G.tr.forEach(c=>{if(c.hitT)return;if(Math.abs(c.x-p.x)<26&&Math.abs(c.y-p.y)<hl+24){c.hitT=1;c.y=999;const z=KNA[V.t].z;const d=Math.round(R(18,30)*(1-z*.12));V.hp-=d;G.dmg+=d;G.hit++;G.shake=.3;if(V.hp<=0)knyMsg(`${KNA[V.t].n} kullanılamaz hâle geldi`)}});
+  const pos=knyPos();pos.forEach((p,i)=>{const V=G.vs[i];if(V.hp<=0)return;const hl=knyBoy(V.t)[1]/2*G.sc;
+    G.tr.forEach(c=>{if(c.hitT)return;if(Math.abs(c.x-p.x)<22*Math.max(.7,G.sc)&&Math.abs(c.y-p.y)<hl+24){c.hitT=1;c.y=999;const z=KNA[V.t].z;const d=Math.round(R(18,30)*(1-z*.12));V.hp-=d;G.dmg+=d;G.hit++;G.shake=.3;if(V.hp<=0)knyMsg(`${KNA[V.t].n} kullanılamaz hâle geldi`)}});
     if(G.bv&&!G.bv.ac){const by=G.bv.y;if(Math.abs(by-p.y)<hl+10){const gx=knLx(G.bv.gap);if(Math.abs(p.x-gx)>34&&!V.bh){V.bh=1;const d=Math.round(30*(1-KNA[V.t].z*.12));V.hp-=d;G.dmg+=d;G.hit++;G.shake=.4}}}});
   /* pusu */
   if(G.pusu&&!G.pd&&G.d>G.L*G.pz){G.pd=1;G.paused=true;knyPusu()}
   if(G.msgT>0)G.msgT-=dt;
   if(G.d>=G.L)knyBitir(true)}
 const knyBoy=t=>{const k=KNA[t].sp;return k===7?[34,84]:k===5?[16,36]:k===6?[32,62]:[28,56]};
-function knyPos(){const G=KG;let y=KNYY,prev=0;return G.vs.map((V,i)=>{const L=knyBoy(V.t)[1];if(i)y+=prev/2+L/2+8;prev=L;const h=Math.round((y-KNYY)/7);return{x:G.hist[Math.min(G.hist.length-1,h)]||G.x,y}})}
+/* dizilim: motosikletler ve polis araçları ikişer yan yana (V düzeni), diğerleri tek sıra */
+function knyOlc(G){const rows=[];G.vs.forEach((V,i)=>{const r=rows[rows.length-1];if(r&&r.i.length===1&&['motor','polis'].includes(V.t)&&G.vs[r.i[0]].t===V.t)r.i.push(i);else rows.push({i:[i],L:knyBoy(V.t)[1]})});G.rows=rows;
+  const tot=rows.reduce((t,r)=>t+r.L+8,0);G.y0=tot>560?160:KNYY;G.sc=Math.min(1,(844-G.y0-40)/tot)}
+function knyPos(){const G=KG,out=[];let y=G.y0,prev=0;G.rows.forEach((r,k)=>{const L=r.L*G.sc;if(k)y+=prev/2+L/2+8*G.sc;prev=L;const h=Math.round((y-G.y0)/7),x=G.hist[Math.min(G.hist.length-1,h)]||G.x,w=G.vs[r.i[0]].t==='motor'?15:21;r.i.forEach((i,j)=>{out[i]={x:r.i.length>1?clamp(x+(j?w:-w),KNR.l+10,KNR.r-10):x,y}})});return out}
 function knyMsg(t){KG.msg=t;KG.msgT=2.4}
 function knyCiz(){const G=KG,cv=document.getElementById('knyc');if(!cv)return;const g=cv.getContext('2d'),s=cv.width/390;g.setTransform(s,0,0,s,0,0);const sh=G.shake>0?(G.shake-=.016,R(-3,3)):0;g.save();g.translate(sh,0);
   /* yol */
@@ -11339,7 +11343,7 @@ function knyCiz(){const G=KG,cv=document.getElementById('knyc');if(!cv)return;co
   const TR=knyTr(),tok=TR.complete&&TR.naturalWidth;G.tr.forEach(c=>knyArac(g,tok?TR:null,c.k,c.x,c.y,26,c.k===3?62:54,['#e8e8e8','#f5c518','#c0262d','#4a6fa5'][c.k],[4,1]));
   /* konvoy */
   const SP=knySp(),ok=SP.complete&&SP.naturalWidth,pos=knyPos();
-  for(let i=pos.length-1;i>=0;i--){const V=G.vs[i],A=KNA[V.t],p=pos[i];if(V.hp<=0){g.globalAlpha=.35}const big=knyBoy(V.t);knyArac(g,ok?SP:null,A.sp,p.x,p.y,big[0],big[1],A.pol?'#f2f4f7':'#15171c',[4,2]);g.globalAlpha=1;
+  for(let i=pos.length-1;i>=0;i--){const V=G.vs[i],A=KNA[V.t],p=pos[i];if(V.hp<=0){g.globalAlpha=.35}const big=knyBoy(V.t).map(v=>v*G.sc);knyArac(g,ok?SP:null,A.sp,p.x,p.y,big[0],big[1],A.pol?'#f2f4f7':'#15171c',[4,2]);g.globalAlpha=1;
     if(A.pol){const on=Math.floor(G.t*6)%2===0,ly=p.y-big[1]*(A.sp===5?.32:.06);const gr=g.createRadialGradient(p.x+(on?-5:5),ly,0,p.x+(on?-5:5),ly,8);gr.addColorStop(0,on?'rgba(255,80,70,.85)':'rgba(90,140,255,.85)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(p.x+(on?-5:5),ly,8,0,7);g.fill()}
     if(V.hp<KNA[V.t].hp){g.fillStyle='#0008';g.fillRect(p.x-16,p.y+big[1]/2+3,32,4);g.fillStyle=V.hp/KNA[V.t].hp>.5?'#2fae5e':'#d23c36';g.fillRect(p.x-16,p.y+big[1]/2+3,32*Math.max(0,V.hp)/KNA[V.t].hp,4)}}
   g.restore();
@@ -11376,17 +11380,20 @@ function knyBitir(vardi,neden){const G=KG;if(!G||G.end)return;G.end=true;G.kapat
   setTimeout(()=>{queue({nofb:true,back:'konvoy',title:vardi?'🚘 Vardın':'🚘 Konvoy döndü',text:`${neden||G.h.n}${odul?`<br>${odul}`:''}${G.hit?`<br>Yolda ${G.hit} kez çarpıldı.`:''}${kayip.length?`<br><b>Kaybedilen araçlar:</b> ${kayip.map(v=>KNA[v.t].n).join(', ')}.`:''}${G.yara?'<br>Korumalarından yaralananlar oldu; bir süre görev yapamayacaklar.':''}${G.ben?'<br><b>Sen de yaralandın.</b>':''}${hasar.length?`<br>Hasarlı araçların onarımı garajda: ${fmt(hasar.reduce((t,v)=>t+knyOnarim(v),0))}.`:''}`,choices:[{t:'Devam',fn:()=>{afterChange()}}]})},300)}
 const knyOnarim=v=>Math.round(M(KNA[v.t].c)*(1-v.hp/KNA[v.t].hp)*.5);
 ACT.kny=a=>{const [op,x]=String(a).split(':');const D=knyD(),back=()=>setTimeout(()=>{if(!Q.length)openSheet('konvoy')},60);if(!knyAcik())return;
-  if(op==='al'){const A=KNA[x];if(!A||!knyOK(x))return;if(D.a.length>=KNMAX)return toast(`Konvoy en fazla ${KNMAX} araç`);if(A.pol&&D.a.filter(v=>KNA[v.t].pol).length>=4)return toast('En fazla 4 polis aracı tahsis edilir');const c=M(A.c);if(c&&!canPay(c))return toast('Paran yetmiyor');if(c)pay(c);D.a.push({t:x,hp:A.hp,id:Date.now()+''+R(0,999)});log(`${A.ic} Konvoya ${A.n} eklendi${c?` (${fmt(c)})`:''}.`,'dim');return done()}
+  if(op==='al'){const A=KNA[x];if(!A||!knyOK(x))return;if(D.a.length>=knyMax())return toast(`Konvoy en fazla ${knyMax()} araç`);if(A.pol&&D.a.filter(v=>KNA[v.t].pol).length>=knyPolMax())return toast(`En fazla ${knyPolMax()} polis aracı tahsis edilir`);const c=M(A.c);if(c&&!canPay(c))return toast('Paran yetmiyor');if(c)pay(c);D.a.push({t:x,hp:A.hp,id:Date.now()+''+R(0,999)});log(`${A.ic} Konvoya ${A.n} eklendi${c?` (${fmt(c)})`:''}.`,'dim');return done()}
   if(op==='sat'){const i=D.a.findIndex(v=>v.id===x);if(i<0)return;const v=D.a[i],A=KNA[v.t];const p=A.pol?0:Math.round(knyVal(v)*.6);D.a.splice(i,1);S.money+=p;const k=knyKap();D.kor=Math.min(D.kor,k.kol);D.tim=Math.min(D.tim,k.tim);log(`${A.ic} ${A.n} konvoydan çıkarıldı${p?`; ${fmt(p)}'ye satıldı`:''}.`,'dim');return done()}
+  if(op==='baskan'){if(!knyGr().includes('cb'))return;const H={motor:4,polis:4,zirhli:2,vip:3,suv:4,mini:1},eks=[];Object.entries(H).forEach(([t,n])=>{const var_=D.a.filter(v=>v.t===t).length;for(let i=var_;i<n;i++)eks.push(t)});const yer=knyMax()-D.a.length;const al=eks.slice(0,Math.max(0,yer)),c=al.reduce((t,k)=>t+M(KNA[k].c),0);if(!al.length)return toast('Konvoyun zaten tam');closeSheet();
+    return queue({nofb:true,back:'konvoy',title:'🇹🇷 Cumhurbaşkanlığı konvoyu',text:`Önde polis motosikletleri ve eskort araçları, ortada zırhlı makam araçları, arkada koruma ve özel tim. Eklenecek: ${al.length} araç.`,choices:[{t:'Konvoyu kur',sub:c?`${fmt(c)} (polis araçları devletten)`:'Devletten',dis:c>0&&!canPay(c),fn:()=>{if(c&&!pay(c))return;al.forEach(k=>D.a.push({t:k,hp:KNA[k].hp,id:Date.now()+''+R(0,9999)}));const kp=knyKap();D.kor=kp.kol;D.tim=kp.tim;log(`🇹🇷 Cumhurbaşkanlığı konvoyu kuruldu: ${D.a.length} araç, ${D.kor} koruma, ${D.tim} kişilik özel tim.`,'gold');setTimeout(()=>{if(!Q.length)openSheet('konvoy')},60)}},{t:'Vazgeç',fn:back}]})}
   if(op==='onar'){const t=D.a.filter(v=>v.hp<KNA[v.t].hp).reduce((s2,v)=>s2+knyOnarim(v),0);if(!t)return;if(!canPay(t))return toast('Paran yetmiyor');pay(t);D.a.forEach(v=>v.hp=KNA[v.t].hp);log(`🔧 Konvoyun onarıldı: ${fmt(t)}.`,'dim');return done()}
   if(op==='kor'||op==='tim'){const k=knyKap(),mx=op==='kor'?k.kol:k.tim;const cur=op==='kor'?D.kor:D.tim;closeSheet();return queue({nofb:true,back:'konvoy',title:op==='kor'?'🕴 Korumalar':'🎯 Özel tim',text:`Araçların ${mx} kişi taşıyabilir. Şu an ${cur} kişi. Kişi başı çeyreklik maaş ${fmt(op==='kor'?KNKOR():KNTIM())}.`,choices:[...[0,Math.round(mx/2),mx].filter((v,i,a)=>a.indexOf(v)===i).map(n=>({t:`${n} kişi`,sub:`Çeyreklik ${fmt(n*(op==='kor'?KNKOR():KNTIM()))}`,dis:n===cur,fn:()=>{if(op==='kor')D.kor=n;else D.tim=n;back()}})),{t:'Geri',fn:back}]})}
   if(op==='yol'){if(!D.a.length)return toast('Önce konvoyuna araç ekle');const H=knyHedef();closeSheet();return queue({nofb:true,back:'konvoy',title:'🚘 Nereye?',text:'Konvoy yola çıkıyor. Parmağınla öndeki aracı yönlendir; konvoy seni izler.',choices:[...H.map(h=>({t:h.n,sub:h.d,fn:()=>knyBasla(h.id)})),{t:'Geri',fn:back}]})}};
-EXTRA.konvoy=()=>{knyTemiz();const D=knyD(),k=knyKap(),g=knyGr();let h=`<div class="card" style="padding:12px;margin-bottom:10px"><small style="color:var(--muted);letter-spacing:.1em">KONVOYUN</small><div style="font-size:26px;margin:6px 0">${D.a.length?knyDiz(D).map(v=>KNA[v.t].ic).join(' '):'—'}</div><div class="note" style="margin:0">${D.a.length}/${KNMAX} araç · ${D.kor} koruma${k.tim?` · ${D.tim} kişilik özel tim`:''} · ${D.yol||0} yolculuk</div></div>`;
+EXTRA.konvoy=()=>{knyTemiz();const D=knyD(),k=knyKap(),g=knyGr();let h=`<div class="card" style="padding:12px;margin-bottom:10px"><small style="color:var(--muted);letter-spacing:.1em">KONVOYUN</small><div style="font-size:26px;margin:6px 0">${D.a.length?knyDiz(D).map(v=>KNA[v.t].ic).join(' '):'—'}</div><div class="note" style="margin:0">${D.a.length}/${knyMax()} araç · ${D.kor} koruma${k.tim?` · ${D.tim} kişilik özel tim`:''} · ${D.yol||0} yolculuk</div></div>`;
+  if(g.includes('cb'))h+=row('data-x="kny:baskan"','🇹🇷','Cumhurbaşkanlığı konvoyunu kur','Motosikletler, eskortlar, zırhlı makam araçları, tim','›',false);
   if(D.a.length)h+=row('data-x="kny:yol"','🛣','Yola çık','Gideceğin yeri seç; yolda konvoyu sen yönetirsin','›',false);
   const ham=D.a.filter(v=>v.hp<KNA[v.t].hp&&!KNA[v.t].pol);if(ham.length)h+=row('data-x="kny:onar"','🔧','Hasarlı araçları onar',`${ham.length} araç`,fmtS(ham.reduce((t,v)=>t+knyOnarim(v),0)),false);
   if(k.kol)h+=row('data-x="kny:kor"','🕴','Korumalar',`${D.kor}/${k.kol} kişi`,'›',false);if(k.tim)h+=row('data-x="kny:tim"','🎯','Özel tim',`${D.tim}/${k.tim} kişi`,'›',false);
   if(D.a.length){h+='<div class="sec">Araçların</div>';knyDiz(D).forEach(v=>{const A=KNA[v.t];h+=row(`data-x="kny:sat:${v.id}"`,A.ic,A.n,`${A.pol?'Devlet tahsisi':'Değeri '+fmtS(knyVal(v))} · Dayanıklılık %${Math.round(v.hp/A.hp*100)}`,A.pol?'Çıkar':'Sat',false)})}
-  h+='<div class="sec">Araç ekle</div>';Object.entries(KNA).forEach(([id,A])=>{if(!knyOK(id))return;h+=row(`data-x="kny:al:${id}"`,A.ic,A.n,A.d,A.c?fmtS(M(A.c)):'Ücretsiz',D.a.length>=KNMAX)});
+  h+='<div class="sec">Araç ekle</div>';Object.entries(KNA).forEach(([id,A])=>{if(!knyOK(id))return;h+=row(`data-x="kny:al:${id}"`,A.ic,A.n,A.d,A.c?fmtS(M(A.c)):'Ücretsiz',D.a.length>=knyMax())});
   if(!g.includes('pol'))h+='<p class="note">Polis eskortu yalnızca Cumhurbaşkanı, bakan ve büyükşehir belediye başkanlarına verilir.</p>';
   h+='<p class="note">Araçların bakımı, korumaların ve timin maaşı her çeyrek kasandan çıkar.</p>';return['🚘 Konvoy',h]};
 PARENT.konvoy='varlik';
