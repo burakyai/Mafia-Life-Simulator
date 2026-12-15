@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.15-2230';
+const APPV='2026.12.15-2340';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -1463,7 +1463,7 @@ function ensure(){
   if(!S.px)S.px={};STOCKS.forEach(s=>{if(!S.px[s.id])S.px[s.id]={p:s.p,h:[s.p],n:gauss()}});
   delete S.state;
   if(S.premium===undefined)S.premium=false;if(S.premium&&!dayiOK())S.premium=false;
-  if(S.taxInc===undefined)S.taxInc=0;if(S.taxDebt===undefined)S.taxDebt=0;if(S.taxLast===undefined)S.taxLast=null;
+  if(S.taxInc===undefined)S.taxInc=0;if(S.taxW===undefined)S.taxW=0;if(S.taxRent===undefined)S.taxRent=0;if(S.taxDebt===undefined)S.taxDebt=0;if(S.taxLast===undefined)S.taxLast=null;
   ensureOrg();
   if(!S.accts)S.accts=[];
   if(!S.econ)S.econ={ph:'normal',left:R(3,6)};if(!S.cpi)S.cpi=1;if(!S.ev){const k=2.8;S.cpi=+(S.cpi*k).toFixed(4);const mm=x=>Math.round((x||0)*k);S.money=mm(S.money);S.black=mm(S.black);S.peak=mm(S.peak);if(S.taxDebt)S.taxDebt=mm(S.taxDebt);if(S.taxDebtQ)S.taxDebtQ=mm(S.taxDebtQ);if(S.taxInc)S.taxInc=mm(S.taxInc);if(S.bank){S.bank.dep=mm(S.bank.dep);if(S.bank.loan)S.bank.loan.pay=mm(S.bank.loan.pay);if(S.bank.card){S.bank.card.limit=mm(S.bank.card.limit);S.bank.card.debt=mm(S.bank.card.debt)}}(S.loans||[]).forEach(l=>{l.mo=mm(l.mo)});(S.accts||[]).forEach(a=>a.amt=mm(a.amt));(S.cars||[]).forEach(c=>{if(typeof c==='object'&&c.val)c.val=mm(c.val)});(S.jewels||[]).forEach(j=>{if(j.val)j.val=mm(j.val)});(S.firms||[]).forEach(f=>{if(f.cash)f.cash=mm(f.cash)});if(S.club&&S.club.cash)S.club.cash=mm(S.club.cash);if(S.label&&S.label.cash)S.label.cash=mm(S.label.cash);if(S.org)(S.org.turf||[]).forEach(v=>v.inc=mm(v.inc));(S.rivals||[]).forEach(r=>(r.venues||[]).forEach(v=>v.inc=mm(v.inc)));if(S.st&&S.st.cash)S.st.cash=mm(S.st.cash);S.ev=2}if(S.boss&&S.family&&!S.org&&S.age<45){S.boss=false;S.respect=Math.min(S.respect,85);setTimeout(()=>{try{log(`Aile meclisi ${S.age} yaşında bir Babayı kabul etmedi. Tahta tecrübeli biri geçti; sen Sağ Kol olarak devam ediyorsun.`,'bad')}catch(e){}},0)}if(S.watches)S.watches.forEach(o=>{if(WOLD[o.id])o.id=WOLD[o.id]});if(!S.infl)S.infl=.08;if(S.infl>.18)S.infl=.18;if(!S.fx)S.fx={usd:42.5,eur:49.3};if(!S.fxh)S.fxh={usd:[S.fx.usd],eur:[S.fx.eur]};if(!S.fxw)S.fxw={usd:0,eur:0};if(!S.council)S.council={rel:{},chair:false,rules:[],chairEnd:0};applyCPI();
@@ -1528,10 +1528,10 @@ function quarterSystems(f){
   esnafQ(f);try{otoQ()}catch(e){console.error(e)}try{yapQ()}catch(e){console.error(e)}try{bankQ()}catch(e){console.error(e)}try{ceoQuarter()}catch(e){console.error(e)}try{flipQ()}catch(e){console.error(e)}
   let rent=0;
   rent+=emlakQ(f);try{agentQ()}catch(e){console.error(e)}
-  if(rent){S.money+=rent;S.taxInc=(S.taxInc||0)+rent;log(`Kira gelirlerin: ${fmt(rent)}.`,'good')}
+  if(rent){S.money+=rent;S.taxRent=(S.taxRent||0)+rent;log(`Kira gelirlerin: ${fmt(rent)}.`,'good')}
   if(S.home){const o=S.houses.find(x=>x.uid===S.home);if(o){if(!abOn()&&(f===1||S.q===0))add('happy',HT(o.t).h)}else S.home=null}
   const b=S.bank;
-  if(b.dep>0){const i=Math.round(b.dep*vzRate()*f);b.dep+=i;S.taxInc=(S.taxInc||0)+i;log(`Mevduat faizin: ${fmt(i)}.`,'good')}
+  if(b.dep>0){const i=Math.round(b.dep*vzRate()*f),k=stopajAl(i,.175);b.dep+=i-k;log(`Mevduat faizin: ${fmt(i-k)} (net; %17,5 stopaj kesildi).`,'good')}
   STOCKS.forEach(st=>{const x=S.px[st.id];x.p=Math.max(.5,+(x.p*Math.exp(stockR(st,x.n,f))*(1+(S.infl||0)*f*.8)).toFixed(2));x.h.push(x.p);if(x.h.length>16)x.h.shift();x.n=gauss()});
   try{bxTick()}catch(e){console.error(e)}
 }
@@ -1798,8 +1798,20 @@ ACT.baby=()=>tryBaby();
 ACT.kid=id=>kidMenu(id);
 
 /* ============ Vergi ve giderler ============ */
-const BRACKETS=[[54000,.15],[114000,.20],[430000,.27],[1510000,.35],[Infinity,.40]];
-function incomeTax(x){let t=0,prev=0;for(const[lim,r]of BRACKETS){if(x<=prev)break;t+=(Math.min(x,lim)-prev)*r;prev=lim}return Math.round(t)}
+/* 2026 tarifesi (GVK m.103): ücret dışı gelirler ve ücret gelirleri ayrı; tutarlar enflasyonla güncellenir */
+const BRACKETS=[[190000,.15],[400000,.20],[1000000,.27],[5300000,.35],[Infinity,.40]];
+const BRACKETW=[[190000,.15],[400000,.20],[1500000,.27],[5300000,.35],[Infinity,.40]];
+function incomeTax(x,B){let t=0,prev=0;for(const[lim,r]of (B||BRACKETS)){if(x<=prev)break;t+=(Math.min(x,lim)-prev)*r;prev=lim}return Math.round(t)}
+/* asgari ücrete isabet eden vergi istisnası: 2026 net asgari ücret matrahı 28.075,50 × 12 */
+const ASGV=()=>Math.round(336906*((S&&S.cpi)||1));
+const wageTax=w=>Math.max(0,incomeTax(w,BRACKETW)-incomeTax(Math.min(w,ASGV()),BRACKETW));
+/* konut kira geliri: 2026 istisnası 58.000 TL, kalan tutardan %15 götürü gider */
+const KIRAIST=()=>Math.round(58000*((S&&S.cpi)||1));
+const kiraMatrah=r=>Math.round(Math.max(0,r-KIRAIST())*.85);
+/* kaynakta kesinti: vadesiz ve 6 aya kadar %17,5 · 1 yıla kadar %15 · 1 yıldan uzun %10 · kâr payı %15 */
+const stopajOr=q=>q<=2?.175:q<=4?.15:.10;
+const stopajAl=(v,o)=>{const k=Math.round(Math.max(0,v)*o);S.stopY=(S.stopY||0)+k;return k};
+const karPayi=a=>{const k=stopajAl(a,.15);return a-k};
 function propTax(){return Math.round(S.houses.reduce((s,o)=>s+hval(o)*(HT(o.t).id==='yali'?.006:.002),0))}
 function carTax(){return Math.round(S.cars.reduce((s,c)=>s+c.val*.015,0))}
 function expenses(){ // yıllık tahmini
@@ -1827,11 +1839,12 @@ function payExpenses(f){
   if(cashA()>=all||canPay(all)){pay(all);if(taxPart)S.taxDebt=Math.max(0,S.taxDebt-taxPart);log(`Giderler: ${fmt(total)}${taxPart?` + vergi taksiti ${fmt(taxPart)}`:''}.`,'dim')}
   else{const paid=S.money;S.money=0;S.bank.score=Math.max(0,S.bank.score-40);add('happy',-6);S.billMiss=(S.billMiss||0)+1;log(S.billMiss>1?`Faturalar ${S.billMiss}. çeyrektir ödenmiyor (${fmt(all)}).`:`Faturaları ödeyemedin (${fmt(all)} gerekiyordu, ${fmt(paid)} ödendi). Elektrikler kesildi, kredi notun düştü.`,'bad');return}
   S.billMiss=0}
+function taxHesap(){const w=S.taxW||0,o=S.taxInc||0,r=S.taxRent||0,km=kiraMatrah(r),par=S.offs&&S.offs.paravan?.7:1,gw=Math.round(wageTax(w)*par),go=Math.round(incomeTax(o+km)*par);return{w,o,r,km,gw,go,gi:gw+go}}
 function taxTime(){
   if(S.age<18)return;
-  const tc=1;const gi=Math.round(incomeTax(S.taxInc||0)*(S.offs&&S.offs.paravan?.7:1)*tc),et=Math.round(propTax()*tc),mtv=carTax(),T=gi+et+mtv;const base=S.taxInc||0;S.incLast=base;S.taxInc=0;
+  const H=taxHesap(),gi=H.gi,et=Math.round(propTax()),mtv=carTax(),T=gi+et+mtv;const base=H.w+H.o+H.r;S.incLast=base;S.taxInc=0;S.taxW=0;S.taxRent=0;S.stopLast=S.stopY||0;S.stopY=0;
   if(T<=0)return;
-  const detail=`Beyan edilen gelir ${fmt(base)} · Gelir vergisi ${fmt(gi)}${et?` · Emlak vergisi ${fmt(et)}`:''}${mtv?` · MTV ${fmt(mtv)}`:''}.`;
+  const detail=`${H.w?`Ücret ${fmt(H.w)} (vergisi ${fmt(H.gw)}) · `:''}${H.o||H.km?`Diğer gelir ${fmt(H.o)}${H.r?` + kira matrahı ${fmt(H.km)}`:''} (vergisi ${fmt(H.go)}) · `:''}${et?`Emlak vergisi ${fmt(et)} · `:''}${mtv?`MTV ${fmt(mtv)} · `:''}Faiz ve kâr payı stopajları kaynağında kesildi.`;
   const evade=Math.max(.1,.35-(has('muhasebe')?.15:0)+(S.heat>50?.15:0));
   if(S.taxAuto&&canPay(T)){pay(T);S.taxLast=T;add('heat',-3);S.bank.score=Math.min(1900,S.bank.score+10);log(`🧾 Yıllık vergi otomatik ödendi: ${fmt(T)}. ${detail}`,'dim');return}
   queue({title:'Vergi zamanı',text:`Vergi dairesinden yıllık bildirim geldi. Toplam: ${fmt(T)}. ${detail}`,
@@ -1850,10 +1863,10 @@ function taxTime(){
 }
 EXTRA.vergi=()=>{
   const it=expenses();const yearly=it.reduce((s,x)=>s+x[2],0);
-  const gi=incomeTax(S.taxInc||0),et=propTax(),mtv=carTax();
-  let h=`<p class="note">Suç gelirleri ve aile payı kayıt dışıdır, vergilenmez. İşletme, kira ve faiz gelirleri beyan edilir. Borsa kazançları vergiden muaftır: hisse alım satımı, halka arz ve borsada hisse satışı gelirleri beyana girmez. Vergi her yıl yaş gününde kesilir.</p>`;
+  const H=taxHesap(),gi=H.gi,et=propTax(),mtv=carTax();
+  let h=`<p class="note">Suç gelirleri ve aile payı kayıt dışıdır, vergilenmez. Maaşlar ücret tarifesiyle, asgari ücret kısmı vergisiz. İşletme, serbest meslek ve reklam gelirleri ücret dışı tarifeyle. Kira gelirinde konut istisnası ve %15 götürü gider düşülür. Faiz ve şirketten çektiğin kâr payı beyana girmez; stopajı bankada ve şirkette kesilir. Şirket kârları ayrıca kurumlar vergisi (%25) öder. Borsa kazançları vergiden muaftır. Vergi her yıl yaş gününde kesilir.</p>`;
   h+=`<div class="sec">Bu yıl</div><div class="sum">
-    <div><span>Beyan edilecek gelir</span><b>${fmt(S.taxInc||0)}</b></div>
+    <div><span>Ücret geliri</span><b>${fmt(H.w)}</b></div><div><span>Ücret dışı gelir</span><b>${fmt(H.o)}</b></div><div><span>Kira geliri · vergiye tabi kısmı</span><b>${fmt(H.r)} · ${fmt(H.km)}</b></div><div><span>Bu yıl kaynakta kesilen stopaj</span><b>${fmt(S.stopY||0)}</b></div>
     <div><span>Tahmini gelir vergisi</span><b>${fmt(gi)}</b></div>
     <div><span>Emlak vergisi</span><b>${fmt(et)}</b></div>
     <div><span>Motorlu taşıtlar vergisi</span><b>${fmt(mtv)}</b></div>
@@ -1865,7 +1878,8 @@ EXTRA.vergi=()=>{
   if(S.age<18)h+=`<p class="note">18 yaşına kadar giderlerini ${S.famBg==='yetim'?'yurt':'ailen'} karşılıyor.</p>`;
   else if(S.jail)h+='<p class="note">Cezaevindeyken giderin yok; devlet besliyor.</p>';
   else{h+='<div class="sum">'+it.map(x=>`<div><span>${x[0]}<br><small style="font-size:12px">${x[1]}</small></span><b>${fmt(x[2])}</b></div>`).join('')+`<div><span><b style="color:var(--ink)">Toplam / yıl</b></span><b style="color:var(--gold)">${fmt(yearly)}</b></div></div><p class="note" style="margin-top:8px">Giderler her çeyrek dörtte bir olarak kasandan, nakit yetmezse kredi kartından çekilir.</p>`}
-  h+='<div class="sec">Gelir vergisi dilimleri</div><div class="sum">'+BRACKETS.map(([l,r],i)=>`<div><span>${i?fmt(BRACKETS[i-1][0])+' – ':'0 – '}${l===Infinity?'üzeri':fmt(l)}</span><b>%${Math.round(r*100)}</b></div>`).join('')+'</div>';
+  h+='<div class="sec">Gelir vergisi dilimleri (ücret dışı)</div><div class="sum">'+BRACKETS.map(([l,r],i)=>`<div><span>${i?fmt(BRACKETS[i-1][0])+' – ':'0 – '}${l===Infinity?'üzeri':fmt(l)}</span><b>%${Math.round(r*100)}</b></div>`).join('')+'</div>';
+  h+='<div class="sec">Ücret tarifesi</div><div class="sum">'+BRACKETW.map(([l,r],i)=>`<div><span>${i?fmt(BRACKETW[i-1][0])+' – ':'0 – '}${l===Infinity?'üzeri':fmt(l)}</span><b>%${Math.round(r*100)}</b></div>`).join('')+`<div><span>Asgari ücret kısmı</span><b>Vergisiz</b></div></div>`;
   return['Vergi dairesi',h]};
 ACT.paytax=()=>{if(!pay(S.taxDebt))return;log(`Vergi borcunu kapattın: ${fmt(S.taxDebt)}.`,'good');S.taxDebt=0;done()};
 
@@ -2165,7 +2179,7 @@ function eduQuarter(){
     if(S.edu.left<=0){S.grads=[...(S.grads||[]),d.id];log(`${d.n} bitti! Artık diplomalı bir ${d.jn.toLowerCase()}sın... en azından kâğıt üstünde.`,'gold');if(uw())news(`Yeraltının adamı ${d.n} mezunu oldu`,1);S.edu=null}}
   if(S.lise&&!S.jail){S.lise--;if(S.lise<=0){S.lise=0;S.school=true;S.liseDone=1;if(S.lisNot===undefined)S.lisNot=R(48,66);if(S.okul)S.okul.done=1;log(`Açık liseyi bitirdin. Diploman elinde, diploma notun ${S.lisNot}.`,'good')}}
   if(S.job){if(S.jail){log(`Hapse girdiğin için ${S.job.n} işinden atıldın.`,'bad');S.job=null}
-    else{try{svcQuarter()}catch(e){console.error(e)}if(!S.job)return;const sal=Math.round(S.job.sal*.25*(1+Math.min(.5,(S.job.q||0)*.01)));S.job.q=(S.job.q||0)+1;if(sal>0){S.money+=sal;S.taxInc=(S.taxInc||0)+sal;log(`${S.job.n} maaşı: ${fmt(sal)}.`,'good')}if(S.job.id==='doktor')add('health',1)}}
+    else{try{svcQuarter()}catch(e){console.error(e)}if(!S.job)return;const sal=Math.round(S.job.sal*.25*(1+Math.min(.5,(S.job.q||0)*.01)));S.job.q=(S.job.q||0)+1;if(sal>0){S.money+=sal;S.taxW=(S.taxW||0)+sal;log(`${S.job.n} maaşı: ${fmt(sal)}.`,'good')}if(S.job.id==='doktor')add('health',1)}}
 }
 ACT.lise=()=>{if(S.lise||S.school)return;S.lise=4;log('Açık liseye kaydoldun. Bir yıl sürecek.','dim');done()};
 ACT.uni=id=>{const d=DEPTS.find(x=>x.id===id);closeSheet();
@@ -2618,12 +2632,12 @@ ACT.gcar=uid=>{const g=S.gal,c=g.stock.find(x=>x.uid===uid);if(!c)return;const m
     {t:'Toptancıya hemen sat',sub:`${fmt(c.d?Math.round(c.clean*DMG[c.d].buy*.95):fast)} · Anında`,fn:()=>{const v=c.d?Math.round(c.clean*DMG[c.d].buy*.95):fast;galSold(c,v,'toptancıya')}},
     {t:'Kendi garajına al',sub:'Koleksiyonuna eklenir',dis:!!c.d,fn:()=>{g.stock=g.stock.filter(x=>x!==c);const o={uid:'c'+Date.now()+R(0,999),mid:c.mid,y:c.y,km:c.km,col:c.col,hex:c.hex,val:galVal(c)};S.cars.push(o);if(!S.car)S.car=o.uid;log(`${m.n} artık senin garajında.`,'good')}},
     {t:'Vazgeç',fn:()=>{}}]})};
-function galSold(c,v,who){const g=S.gal,m=CM(c.mid);g.stock=g.stock.filter(x=>x!==c);S.gal.cash+=v;S.taxInc=(S.taxInc||0)+Math.max(0,v-c.cost);g.sold++;const pl=v-c.cost;g.profit+=pl;log(`${c.y} ${m.n} ${who} ${fmt(v)}'ye satıldı. ${pl>=0?'Kâr':'Zarar'}: ${fmt(Math.abs(pl))}.`,pl>=0?'good':'bad')}
+function galSold(c,v,who){const g=S.gal,m=CM(c.mid);g.stock=g.stock.filter(x=>x!==c);S.gal.cash+=v;g.sold++;const pl=v-c.cost;g.profit+=pl;log(`${c.y} ${m.n} ${who} ${fmt(v)}'ye satıldı. ${pl>=0?'Kâr':'Zarar'}: ${fmt(Math.abs(pl))}.`,pl>=0?'good':'bad')}
 ACT.gusta=()=>{const g=S.gal;const c=Math.round([1e6,4e6,1.2e7][g.usta]*S.cpi);if(g.usta>=3||!gPay(c))return;g.usta++;log(`Galerine ${['','usta kaportacı','boya ve mekanik atölyesi','tam donanımlı servis'][g.usta]} eklendi. Tamirler %${g.usta*15} ucuz.`,'good');done()};
 ACT.gaut=()=>{const g=S.gal;closeSheet();const yr=Math.max(GTIER[g.tier].cap*3e6*S.cpi,g.stock.reduce((t,c)=>t+galVal(c),0)*2);const opts=[1e6,5e6,2e7,1e8].filter(a=>a<=(S.black||0));
   queue({back:'ogaleri',title:'Sahte satış faturası',text:`Kayıt dışı parayı hiç yapılmamış araç satışları gibi gösterirsin. %88'i temiz döner, polis dikkatin düşer. Galerinin yıllık hacmi ~${fmtS(yr)}; bunun çok üstü Maliye'nin dikkatini çeker.`,choices:[...opts.map(a=>{const risk=clamp(a/(yr*3),.03,.8);return{t:fmt(a),sub:`Yakalanma riski %${Math.round(risk*100)}`,fn:()=>{S.black-=a;dosL(a);if(ch(risk)){S.black+=Math.round(a*.3);add('heat',22);log(`Vergi müfettişleri galeriye çöktü! Paranın çoğuna el konuldu.`,'bad');news('Oto galeride sahte fatura operasyonu',3)}else{S.gal.cash+=Math.round(a*.88);add('heat',-Math.min(28,Math.round(a/2e6)+4));log(`${fmt(a)} araç satışı gibi gösterilip aklandı.`,'good')}}}}),{t:'Vazgeç',fn:()=>{}}]})};
 ACT.galfin=k=>{const g=S.gal;closeSheet();if(k==='in')return amountModal('Galeriye sermaye koy','Şahsi kasandan galeri kasasına geçer. Yönetici varsa bu sermayeyi o yönetir.',S.money,a=>{spend(a);g.cash=(g.cash||0)+a;skBase('gal',a);log(`Galeriye ${fmt(a)} sermaye koydun.`,'dim')},'ogaleri');
-  return amountModal('Galeriden kâr çek','Galeri kasasından şahsi kasana geçer.',Math.max(0,g.cash||0),a=>{g.cash-=a;S.money+=a;skBase('gal',-a);log(`Galeriden ${fmt(a)} çektin.`,'dim')},'ogaleri')};
+  return amountModal('Galeriden kâr çek','Galeri kasasından şahsi kasana geçer %15 kâr payı stopajı kesilir.',Math.max(0,g.cash||0),a=>{g.cash-=a;const n_=karPayi(a);S.money+=n_;skBase('gal',-a);log(`Galeriden ${fmt(a)} çektin; %15 stopaj sonrası eline ${fmt(n_)} geçti.`,'dim')},'ogaleri')};
 ACT.gsell=()=>{const g=S.gal;const v=Math.round(GTIER[g.tier].c*S.cpi*.7+g.stock.reduce((t,c)=>t+galVal(c)*.85,0)+g.usta*2e6*S.cpi+(g.cash||0));closeSheet();queue({back:'ogaleri',title:'Galeriyi devret',text:`Dükkân, stok ve atölye için ${fmt(v)} teklif var.`,choices:[{t:'Devret',fn:()=>{S.money+=v;const gn=g.name||`${S.last} Otomotiv`;S.gal=null;log(`Galeriyi ${fmt(v)}'ye devrettin.`,'gold');danTeklif(gn,'🚗',v)}},{t:'Vazgeç',fn:()=>{}}]})};
 
 /* ============ Yönetici (CEO) ============ */
@@ -2679,9 +2693,9 @@ function ceoCo(c){const co=S.co;const out=[];const cl=coCls();const sk=c.sk||60;
   let owed=coOwed();const builds=co.projects.filter(p=>p.state==='build');
   const nextQ=Math.round(builds.reduce((t,p)=>{const T=PJ(p.t);return t+(p.prog<T.q?p.cb||p.cost:0)*.8/T.q*(1-(p.lf||0))*1.1},0));
   if(cC()<nextQ*1.2){
-    for(const p of builds){if(cC()>=nextQ*1.2)break;const T=PJ(p.t);const avail=Math.floor(p.units*.3)-p.presold;if(avail>0&&T.u>1){const m=pjCash(p,Math.round(avail*upNow(p)*.8));co.cash+=m;p.presold+=avail;S.taxInc=(S.taxInc||0)+Math.round(m*.3);out.push(`nakit için ${T.n} projesinde ${avail} birim ön satış yaptı (${fmtS(m)})`)}}
+    for(const p of builds){if(cC()>=nextQ*1.2)break;const T=PJ(p.t);const avail=Math.floor(p.units*.3)-p.presold;if(avail>0&&T.u>1){const m=pjCash(p,Math.round(avail*upNow(p)*.8));co.cash+=m;p.presold+=avail;out.push(`nakit için ${T.n} projesinde ${avail} birim ön satış yaptı (${fmtS(m)})`)}}
     if(cC()<nextQ&&sale.length){sale.forEach(p=>{p.prm=.9;p.vade=false});out.push('taksitler için satıştaki dairelerde %10 indirime gitti')}
-    if(cC()<nextQ*.6&&sk>=90&&sale.length){const p=sale.sort((a,b)=>(b.units-b.presold-b.sold)-(a.units-a.presold-a.sold))[0];const left=p.units-p.presold-p.sold;if(left>0){const m=pjCash(p,Math.round(left*upNow(p)*.9*.96*pjGlut(p)));if(p.def){co.cash+=p.def;p.def=0}co.cash+=m;p.sold+=left;S.taxInc=(S.taxInc||0)+Math.max(0,m-p.cost*left/p.units);p.state='done';co.done++;out.push(`şantiyeler durmasın diye ${PJ(p.t).n} projesinin kalan ${left} birimini toptan sattı (${fmtS(m)})`)}}
+    if(cC()<nextQ*.6&&sk>=90&&sale.length){const p=sale.sort((a,b)=>(b.units-b.presold-b.sold)-(a.units-a.presold-a.sold))[0];const left=p.units-p.presold-p.sold;if(left>0){const m=pjCash(p,Math.round(left*upNow(p)*.9*.96*pjGlut(p)));if(p.def){co.cash+=p.def;p.def=0}co.cash+=m;p.sold+=left;p.state='done';co.done++;out.push(`şantiyeler durmasın diye ${PJ(p.t).n} projesinin kalan ${left} birimini toptan sattı (${fmtS(m)})`)}}
     if(cC()<nextQ&&sk>=65){const p=builds.filter(x=>!x.lf&&!PJ(x.t).kamu).sort((a,b)=>b.cost-a.cost)[0];if(p){p.lf=.7;out.push(`${PJ(p.t).n} için bankadan proje kredisi çekti (kalan taksitlerin %70'i bankadan, satışta geri ödenir)`)}}
     const nq2=Math.round(builds.reduce((t,p)=>{const T=PJ(p.t);return t+(p.prog<T.q?p.cb||p.cost:0)*.8/T.q*(1-(p.lf||0))*1.1},0));
     if(cC()<nq2)out.push(`⚠️ kasa önümüzdeki taksitlere yetmiyor (gereken ~${fmtS(nq2)}): sermaye koymanı öneriyor`)}
@@ -3195,7 +3209,7 @@ ACT.lduo=()=>{const l=S.label;if(!S.premium)return dayiShop();closeSheet();const
 ACT.ltour=()=>{const l=S.label;const c=tourC();const st=l.roster.filter(a=>a.fame>=50);if(!st.length||l.cash<c||l.tourY===S.age)return;l.cash-=c;l.tourY=S.age;let tot=0;st.forEach(a=>{tot+=Math.round(a.fame*a.fame*R(2000,4000)*S.cpi*(lHas('men')?1.2:1)*(a.ct==='dag'?.5:1));a.fame=clamp(a.fame+R(2,6))});if(S.premium)log('👑 Bir marka turne masrafının yarısını karşıladı.','dim');l.cash+=tot;l.tours++;S.fame=clamp((S.fame||0)+4);log(`Türkiye turnesi bitti: ${fmt(tot)} hasılat.`,tot>c?'gold':'bad');news(`${l.name} yıldızları 20 şehirde sahne aldı`,1);done()};
 ACT.lmoney=k=>{const l=S.label;closeSheet();
   if(k==='in')return amountModal('Şirkete sermaye koy','Temiz para. Şirket kasasına geçer.',S.money,a=>{spend(a);l.cash+=a;skBase('lbl',a);log(`${l.name}'a ${fmt(a)} sermaye koydun.`,'dim')},'muzik');
-  if(k==='out')return amountModal('Şirketten para çek','Kâr payı olarak sana geçer ve vergilendirilir.',Math.max(0,l.cash),a=>{l.cash-=a;S.money+=a;S.taxInc=(S.taxInc||0)+a;skBase('lbl',-a);log(`${l.name}'dan ${fmt(a)} çektin.`,'dim')},'muzik');
+  if(k==='out')return amountModal('Şirketten para çek','Kâr payı olarak sana geçer; %15 stopaj kaynağında kesilir. Şirket kârı zaten kurumlar vergisi ödüyor; ayrıca gelir vergisi çıkmaz.',Math.max(0,l.cash),a=>{l.cash-=a;const n_=karPayi(a);S.money+=n_;skBase('lbl',-a);log(`${l.name}'dan ${fmt(a)} çektin; %15 stopaj sonrası eline ${fmt(n_)} geçti.`,'dim')},'muzik');
   const yr=Math.max(lblRev()*4,1e6*S.cpi)+l.roster.length*2e6*S.cpi;const opts=[1e6,1e7,5e7,1e8,5e8].filter(a=>a<=(S.black||0));
   const way={bot:['Sahte dinlenme (bot)','Kara parayla dinlenme satın alınır, platformlar telif olarak geri öder.',.9,1],bilet:['Hayalet bilet satışı','Konserlere hiç satılmamış biletler satılmış gibi gösterilir.',.88,.8],telif:['Yurt dışı telif','Paravan şirketlerden şarkılara telif ödemesi yapılır.',.85,.6]}[k];
   queue({back:'muzik',title:way[0],text:`${way[1]} Şirketin yıllık cirosu ~${fmtS(yr)}. Ciroya göre büyük meblağ Maliye'nin dikkatini çeker.`,choices:[...opts.map(a=>{const risk=clamp(a/(yr*3)*way[3],.03,.8);return{t:fmt(a),sub:`%${Math.round(way[2]*100)} temiz döner · Yakalanma riski %${Math.round(risk*100)}`,fn:()=>{S.black-=a;dosL(a);
@@ -3568,7 +3582,7 @@ ACT.pl=id=>{if(!S.club)return;const c=S.club,p=c.squad.find(x=>x.id===id);if(!p)
     {t:'Sözleşmesini fesh et',dis:c.squad.length<=14,fn:()=>{c.squad=c.squad.filter(x=>x!==p);log(`${p.n} ile yollar ayrıldı.`,'dim')}},{t:'Vazgeç',fn:()=>{}}]})};
 ACT.cmoney=k=>{if(!S.club)return;const c=S.club,L=LEAGUES[c.lv];closeSheet();
   if(k==='in')return amountModal('Kulübe sermaye koy','Temiz para. Kulüp kasasına geçer.',S.money,a=>{spend(a);c.cash+=a;kvBase('club',a);log(`Kulübe ${fmt(a)} sermaye koydun.`,'dim')},'kulup');
-  if(k==='out'&&c.elec)return;if(k==='out')return amountModal('Kulüpten para çek','Kâr payı olarak sana geçer ve vergilendirilir.',Math.max(0,c.cash),a=>{c.cash-=a;S.money+=a;S.taxInc=(S.taxInc||0)+a;kvBase('club',-a);log(`Kulüpten ${fmt(a)} çektin.`,'dim')},'kulup');
+  if(k==='out'&&c.elec)return;if(k==='out')return amountModal('Kulüpten para çek','Kâr payı olarak sana geçer; %15 stopaj kaynağında kesilir. Şirket kârı zaten kurumlar vergisi ödüyor; ayrıca gelir vergisi çıkmaz.',Math.max(0,c.cash),a=>{c.cash-=a;const n_=karPayi(a);S.money+=n_;kvBase('club',-a);log(`Kulüpten ${fmt(a)} çektin; %15 stopaj sonrası eline ${fmt(n_)} geçti.`,'dim')},'kulup');
   const opts=[1e6,1e7,1e8,1e9].filter(a=>a<=(S.black||0));
   queue({back:'kulup',title:'Kulüp üzerinden para akla',text:`Kayıt dışı parayı sahte sponsorluk ve bilet geliri gibi kulübe sokarsın. %10'u masrafa gider, kalanı kulüp kasasına temiz para olarak girer ve polis dikkatin düşer. Kulübün yıllık geliri (${fmtS(L.rev)}) küçükken büyük meblağ sokmak Maliye'nin dikkatini çeker.`,choices:[
     ...opts.map(a=>{const risk=clamp(a/(L.rev*3),.03,.75);return{t:fmt(a),sub:`Dikkat −${Math.min(30,Math.round(a/2e6)+4)} · Yakalanma riski %${Math.round(risk*100)}`,fn:()=>{S.black-=a;dosL(a);
@@ -3691,7 +3705,7 @@ function pjGlut(p){const u=S.co.projects.filter(x=>x.state==='sale'&&(x.reg||'ka
 function pjCash(p,rev){rev=Math.round(rev*(p.sh||1));if(p.loan>0){const x=Math.min(p.loan,rev);p.loan-=x;rev-=x;if(x)log(`${PJ(p.t).n}: satıştan ${fmt(x)} bankaya gitti${p.loan>0?`, kalan kredi ${fmt(p.loan)}`:', kredi kapandı'}.`,'dim')}return rev}
 function coQuarter(){const co=S.co;if(!co)return;
   co.projects.forEach(p=>{const t=PJ(p.t);if(p.loan>0)p.loan=Math.round(p.loan*1.03);
-    if(p.state==='rent'){const left=p.units-p.presold-p.sold;const r=pjCash(p,upNow(p)*left*(p.bulk?.012:.018));S.co.cash+=r;S.taxInc=(S.taxInc||0)+r;log(`🏢 ${t.n} kira geliri: ${fmt(r)}.`,'good');return}
+    if(p.state==='rent'){const left=p.units-p.presold-p.sold;const r=pjCash(p,upNow(p)*left*(p.bulk?.012:.018));S.co.cash+=r;log(`🏢 ${t.n} kira geliri: ${fmt(r)}.`,'good');return}
     if(p.state==='build'){pjEnsure(p);if(!p.cpi0)p.cpi0=S.cpi;if(!p.cb)p.cb=p.cost;const fi=t.kamu?1:S.cpi/p.cpi0;const inst=Math.round((p.cb*.8)/t.q*fi);
       if(S.jail){p.endT+=Math.round(p.dur*.1);log(`${t.n}: sen içerideyken şantiye yavaşladı.`,'bad');return}
       if(p.prog<t.q){const my=Math.round(inst*(1-(p.lf||0)));cFund(my);if(cC()>=my){cSpend(my);p.paid+=inst;if(fi>1)p.cost+=Math.round(inst-inst/fi);p.loan=(p.loan||0)+inst-my;p.prog++;
@@ -3701,12 +3715,12 @@ function coQuarter(){const co=S.co;if(!co)return;
     else if(p.state==='sale'){const left=p.units-p.presold-p.sold;if(left<=0){if(p.def){S.co.cash+=p.def;p.def=0}p.state='done';co.done++;return}
       const pf={.9:1.5,1:1,1.1:.7,1.2:.45}[p.prm||1]||1;const ef={yuksek:.7,program:.9}[S.econ&&S.econ.ph]||1;const sat=pjGlut(p);const n=Math.min(left,Math.max(1,Math.ceil(left*clamp((.16+co.rep/400)*(p.sp||1)*pf*(p.so?1:ef)*(p.so?2:1)*(p.vade?1.4:1),.06,.75))));const pr=upNow(p)*(p.vade?1.05:1)*(p.so?1:sat)*.96;
       if(left>n){const hc=Math.round((left-n)*upNow(p)*.004);S.co.cash-=hc;p.hold=(p.hold||0)+hc}let rev=n*pr;if(p.def){S.co.cash+=p.def;p.def=0}if(p.vade){p.def=Math.round(pjCash(p,rev/2));rev=rev/2}rev=pjCash(p,rev);S.co.cash+=rev;p.sold+=n;
-      const prof=Math.max(0,rev-p.cost*n/p.units);S.taxInc=(S.taxInc||0)+prof;
+      const prof=Math.max(0,rev-p.cost*n/p.units);
       log(`${t.n}: ${n} birim satıldı, ${fmt(rev)} kasaya girdi (komisyon düşüldü${sat<1&&!p.so?`, bölgede arz fazlası: fiyat −%${Math.round((1-sat)*100)}`:''}${ef<1&&!p.so?', piyasa durgun':''}).${p.units-p.presold-p.sold>0?` Kalan ${p.units-p.presold-p.sold}, boş daire gideri işliyor.`:' Hepsi satıldı!'}`,'good');
       if(p.units-p.presold-p.sold<=0){if(p.def){S.co.cash+=p.def;p.def=0}p.state='done';co.done++;const tot=p.revAll=(p.revAll||0)+rev;log(`${t.n} projesi kapandı.`,'gold')}}
   });
   co.projects=co.projects.filter(p=>p.state!=='done');
-  if(co.mak){const busy=co.projects.filter(p=>p.state==='build').length;const idle=Math.max(0,co.mak-busy*2);if(idle){const m=M(80000)*idle;S.co.cash+=m;S.taxInc=(S.taxInc||0)+m;log(`🚜 ${idle} iş makinen kirada, ${fmt(m)} getirdi.`,'dim')}}
+  if(co.mak){const busy=co.projects.filter(p=>p.state==='build').length;const idle=Math.max(0,co.mak-busy*2);if(idle){const m=M(80000)*idle;S.co.cash+=m;log(`🚜 ${idle} iş makinen kirada, ${fmt(m)} getirdi.`,'dim')}}
 }
 /* inşaattan kendine daire ayırma: sayıyı oyuncu seçer; inşaat sürerken rezerve edilir, bitince evlerine geçer */
 const pjAyirMax=p=>{const t=PJ(p.t);if(!t.res)return 0;if(p.state==='sale')return Math.max(0,p.units-p.presold-p.sold);if(p.state!=='build')return 0;return Math.max(0,Math.floor((p.units-Math.max(p.presold,Math.floor(p.units*.3)))*(p.sh||1)))};
@@ -3725,21 +3739,21 @@ ACT.pj=uid=>{const p=S.co.projects.find(x=>x.uid===uid);if(!p)return;const t=PJ(
       ...(t.res&&(pjAyirMax(p)>0||p.keep)?[{t:'🔑 Kendine daire ayır',sub:p.keep?`${p.keep} daire ayrıldı · değiştir`:`Bitince evlerine eklenir · en fazla ${pjAyirMax(p)}`,fn:()=>setTimeout(()=>pjAyir(p),50)}]:[]),
       {t:'⚡ Ekstra vardiya',sub:left>0?`${fmtS(sp)} · Kalan süre yarıya iner`:'İnşaat bitti',dis:left<=0||!cCan(sp),fn:()=>{if(!cPay(sp))return;p.endT=Date.now()+Math.round((p.endT-Date.now())/2);log(`${t.n}: vardiyalar ikiye çıktı, kalan süre yarıya indi.`,'good')}},
       ...(left<=0&&rem>0?[{t:'Kalan borcu öde, teslim al',sub:fmtS(rem),dis:!cCan(rem),fn:()=>{pjCheck(p)}}]:[]),
-      ...(avail>0&&t.u>1?[{t:'Ön satış yap',sub:`${avail} birim · %80 fiyatla ${fmt(Math.round(avail*upNow(p)*.8))}`,fn:()=>{const m=pjCash(p,Math.round(avail*upNow(p)*.8));S.co.cash+=m;p.presold+=avail;S.taxInc=(S.taxInc||0)+Math.round(m*.3);log(`${t.n}: ${avail} birim maketten satıldı, ${fmt(m)}.`,'good')}}]:[]),
+      ...(avail>0&&t.u>1?[{t:'Ön satış yap',sub:`${avail} birim · %80 fiyatla ${fmt(Math.round(avail*upNow(p)*.8))}`,fn:()=>{const m=pjCash(p,Math.round(avail*upNow(p)*.8));S.co.cash+=m;p.presold+=avail;log(`${t.n}: ${avail} birim maketten satıldı, ${fmt(m)}.`,'good')}}]:[]),
       {t:'Kara parayı projeye göm',sub:'Maliyet gibi gösterilir, satışta temiz döner',fn:()=>setTimeout(()=>{const opts=[1e6,1e7,1e8,1e9].filter(a=>a<=(S.black||0)&&a<=p.cost*.5);queue({back:'insaat',title:'İnşaatla aklama',text:`Projenin maliyeti şişirilmiş gösterilir. Para proje bitince %10 kayıpla temiz döner, polis dikkatin hemen düşer. Proje maliyetinin %30'unu aşarsan vergi müfettişi ilgilenebilir.`,choices:[...opts.map(a=>({t:fmt(a),sub:`Dikkat −${Math.min(30,Math.round(a/2e6)+4)}`,fn:()=>{S.black-=a;dosL(a);p.launder+=a;add('heat',-Math.min(30,Math.round(a/2e6)+4));if(p.launder>p.cost*.3&&ch(.3)){const f=Math.round(a*.4);(cFund(f),S.co.cash=Math.max(0,S.co.cash-f));add('heat',15);log(`Vergi müfettişi şişirilmiş faturaları buldu! ${fmt(f)} ceza.`,'bad')}else log(`${fmt(a)} ${t.n} projesine "malzeme gideri" olarak girdi.`,'dim')}})),{t:'Vazgeç',fn:()=>{}}]})},40)},
       {t:'Kapat',fn:()=>{}}]})}
   const left=p.units-p.presold-p.sold,pr=upNow(p);const RENT=['ofis','avm','otel'].includes(t.id);
   if(p.state==='rent')return queue({back:'insaat',title:'🏢 '+t.n,text:`Kirada. ${left} birim · ${p.bulk?'👑 Kuruma toptan kiralandı. ':''}Çeyreklik kira ~${fmt(Math.round(pr*left*(p.bulk?.012:.018)*(p.sh||1)))}. Değeri ~${fmt(Math.round(pr*left*(p.sh||1)))}.${p.loan?`<br>🏦 Kalan kredi ${fmt(p.loan)} kiradan ödeniyor.`:''}`,choices:[
-    {t:'Binayı sat',sub:`%5 iskontoyla ${fmt(Math.round(left*pr*.95*(p.sh||1)))}`,fn:()=>{const m=pjCash(p,Math.round(left*pr*.95));S.co.cash+=m;p.sold+=left;S.taxInc=(S.taxInc||0)+Math.max(0,m-p.cost*left/p.units);p.state='done';S.co.done++;log(`${t.n} binası ${fmt(m)} karşılığında satıldı.`,'gold')}},
+    {t:'Binayı sat',sub:`%5 iskontoyla ${fmt(Math.round(left*pr*.95*(p.sh||1)))}`,fn:()=>{const m=pjCash(p,Math.round(left*pr*.95));S.co.cash+=m;p.sold+=left;p.state='done';S.co.done++;log(`${t.n} binası ${fmt(m)} karşılığında satıldı.`,'gold')}},
     {t:'Kapat',fn:()=>{}}]});
   queue({back:'insaat',title:t.n,text:`Proje bitti. Kalan ${left} birim, birim fiyatı ~${fmt(pr)}${p.prm&&p.prm!==1?` (fiyat ${p.prm>1?'+':''}${Math.round((p.prm-1)*100)}%)`:''}. Her çeyrek talebe göre kendiliğinden satılır.${p.vade?' 📆 Vadeli satış açık: daha hızlı satılır, paranın yarısı bir çeyrek sonra gelir.':''}${p.sh<1?' Gelirin %40\'ı arsa sahibine gider.':''}${p.loan?`<br>🏦 Kalan kredi ${fmt(p.loan)}, satışlardan önce bankaya ödenir.`:''}`,choices:[
     {t:'🏷 Fiyatı ayarla',sub:'Ucuz hızlı satar, pahalı yavaş',fn:()=>setTimeout(()=>queue({back:'insaat',title:'Satış fiyatı',text:`Birim fiyatı şu an ${fmt(pr)}.`,choices:[[.9,'%10 indirim','Satış %50 hızlanır'],[1,'Piyasa fiyatı','Normal'],[1.1,'%10 zam','Satış %30 yavaşlar'],[1.2,'%20 zam','Satış yarı yarıya düşer']].map(([v,n,d])=>({t:n+(p.prm===v||(!p.prm&&v===1)?' ✓':''),sub:d,fn:()=>{p.prm=v;log(`${t.n}: satış fiyatı güncellendi.`,'dim');setTimeout(()=>ACT.pj(uid),40)}}))}),40)},
     {t:p.vade?'📆 Vadeli satışı kapat':'📆 Vadeli satış kampanyası',sub:p.vade?'Peşin satışa dön':'Satış %40 hızlanır · fiyat +%5 · paranın yarısı sonraki çeyrek',fn:()=>{p.vade=!p.vade;setTimeout(()=>ACT.pj(uid),40)}},
     ...(RENT&&left>0?[{t:'🏢 Kiraya ver',sub:`Satma, her çeyrek ~${fmtS(pr*left*.018*(p.sh||1))} kira al`,fn:()=>{p.state='rent';log(`${t.n} kiraya verildi.`,'good')}}]:[]),
     ...(left>0?[{t:'👑 Satış ofisi + ünlü reklam yüzü',sub:!S.premium?'Dayı Paketi':p.so?'Açık: satış 2 kat hızlı, fiyat düşmüyor':`${fmtS(M(3e6)+left*pr*.005)} · Satış 2 kat hızlanır, arz fazlası ve durgunluk fiyatı etkilemez`,dis:S.premium&&(!!p.so||!cCan(M(3e6)+left*pr*.005)),pr:true,fn:()=>{if(!S.premium)return dayiShop();if(!cPay(M(3e6)+left*pr*.005))return;p.so=1;log(`👑 ${t.n}: satış ofisi açıldı, ünlü bir oyuncu reklam yüzü oldu.`,'gold')}},
-     {t:'👑 Yabancıya dövizle sat',sub:!S.premium?'Dayı Paketi':p.fy===S.age?'Bu yıl yapıldı':`Arap ve Rus alıcılar · ${Math.ceil(left*.3)} birim tam fiyat +%5 · yılda bir`,dis:S.premium&&p.fy===S.age,pr:true,fn:()=>{if(!S.premium)return dayiShop();const n=Math.ceil(left*.3);const m=pjCash(p,Math.round(n*pr*1.05));S.co.cash+=m;p.sold+=n;p.fy=S.age;S.taxInc=(S.taxInc||0)+Math.max(0,m-p.cost*n/p.units);log(`👑 ${t.n}: ${n} birim yabancı alıcılara dövizle satıldı, ${fmt(m)}.`,'gold');if(p.units-p.presold-p.sold<=0){p.state='done';S.co.done++}}},
+     {t:'👑 Yabancıya dövizle sat',sub:!S.premium?'Dayı Paketi':p.fy===S.age?'Bu yıl yapıldı':`Arap ve Rus alıcılar · ${Math.ceil(left*.3)} birim tam fiyat +%5 · yılda bir`,dis:S.premium&&p.fy===S.age,pr:true,fn:()=>{if(!S.premium)return dayiShop();const n=Math.ceil(left*.3);const m=pjCash(p,Math.round(n*pr*1.05));S.co.cash+=m;p.sold+=n;p.fy=S.age;log(`👑 ${t.n}: ${n} birim yabancı alıcılara dövizle satıldı, ${fmt(m)}.`,'gold');if(p.units-p.presold-p.sold<=0){p.state='done';S.co.done++}}},
      ...(t.res?[{t:'👑 Kuruma toptan kirala',sub:!S.premium?'Dayı Paketi':`Yurt, otel zinciri ya da kamu kurumu · çeyreklik ~${fmtS(pr*left*.012*(p.sh||1))} · boş daire gideri biter`,pr:true,fn:()=>{if(!S.premium)return dayiShop();p.state='rent';p.bulk=1;log(`👑 ${t.n}: kalan ${left} birim bir kuruma toptan kiralandı.`,'gold')}}]:[])]:[]),
-    {t:'Hepsini hemen sat',sub:`%10 iskontoyla ${fmt(Math.round(left*pr*.9*.96*pjGlut(p)*(p.sh||1)))}`,fn:()=>{const m=pjCash(p,Math.round(left*pr*.9*.96*pjGlut(p)));if(p.def){S.co.cash+=p.def;p.def=0}S.co.cash+=m;p.sold+=left;S.taxInc=(S.taxInc||0)+Math.max(0,m-p.cost*left/p.units);p.state='done';S.co.done++;log(`${t.n}: kalan ${left} birim toptan satıldı, ${fmt(m)}.`,'gold')}},
+    {t:'Hepsini hemen sat',sub:`%10 iskontoyla ${fmt(Math.round(left*pr*.9*.96*pjGlut(p)*(p.sh||1)))}`,fn:()=>{const m=pjCash(p,Math.round(left*pr*.9*.96*pjGlut(p)));if(p.def){S.co.cash+=p.def;p.def=0}S.co.cash+=m;p.sold+=left;p.state='done';S.co.done++;log(`${t.n}: kalan ${left} birim toptan satıldı, ${fmt(m)}.`,'gold')}},
     ...(t.res&&left>0?[{t:'🔑 Kendine daire ayır',sub:`Kaç tane istersen · ${left} birim satılmadı`,fn:()=>setTimeout(()=>pjAyir(p),50)}]:[]),
     {t:'Kapat',fn:()=>{}}]})};
 
@@ -3763,7 +3777,7 @@ ACT.ihl=id=>{const co=S.co;const I=ihaleList().find(x=>x.id===id);if(!I||I.used)
     {t:'🤝 Normal teklif + torpil',sub:`Komisyona zarf (%3) · Şans çok artar · Dikkat +10 · Soruşturma riski`,fn:()=>pick_(.25,.35,1)},
     {t:'Vazgeç',fn:()=>{}}]})};
 ACT.cofin=k=>{const co=S.co;closeSheet();if(k==='in')return amountModal('İnşaat şirketine sermaye koy','Şahsi kasandan şirket kasasına geçer. Yönetici varsa bu sermayeyi o yönetir.',S.money,a=>{spend(a);co.cash=(co.cash||0)+a;skBase('co',a);log(`${co.name}'a ${fmt(a)} sermaye koydun.`,'dim')},'insaat');
-  return amountModal('İnşaat şirketinden kâr çek','Şirket kasasından şahsi kasana geçer.',Math.max(0,co.cash||0),a=>{co.cash-=a;S.money+=a;skBase('co',-a);log(`${co.name}'dan ${fmt(a)} çektin.`,'dim')},'insaat')};
+  return amountModal('İnşaat şirketinden kâr çek','Şirket kasasından şahsi kasana geçer %15 kâr payı stopajı kesilir.',Math.max(0,co.cash||0),a=>{co.cash-=a;const n_=karPayi(a);S.money+=n_;skBase('co',-a);log(`${co.name}'dan ${fmt(a)} çektin; %15 stopaj sonrası eline ${fmt(n_)} geçti.`,'dim')},'insaat')};
 ACT.mak=()=>{const co=S.co;closeSheet();const c=M(3000000),n=co.mak||0;
   queue({back:'insaat',title:'🚜 Makine parkı',text:`${n} iş makinen var (ekskavatör, vinç, beton pompası). Her makine yeni inşaatları %3 hızlandırır (en fazla %30). Boşta duran makineler başka şirketlere kiralanır, her çeyrek yaklaşık ${fmt(M(80000))} getirir.`,choices:[
     {t:'Makine al',sub:n>=10?'Park dolu (10)':fmtS(c),dis:n>=10||!cCan(c),fn:()=>{if(!cPay(c))return;co.mak=n+1;log(`Makine parkına yeni bir iş makinesi katıldı (${co.mak}).`,'good');setTimeout(ACT.mak,40)}},
@@ -3802,7 +3816,7 @@ function pjEnsure(p){const t=PJ(p.t);if(!p.endT){p.dur=pjDur(t);p.endT=Date.now(
 function pjCheck(p){if(p.state!=='build')return false;pjEnsure(p);if(Date.now()<p.endT)return false;const t=PJ(p.t),co=S.co;
   const rem=Math.round(p.cost-p.paid);const my=Math.round(rem*(1-(p.lf||0)));if(rem>0){cFund(my);if(cC()<my){if(!p.wait){p.wait=1;log(`🏗 ${t.n}: inşaat bitti ama kalan ${fmt(my)} ödenmeden teslim alınamıyor.`,'bad')}return false}cSpend(my);p.paid+=rem;p.loan=(p.loan||0)+rem-my}
   if(p.risk||p.imar){co.built=co.built||[];co.built.push({n:t.n,y:gYear(),risk:p.risk||0,imar:p.imar||0,reg:p.reg})}
-  if(t.kamu){p.prog=t.q;p.state='done';co.done++;const c=pjCash(p,p.contract||t.cost*1.25);S.co.cash+=c;S.taxInc=(S.taxInc||0)+Math.max(0,c-p.cost);co.rep=clamp(co.rep+6);log(`🏛 ${t.n} devlete teslim edildi. Hakediş: ${fmt(c)}.`,'gold');news(`${co.name} ${t.n} projesini teslim etti`,2);toast(`🏛 ${t.n} teslim edildi`);return true}
+  if(t.kamu){p.prog=t.q;p.state='done';co.done++;const c=pjCash(p,p.contract||t.cost*1.25);S.co.cash+=c;co.rep=clamp(co.rep+6);log(`🏛 ${t.n} devlete teslim edildi. Hakediş: ${fmt(c)}.`,'gold');news(`${co.name} ${t.n} projesini teslim etti`,2);toast(`🏛 ${t.n} teslim edildi`);return true}
   p.prog=t.q;p.state='sale';log(`🏗 ${t.n} tamamlandı! ${p.units-p.presold-(p.keep||0)} birim satışa hazır.`,'gold');try{pjKeepDo(p)}catch(e){console.error(e)}toast(`🏗 ${t.n} tamamlandı!`);if(t.cls>=1)news(`${co.name} ${t.n} projesini teslim etti`,t.cls>=2?2:1);co.rep=clamp(co.rep+(p.qual==='lux'?8:p.qual==='std'?4:1)+(p.tas==='kur'?4:0));
   if(p.launder){const back=Math.round(p.launder*.9);S.co.cash+=back;log(`Projeye gömülen ${fmt(p.launder)}, satış geliri olarak temiz döndü: ${fmt(back)}.`,'good')}
   if(p.qual==='ucuz'&&ch(.25)){co.rep=clamp(co.rep-25);add('heat',15);log(`${t.n} binalarında çatlaklar çıktı! Skandal büyüyor.`,'bad');news(`${co.name} binalarında çatlak skandalı`,3)}
@@ -3936,7 +3950,7 @@ function applyCPI(){const c=(S&&S.cpi)||1;
   CPI_LISTS().forEach(([arr,fs])=>arr.forEach(it=>{if(!it._b){it._b={};fs.forEach(f=>it._b[f]=Array.isArray(it[f])?[...it[f]]:it[f])}
     fs.forEach(f=>{const b=it._b[f];if(b===undefined)return;if(Array.isArray(b))it[f]=b.map(v=>Math.round(v*c));else if(typeof b==='number'&&b>0)it[f]=Math.round(b*c)})}));
   DEST.forEach(d=>{if(d.op._c===undefined)d.op._c=d.op.c;d.op.c=Math.round(d.op._c*c)});
-  BRACKETS.forEach((b,i)=>{if(b._l===undefined)b._l=b[0];if(b._l!==Infinity)b[0]=Math.round(b._l*c)})}
+  [BRACKETS,BRACKETW].forEach(T=>T.forEach(b=>{if(b._l===undefined)b._l=b[0];if(b._l!==Infinity)b[0]=Math.round(b._l*c)}))}
 const depRate=()=>Math.max(.05,(S.infl||.3)-.03),loanRate=()=>Math.max(.04,(S.infl||.3)+.12-vipLoan());
 const VIPT=[[0,'',0,0],[1e7,'Özel Bankacılık',.02,.04],[1e8,'Private Banking',.04,.08]];
 function bkPort(id){if(!S||!S.bank)return 0;return (id==='bogaz'?(S.bank.dep||0):((S.bdep||{})[id]||0))+(S.accts||[]).filter(a=>a.bank===id).reduce((t,a)=>t+a.amt,0)+(id==='zurih'?(S.offK||0):0)}
@@ -4078,7 +4092,7 @@ function mbPull(id,a){const mb=S.mybank;if(!mb||mb.bid!==id)return;const tot=mb.
 const myR=()=>{const mb=S.mybank;if(!mb.myR)mb.myR={vd:mb.r.vd,vl:mb.r.vl};return mb.myR};
 ACT.mbmy=a=>{const mb=S.mybank;if(!mb||!S.premium)return;const[k,d]=String(a).split(':');const r=myR();r[k]=clamp(Math.round((r[k]+(+d)/100)*1000)/1000,0,1.5);openSheet('bk_'+mb.bid)};
 const bdRate=bk=>bk.my&&bkOwn(bk.id)?(S.premium?myR().vd:S.mybank.r.vd):Math.max(.01,vzBase()+vipDep(bk.id)+({anadolu:-.005,galata:.005,cepte:.03,zurih:-.02}[bk.id]||0));
-function bdepQ(f){const d=S.bdep;if(!d)return;let tot=0;Object.keys(d).forEach(k=>{const bk=BK(k);if(!bk||!(d[k]>0))return;const i=Math.round(d[k]*bdRate(bk)*f);d[k]+=i;tot+=i;if(bk.my&&bkOwn(k)){S.mybank.eq-=i;if(bdRate(bk)>depRate()*1.5)S.mybank.aud=Math.min(100,(S.mybank.aud||0)+2)}if(!bk.secret)S.taxInc=(S.taxInc||0)+i});if(tot>0&&(f===1||S.q===0))log(`Diğer bankalardaki vadesiz hesaplarına faiz işledi: ${fmt(tot)}.`,'good')}
+function bdepQ(f){const d=S.bdep;if(!d)return;let tot=0;Object.keys(d).forEach(k=>{const bk=BK(k);if(!bk||!(d[k]>0))return;const i=Math.round(d[k]*bdRate(bk)*f);const kk_=bk.secret?0:stopajAl(i,.175);d[k]+=i-kk_;tot+=i-kk_;if(bk.my&&bkOwn(k)){S.mybank.eq-=i;if(bdRate(bk)>depRate()*1.5)S.mybank.aud=Math.min(100,(S.mybank.aud||0)+2)}});if(tot>0&&(f===1||S.q===0))log(`Diğer bankalardaki vadesiz hesaplarına faiz işledi: ${fmt(tot)}.`,'good')}
 ACT.bdep=k=>{const [id,dir]=k.split(':');const bk=BK(id);if(!bk)return;S.bdep=S.bdep||{};closeSheet();const maxA=bk.max?Math.max(0,bk.max*S.cpi-(S.bdep[id]||0)):Infinity;
   if(dir==='in')amountModal(`${bk.n} · para yatır`,`Yıllık %${(bdRate(bk)*100).toFixed(1).replace('.',',')} ${bk.vary?'kâr payı':'faiz'}, istediğin an çekersin.${bk.secret?' Maliye görmez, icra dokunamaz.':''}${bk.max?` Hesap sınırı ${fmt(bk.max*S.cpi)}.`:''}`,Math.min(S.money,maxA),a=>{spend(a);S.bdep[id]=(S.bdep[id]||0)+a;log(`${bk.n} vadesiz hesabına ${fmt(a)} yatırdın.`,'dim')},'bk_'+id);
   else amountModal(`${bk.n} · para çek`,'Kasana aktar.',S.bdep[id]||0,a=>{S.bdep[id]-=a;S.money+=a;log(`${bk.n} hesabından ${fmt(a)} çektin.`,'dim');mbPull(id,a)},'bk_'+id)};
@@ -4086,7 +4100,7 @@ const bvGet=id=>id==='bogaz'?(S.bank.dep||0):((S.bdep||{})[id]||0);
 function bvAdd(id,x){if(id==='bogaz')S.bank.dep=Math.max(0,(S.bank.dep||0)+x);else{S.bdep=S.bdep||{};S.bdep[id]=Math.max(0,(S.bdep[id]||0)+x)}}
 const KKT={bogaz:['Klasik','Platinum','Privé'],anadolu:['Bereket','Altın','Saray'],galata:['Classic','Premier','First'],cepte:['Start','Plus','Infinite']};
 const KKREQ=[[900,0],[1200,3e6],[1500,3e7]];
-function gelirY(){return Math.round(Math.max(S.incLast||0,S.taxInc||0,netWorth()*.04,0))}
+function gelirY(){return Math.round(Math.max(S.incLast||0,(S.taxInc||0)+(S.taxW||0)+(S.taxRent||0),netWorth()*.04,0))}
 function kkLimMax(tier){return Math.max(M([5e4,5e5,3e6][tier]),Math.round(gelirY()*[.08,.18,.35][tier]*clamp(S.bank.score/1500,.5,1.27)/1000)*1000)}
 function kkOK(tier,id){return (id&&bkOwn(id))||S.bank.score>=KKREQ[tier][0]&&gelirY()>=M(KKREQ[tier][1])}
 function kkNo(id){const a=bkSeed(S.first+S.last+id),b=bkSeed(id+S.last+S.first);return `${a} •••• •••• ${b}`}
@@ -4109,8 +4123,8 @@ ACT.kk=k=>{const [id,op,arg]=k.split(':');const bk=BK(id);if(!bk)return;const c=
   if(op==='main'){S.cardMain=id;toast(`${nm(c.tier)} artık ana kartın`);return openSheet('bk_'+id)}};
 const acctTotal=(secretOnly)=>(S.accts||[]).filter(a=>secretOnly===undefined||!!BK(a.bank).secret===secretOnly).reduce((s,a)=>s+a.amt,0)+bdepTot(secretOnly);
 function acctQuarter(){try{bdepQ(S.age<14?1:.25);offQ(S.age<14?1:.25);vipCheck()}catch(e){console.error(e)}const now=QS();const keep=[];
-  (S.accts||[]).forEach(a=>{if(now>=a.mat){const bk=BK(a.bank);let r=a.rate;if(bk.vary)r=clamp(r+R(-100,100)/100*bk.vary,.01,1.2);const int=Math.round(a.amt*r*a.q/4);if(bkOwn(a.bank))S.mybank.eq-=int;
-      if(!bk.secret)S.taxInc=(S.taxInc||0)+int;
+  (S.accts||[]).forEach(a=>{if(now>=a.mat){const bk=BK(a.bank);let r=a.rate;if(bk.vary)r=clamp(r+R(-100,100)/100*bk.vary,.01,1.2);let int=Math.round(a.amt*r*a.q/4);if(bkOwn(a.bank))S.mybank.eq-=int;
+      if(!bk.secret)int-=stopajAl(int,stopajOr(a.q));
       if(a.auto){const t=TERMS.find(x=>x.q===a.q);a.amt+=int;a.rate=bRate(bk,t,a.amt);a.mat=now+a.q;keep.push(a);log(`${bk.n}: vadeli hesabın ${fmt(int)} ${bk.vary?'kâr payı':'faiz'} getirdi ve yenilendi (yeni oran %${Math.round(a.rate*100)}).`,'good')}
       else{bvAdd(bk.id,a.amt+int);log(`${bk.n}: vadeli hesabın doldu. ${fmt(a.amt+int)} vadesiz hesabına geçti (getiri ${fmt(int)}).`,'good')}}
     else keep.push(a)});S.accts=keep}
@@ -5673,7 +5687,7 @@ ACT.firm=id=>{const f=firmOf(id);if(!f)return;closeSheet();const sc=SEC(f.sec);c
   queue({back:'sirket',title:`${sc.ic} ${f.name}`,text:`${sc.n} · Kapasite ${f.lvl}/5 · Kasa ${fmt(f.cash)} · Son çeyrek ${f.lastP>=0?'kâr':'zarar'} ${fmt(Math.abs(f.lastP))}<br>Şirket değeri ${fmt(v)}${f.pub?` · Borsada <b>${f.pub.tk}</b> · Hisse ₺${f.pub.price.toLocaleString('tr-TR')} · Payın %${Math.round(f.own*100)}`:''}<br>CEO: ${f.ceo?f.ceo.name+' (%'+f.ceo.yet+')':'yok'} · CMO: ${f.cmo?f.cmo.name+' (%'+f.cmo.yet+')':'yok'} · CFO: ${f.cfo?f.cfo.name+' (%'+f.cfo.yet+')':'yok'}`,
     choices:[{t:'👔 Yöneticiler',sub:'CEO, CMO, CFO ata ya da düzenle',fn:()=>setTimeout(()=>execMenu(f.id),40)},
       ...(f.lvl<5?[{t:'🏗 Kapasiteyi büyüt',sub:`${fmt(up)} · Ciro ×${((f.lvl+1)/f.lvl).toFixed(2)}`,dis:!canPay(up),fn:()=>{pay(up);f.lvl++;log(`${f.name} kapasitesi ${f.lvl}/5 oldu.`,'good')}}]:[]),
-      {t:'💸 Para çek (temettü)',sub:`Kasada ${fmtS(f.cash)} · istediğin tutar ya da oran`,dis:f.cash<=0,fn:()=>setTimeout(()=>amountModal(`💸 ${f.name}'dan para çek`,`Temettü olarak sana geçer ve vergilendirilir.${f.own<1?` Halka açık olduğu için çektiğin tutarın %${Math.round(f.own*100)}'i sana, kalanı diğer ortaklara gider.`:''}`,f.cash,a=>{f.cash-=a;const m=Math.round(a*f.own);S.money+=m;S.taxInc=(S.taxInc||0)+m;log(`${f.name}'dan ${fmt(m)} temettü aldın.`,'good')},'sirket'),40)},
+      {t:'💸 Para çek (temettü)',sub:`Kasada ${fmtS(f.cash)} · istediğin tutar ya da oran`,dis:f.cash<=0,fn:()=>setTimeout(()=>amountModal(`💸 ${f.name}'dan para çek`,`Temettü olarak sana geçer; %15 stopaj kaynağında kesilir.${f.own<1?` Halka açık olduğu için çektiğin tutarın %${Math.round(f.own*100)}'i sana, kalanı diğer ortaklara gider.`:''}`,f.cash,a=>{f.cash-=a;const m=Math.round(a*f.own),n_=karPayi(m);S.money+=n_;log(`${f.name}'dan ${fmt(m)} temettü aldın; %15 stopaj sonrası eline ${fmt(n_)} geçti.`,'good')},'sirket'),40)},
       {t:'➕ Sermaye koy',sub:'İstediğin tutar ya da oran',dis:S.money<=0,fn:()=>setTimeout(()=>amountModal(`➕ ${f.name}'a sermaye`,'Cüzdanından şirket kasasına geçer.',S.money,a=>{spend(a);f.cash+=a;log(`${f.name}'a ${fmt(a)} sermaye koydun.`,'good')},'sirket'),40)},
       {t:'🖤 Kara parayı ciroya kat',sub:'%12 kayıp · Ciroya göre risk',dis:(S.black||0)<1e6,fn:()=>{const a=Math.min(S.black,Math.round(SEC(f.sec).rev*f.lvl*Math.max(1,S.cpi)*1.5));const rk=clamp(a/(SEC(f.sec).rev*f.lvl*Math.max(1,S.cpi)*6),.03,.5);S.black-=a;dosL(a);if(ch(rk)){add('heat',18);log(`Vergi müfettişi ${f.name}'ın şişirilmiş cirosunu buldu! ${fmt(a)} gitti.`,'bad')}else{f.cash+=Math.round(a*.88);add('heat',-6);log(`${fmt(a)} kara para ${f.name} cirosu olarak aklandı.`,'good')}}},
       ...(!f.pub&&f.lvl>=3?[{t:'📈 Halka arz et (borsaya aç)',sub:`%25 payı sat · ~${fmt(Math.round(v*.25))}`,fn:()=>{const tk=f.name.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g,'').toUpperCase().slice(0,5)||'FIRMA';const lots=1e6;f.pub={tk,lots,price:+(v/lots).toFixed(2)};f.pub.h=[f.pub.price];f.own=.75;const a=Math.round(v*.25);S.money+=a;gainResp(8);S.fame=clamp((S.fame||0)+5);log(`🔔 ${f.name} ${tk} koduyla borsada! Halka arzdan ${fmt(a)} geldi.`,'gold');news(`${f.name} gong çaldı: ${tk} borsada`,2)}}]:[]),
@@ -6561,7 +6575,7 @@ ACT.bzhit=()=>{const f=bzF();if(!f||!packOK('is'))return;closeSheet();
     {t:'Deposunu yaktır',sub:'Marka +6 · Dikkat +15 · Risk',fn:()=>{if(ch(.75)){f.brand=clamp(f.brand+6);add('heat',15);log(`Rakibin deposu gece yandı. ${f.name}'ın satışları arttı.`,'good')}else{add('heat',30);log('Adamın kameraya yakalandı. Polis şirketini soruyor.','bad')}}},
     {t:'Tedarikçisini korkut',sub:'Marka +3 · Dikkat +6',fn:()=>{f.brand=clamp(f.brand+3);add('heat',6);gainResp(1);log('Rakibin tedarikçisi malı kesti.','good')}},
     {t:'Vazgeç',fn:()=>{}}]})};
-ACT.bzdiv=()=>{const f=bzF();if(!f)return;closeSheet();amountModal(`💸 ${f.name}'dan para çek`,`Temettü olarak sana geçer ve vergilendirilir.${f.own<1?` Halka açık olduğu için çektiğin tutarın %${Math.round(f.own*100)}'i sana gelir.`:''}`,f.cash,a=>{f.cash-=a;const m=Math.round(a*f.own);S.money+=m;S.taxInc=(S.taxInc||0)+m;log(`${f.name}'dan ${fmt(m)} temettü aldın.`,'good')},'firma')};
+ACT.bzdiv=()=>{const f=bzF();if(!f)return;closeSheet();amountModal(`💸 ${f.name}'dan para çek`,`Temettü olarak sana geçer; %15 stopaj kaynağında kesilir.${f.own<1?` Halka açık olduğu için çektiğin tutarın %${Math.round(f.own*100)}'i sana gelir.`:''}`,f.cash,a=>{f.cash-=a;const m=Math.round(a*f.own),n_=karPayi(m);S.money+=n_;log(`${f.name}'dan ${fmt(m)} temettü aldın; %15 stopaj sonrası eline ${fmt(n_)} geçti.`,'good')},'firma')};
 ACT.bzcap=()=>{const f=bzF();if(!f)return;closeSheet();amountModal(`➕ ${f.name}'a sermaye`,'Cüzdanından şirket kasasına geçer.',cashA(),a=>{spend(a);f.cash+=a;log(`${f.name}'a ${fmt(a)} sermaye koydun.`,'good')},'firma')};
 ACT.bzlaunder=()=>{const f=bzF();if(!f||!packOK('is'))return;const yr=Math.max(1,(f.rep?f.rep.rev:0)||BZ(f.sec)[3]*cpiX());const a=Math.min(S.black,Math.round(yr*.4));const rk=clamp(a/(yr*1.6),.03,.5);S.black-=a;dosL(a);if(ch(rk)){add('heat',18);log(`Vergi müfettişi ${f.name}'ın şişirilmiş cirosunu buldu! ${fmt(a)} gitti.`,'bad')}else{f.cash+=Math.round(a*.88);add('heat',-6);log(`${fmt(a)} kara para ${f.name} cirosu olarak aklandı.`,'good')}done()};
 ACT.bzipo=()=>{const f=bzF();if(!f||f.pub)return;const v=firmVal(f);const tk=f.name.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g,'').toUpperCase().slice(0,5)||'FIRMA';const lots=1e6;f.pub={tk,lots,price:+(v/lots).toFixed(2)};f.pub.h=[f.pub.price];f.own=.75;const a=Math.round(v*.25);S.money+=a;gainResp(8);S.fame=clamp((S.fame||0)+5);log(`🔔 ${f.name} ${tk} koduyla borsada! Halka arzdan ${fmt(a)} geldi.`,'gold');news(`${f.name} gong çaldı: ${tk} borsada`,2);done()};
@@ -6764,7 +6778,7 @@ ACT.yfilm=uid=>{const r=yFilmo().find(x=>x.uid===uid);if(!r)return;closeSheet();
   const kv=(a,b)=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)"><span style="color:var(--muted);margin-right:12px;flex:none">${a}</span><b style="text-align:right">${b}</b></div>`;
   queue({back:'filmo',title:r.title,text:`<div style="text-align:center">${posterHTML(r.post,r.title,120)}</div><br>${kv('Tür',`${YTYPE[r.type][0]} ${YTYPE[r.type][1]} · ${r.gen}`)}${kv('Yıl',r.fy)}${r.deal?kv(r.type==='tv'?'Kanal':'Platform',r.deal):''}${kv('Kalite','%'+r.q)}${r.type==='film'?kv('Seyirci',r.aud.toLocaleString('tr-TR')):''}${r.type==='tv'?kv('Ortalama reyting',r.rtAvg.toFixed(1))+kv('En yüksek reyting',r.rtMax.toFixed(1))+kv('Sezon / bölüm',`${r.season} sezon · ${r.eps} bölüm`):''}${r.exp?kv('Yurt dışı satışı','Var 🌍'):''}${kv('Harcanan',fmt(r.cost))}${kv(r.type==='film'?'Gişe ve satış geliri':'Toplam gelir',fmt(r.rev))}${kv('Kâr / zarar',`<span style="color:${net>=0?'var(--good)':'var(--blood)'}">${net>=0?'+':'−'}${fmt(Math.abs(net))} (%${r.cost?Math.round(net/r.cost*100):0})</span>`)}${r.cast&&r.cast.length?kv('Kadro',r.cast.filter(n=>n!=='—').join(', ')):''}${r.aw?`<br>${r.aw}`:''}`,choices:[...(live?[{t:'Proje sayfası',sub:'Kadro ve devam seçenekleri',fn:()=>setTimeout(()=>ACT.yp(uid),40)}]:[]),{t:'Kapat',fn:()=>{}}]})};
 ACT.yfin=k=>{const y=S.yap;closeSheet();if(k==='in')return amountModal('Yapım şirketine sermaye koy','Şahsi kasandan şirket kasasına geçer.',S.money,a=>{spend(a);y.cash=(y.cash||0)+a;skBase&&skBase('yap',a);log(`${y.name}'a ${fmt(a)} sermaye koydun.`,'dim')},'yapim');
-  return amountModal('Yapım şirketinden kâr çek','Şirket kasasından şahsi kasana geçer.',Math.max(0,y.cash||0),a=>{y.cash-=a;S.money+=a;skBase&&skBase('yap',-a);log(`${y.name}'dan ${fmt(a)} çektin.`,'dim')},'yapim')};
+  return amountModal('Yapım şirketinden kâr çek','Şirket kasasından şahsi kasana geçer %15 kâr payı stopajı kesilir.',Math.max(0,y.cash||0),a=>{y.cash-=a;const n_=karPayi(a);S.money+=n_;skBase&&skBase('yap',-a);log(`${y.name}'dan ${fmt(a)} çektin; %15 stopaj sonrası eline ${fmt(n_)} geçti.`,'dim')},'yapim')};
 ACT.yst=k=>{const y=S.yap;const V=YST[k];const x=y.st[k];closeSheet();
   if(!x){const C=[0,1,2].map(()=>{const sk=R(45,92);return{name:pick(NAMES)+' '+pick(SURN),sk,sal:M(sk*sk*V[3])}});return queue({back:'yapim',title:`${V[0]} ${V[1]} adayları`,text:V[2]+'. Maaş her yıl şirket kasasından ödenir.',choices:[...C.map(c=>({t:c.name,sub:`Yetenek %${c.sk} · Aylık ${fmtS(c.sal/12)}`,dis:(y.cash||0)<c.sal/12,fn:()=>{y.cash-=Math.round(c.sal/12);y.st[k]=c;log(`${V[0]} ${c.name}, ${y.name} ${V[1]} oldu.`,'good')}})),{t:'Vazgeç',fn:()=>{}}]})}
   queue({back:'yapim',title:`${V[0]} ${x.name}`,text:`${V[1]} · Yetenek %${x.sk} · Aylık ${fmt(Math.round(x.sal/12))}<br>${V[2]}.`,choices:[
@@ -7134,7 +7148,7 @@ ACT.mbbr=a=>{const mb=S.mybank;if(!mb)return;
   queue({back:'bankam',title:`🏦 ${b.n} şubesi`,text:`${['Küçük','Orta','Büyük'][b.lvl-1]} şube. ${(5000*b.lvl).toLocaleString('tr-TR')} müşteri kapasitesi, ${14*b.lvl} personel.`,choices:[...(b.lvl<3?[{t:'Büyüt',sub:`${fmtS(up)} · kapasite +5.000`,fn:()=>{if(!mbPay(mb,up))return;b.lvl++;log(`${b.n} şubesi büyütüldü.`,'good')}}]:[]),{t:'Şubeyi kapat',sub:'Müşterilerin bir kısmı gider',fn:()=>{mb.br.splice(i,1);mb.rep=clamp(mb.rep-2);log(`${b.n} şubesi kapatıldı.`,'dim')}},{t:'Kalsın',fn:()=>{}}]})};
 ACT.mbcap=a=>{const mb=S.mybank;if(!mb)return;const v=mbVal(mb);
   if(a==='in')return closeSheet(),amountModal(`➕ ${mb.name}'a sermaye`,'Kasandan bankanın özkaynağına geçer.',S.money,x=>{spend(x);mb.eq+=x;log(`${mb.name}'a ${fmt(x)} sermaye koydun.`,'good')},'bankam');
-  if(a==='out'){const free=Math.max(0,Math.round(mb.eq-Math.max(mb.loans*.1,M(1e8))));return closeSheet(),amountModal(`💸 ${mb.name} temettü`,`Bankadan çıkar; %${Math.round(mb.own*100)} payın kadarı sana gelir ve vergilendirilir.`,free,x=>{mb.eq-=x;const m=Math.round(x*mb.own);S.money+=m;S.taxInc=(S.taxInc||0)+m;log(`${mb.name}'tan ${fmt(m)} temettü aldın.`,'good')},'bankam')}
+  if(a==='out'){const free=Math.max(0,Math.round(mb.eq-Math.max(mb.loans*.1,M(1e8))));return closeSheet(),amountModal(`💸 ${mb.name} temettü`,`Bankadan çıkar; %${Math.round(mb.own*100)} payın kadarı sana gelir; %15 stopaj kaynağında kesilir.`,free,x=>{mb.eq-=x;const m=Math.round(x*mb.own),n_=karPayi(m);S.money+=n_;log(`${mb.name}'tan ${fmt(m)} temettü aldın; %15 stopaj sonrası eline ${fmt(n_)} geçti.`,'good')},'bankam')}
   if(a==='inv'){if(mb.own<=.3)return;const g=Math.round(v*.1);mb.eq+=g;mb.own=Math.round(mb.own*.9*1000)/1000;log(`🤝 Yeni ortak ${mb.name}'a ${fmt(g)} sermaye koydu. Payın %${Math.round(mb.own*100)}.`,'good');return mbRe()}
   if(a==='ipo'){if(mb.pub||mb.cust<12000||QS()-mb.q0<4)return;const tk=mbTicker(mb.name),lots=1e7;mb.pub={tk,lots,price:+(v/lots).toFixed(2),h:[+(v/lots).toFixed(2)]};const g=Math.round(v*.25*mb.own);mb.own=Math.round(mb.own*.75*1000)/1000;S.money+=g;gainResp(10);S.fame=clamp((S.fame||0)+6);mb.rep=clamp(mb.rep+8);log(`🔔 ${mb.name} ${tk} koduyla borsada! Halka arzdan ${fmt(g)} geldi.`,'gold');news(`${mb.name} gong çaldı: ${tk} borsada`,3);return mbRe()}
   if(a==='buy'){if(!mb.pub||mb.own>.95)return;const c=Math.round(v*.05*1.03);if(!pay(c))return;mb.own=Math.min(1,Math.round((mb.own+.05)*1000)/1000);log(`${mb.pub.tk}: %5 hisse topladın. Payın %${Math.round(mb.own*100)}.`,'good');return mbRe()}
@@ -8728,7 +8742,7 @@ ACT.dist=a=>{const i=a.indexOf(':'),op=i<0?a:a.slice(0,i),x=i<0?'':a.slice(i+1);
   if(op==='bayi'){const b=DBAY.find(z=>z[0]===x);if(!b||D.bayi.includes(x))return;const c=dBayC(b);if(D.cash<c)return;D.cash-=c;D.bayi.push(x);log(`🏬 ${b[1]} bayisi açıldı: ${fmt(c)}.`,'good');return done()}
   if(op==='filo'){closeSheet();const cap=dFiloCap(D)-(D.filo||[]).reduce((a,f)=>a+f.n,0);return queue({back:'dist',title:'🔑 Filoya araç ekle',text:`Stoktan kiralama filosuna araç aktarırsın. Filoda ${cap} araçlık yer var, stokta ${D.stok} araç.`,choices:[...[5,20,50].filter(n=>n<=Math.min(cap,D.stok)).map(n=>({t:`${n} araç ekle`,fn:()=>{const k=distFilo(D,n);log(`🔑 ${k} araç kiralama filosuna alındı.`,'good');afterChange();bk()}})),{t:'Vazgeç',fn:bk}]})}
   if(op==='koy'){closeSheet();return amountModal('Distribütörlüğe sermaye koy','Şahsi paran şirket kasasına geçer; araç ithalatı bu kasadan ödenir.',Math.max(0,Math.floor(S.money)),a=>{spend(a);D.cash+=a;try{skBase('dist',a)}catch(e){}log(`${D.n} kasasına ${fmt(a)} sermaye koydun.`,'dim')},'dist')}
-  if(op==='cek'){closeSheet();return amountModal('Distribütörlükten kâr çek','Kâr payı olarak şahsına geçer ve vergilendirilir.',Math.max(0,Math.floor(D.cash)),a=>{D.cash-=a;S.money+=a;S.taxInc=(S.taxInc||0)+a;try{skBase('dist',-a)}catch(e){}log(`${D.n} kasasından ${fmt(a)} çektin.`,'dim')},'dist')}
+  if(op==='cek'){closeSheet();return amountModal('Distribütörlükten kâr çek','Kâr payı olarak şahsına geçer; %15 stopaj kaynağında kesilir. Ayrıca gelir vergisi çıkmaz.',Math.max(0,Math.floor(D.cash)),a=>{D.cash-=a;const n_=karPayi(a);S.money+=n_;try{skBase('dist',-a)}catch(e){}log(`${D.n} kasasından ${fmt(a)} çektin; %15 stopaj sonrası eline ${fmt(n_)} geçti.`,'dim')},'dist')}
   if(op==='sat'){closeSheet();const v=Math.round(distVal()*.9/1000)*1000;return queue({back:'dist',title:'🤝 Distribütörlüğü devret',text:`Bir yatırım grubu ${D.n} için ${fmt(v)} teklif ediyor (stok, filo ve kasa dahil).`,choices:[{t:'Devret',fn:()=>{S.money+=v;log(`${D.n} ${fmt(v)} karşılığında devredildi.`,'gold');const dn=D.n;S.dist=null;afterChange();danTeklif(dn,'🚘',v)}},{t:'Vazgeç',fn:bk}]})}
   if(op==='k'){const r=x,R_=DROLE[r];if(!R_)return;closeSheet();const cur=D.st[r];
     if(!cur){const L=[dAday(),dAday(),dAday()];L[0].yet=R(42,58);L[0].sal=dSal(L[0].yet);L[2].yet=R(80,94);L[2].sal=dSal(L[2].yet);return queue({back:'dist',title:`${R_.ic} ${R_.n}`,text:`${R_.d}. Maaş yıllıktır, her çeyrek şirket kasasından ödenir.`,choices:[...L.map(e=>({t:e.name,sub:`Yetenek %${e.yet} · Sadakat %${e.sad} · Yıllık ${fmt(e.sal)}`,fn:()=>{D.st[r]=e;log(`${R_.ic} ${e.name} ${D.n} ${R_.n.toLocaleLowerCase('tr-TR')}ü oldu.`.replace('müdürüü','müdürü'),'good');afterChange();bk()}})),{t:'Hiçbiri',fn:bk}]})}
@@ -9494,7 +9508,7 @@ function fkStep(F,last){const age=S.age,K=FKL[F.lv];
       else if(age>=19){if(F.r>=30){F.lv=Math.max(0,F.lv-1);F.club=fkClubN(F.lv);F.youth=false;fkQuitJob();F.con=2;F.wage=fkWage(F);log(`⚽ Kulübün seni bıraktı. ${F.club} bir şans verdi: ${FKL[F.lv].n}'de profesyonel oldun.`,'dim')}else{log('⚽ Kulübün seni altyapıdan gönderdi. Futbol hayalin burada bitti.','bad');F.ret=true;F.fail=1}}}return}
   /* maçlar */
   const st=F.r>=K.base-2?1:F.r>=K.base-8?.5:.15,m=Math.round(5.5*st+R(-1,1));if(m>0){const q=(F.r-K.base)/10,gp={FV:.42,OS:.16,DF:.05,KL:0}[F.pos],ap={FV:.18,OS:.26,DF:.08,KL:.01}[F.pos];let g=0,a=0;for(let i=0;i<m;i++){if(ch(clamp(gp*(1+q*.8),0,.9)))g++;if(ch(clamp(ap*(1+q*.8),0,.8)))a++}F.apps+=m;F.g+=g;F.a+=a;F.qg=g;F.qa=a;F.qm=m;S.fame=clamp((S.fame||0)+(g>=3?1:0)+(F.lv>=4&&st===1&&ch(.3)?1:0))}else{F.qm=0;F.qg=0;F.qa=0}
-  const pay=Math.round(F.wage/4);S.money+=pay;S.taxInc=(S.taxInc||0)+pay;
+  const pay=Math.round(F.wage/4);S.money+=pay;S.taxW=(S.taxW||0)+pay;
   if(ch(.05)){F.inj=R(1,3);add('health',-8);log('🩹 Maçta sakatlandın. Sedyeyle çıktın.','bad')}
   if(last){F.con--;
     /* olaylar */
@@ -10325,7 +10339,7 @@ function syQ(){if(!SIYASET_ON||!S.sy||!(S.sy.p||S.sy.gor))return;const s=S.sy;if
   if(s.aday&&s.aday.kampQ!==undefined&&s.aday.kampQ<QS()){try{syOyla(s.aday,s.aday.kamp||0)}catch(e){console.error(e);s.aday=null}}
   try{syPartiQ()}catch(e){console.error(e)}try{syKasaQ()}catch(e){console.error(e)}
   if(s.p&&s.kad.startsWith('gk_')&&S.age>30)syGkCik();
-  const m=syMaas();if(m&&!S.jail){const q=Math.round(m/4);S.money+=q;S.taxInc=(S.taxInc||0)+q;log(`🏛 ${SYG[s.gor.t].n} maaşı: ${fmt(q)}.`,'dim')}
+  const m=syMaas();if(m&&!S.jail){const q=Math.round(m/4);S.money+=q;S.taxW=(S.taxW||0)+q;log(`🏛 ${SYG[s.gor.t].n} maaşı: ${fmt(q)}.`,'dim')}
   s.org=clamp(s.org-(s.gor?.4:.8));s.halk=clamp(s.halk-.6);
   if(s.gor)syGorevQ();
   const y=syYil(),q=S.q||0;
