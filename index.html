@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.16-0300';
+const APPV='2026.12.16-0345';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -1014,7 +1014,7 @@ function ageUp(){
   quarterSystems(f);
   if(!kid){try{eduQuarter()}catch(e){console.error(e)}}
   payExpenses(f);
-  if(!kid){try{yolQ()}catch(e){console.error(e)}try{streetQ()}catch(e){console.error(e)}try{kgQ()}catch(e){console.error(e)}try{invQuarter()}catch(e){console.error(e)}try{uniQ()}catch(e){console.error(e)}try{polQ()}catch(e){console.error(e)}try{syQ()}catch(e){console.error(e)}try{dvQ()}catch(e){console.error(e)}try{askQ()}catch(e){console.error(e)}try{avQ()}catch(e){console.error(e)}try{distQ()}catch(e){console.error(e)}try{wcQ()}catch(e){console.error(e)}try{fkQ(kid)}catch(e){console.error(e)}try{ortQ()}catch(e){console.error(e)}try{danQ()}catch(e){console.error(e)}try{if(S.q===0)kvYear()}catch(e){console.error(e)}orgQuarter(f);try{fjQuarter()}catch(e){console.error(e)}try{friendQuarter()}catch(e){console.error(e)}fxQuarter();acctQuarter();bossQuarter();relQuarter();abroadQuarter();artistsQuarter();smQuarter();clubQuarter();coQuarter();labelQuarter();galQuarter();try{sagkolQ()}catch(e){console.error(e)}semtQuarter();routesQuarter();blackQuarter();goldQuarter();loansQuarter();cityQuarter();wmQuarter();firmQuarter();nightQuarter()}
+  if(!kid){try{yolQ()}catch(e){console.error(e)}try{streetQ()}catch(e){console.error(e)}try{kgQ()}catch(e){console.error(e)}try{invQuarter()}catch(e){console.error(e)}try{uniQ()}catch(e){console.error(e)}try{polQ()}catch(e){console.error(e)}try{syQ()}catch(e){console.error(e)}try{dvQ()}catch(e){console.error(e)}try{knyQ()}catch(e){console.error(e)}try{askQ()}catch(e){console.error(e)}try{avQ()}catch(e){console.error(e)}try{distQ()}catch(e){console.error(e)}try{wcQ()}catch(e){console.error(e)}try{fkQ(kid)}catch(e){console.error(e)}try{ortQ()}catch(e){console.error(e)}try{danQ()}catch(e){console.error(e)}try{if(S.q===0)kvYear()}catch(e){console.error(e)}orgQuarter(f);try{fjQuarter()}catch(e){console.error(e)}try{friendQuarter()}catch(e){console.error(e)}fxQuarter();acctQuarter();bossQuarter();relQuarter();abroadQuarter();artistsQuarter();smQuarter();clubQuarter();coQuarter();labelQuarter();galQuarter();try{sagkolQ()}catch(e){console.error(e)}semtQuarter();routesQuarter();blackQuarter();goldQuarter();loansQuarter();cityQuarter();wmQuarter();firmQuarter();nightQuarter()}
   if(newYear){if(hasL('yat'))add('happy',3);if(hasL('kangal'))add('happy',1)}
   if(newYear&&!kid){econYear();councilYear()}
   if(newYear){try{boxYear()}catch(e){}carYear();yearSystems();if(!kid){taxTime();try{dosYear()}catch(e){console.error(e)}}}
@@ -9868,6 +9868,7 @@ function openSheet(k){if(k==='gard')k='insan';if(typeof k==='string'&&/^bk_my\d+
         S.cars.forEach(o=>{const m=CM(o.mid);h+=`<button class="row" data-x="mycar:${o.uid}">${carPic(m,o.hex)}<span class="tx"><b>${m.n}${S.car===o.uid?' · 🔑':''}</b><span>${o.y} · ${o.km.toLocaleString('tr-TR')} km · ${o.col}${(o.mods||[]).length?' · 🛠 '+o.mods.length:''}</span></span><span class="rt">${fmtS(o.val)}</span></button>`})}
       else h+='<p class="note">Garajın boş.</p>';
       h+=row('data-go="galeri"','🚘','Araba galerisine git','İlanlar ve sıfır sipariş','›',S.jail||S.age<18);
+      if(knyAcik())h+=row('data-go="konvoy"','🚘','Konvoy',S.kny&&S.kny.a.length?`${S.kny.a.length} araç · ${S.kny.kor} koruma`:'Araç seç, koruma ve özel tim tut, yola çık','›',false);
     }
     if(vTab==='mucevher'){
       h+='<p class="note">Altını kilo kilo al-sat, fiyatı her çeyrek oynar. Regalis, Varenne Genève ve Lavalle & Fils saatler karizma verir; spor modeller yıllar içinde değer kazanır.</p>';
@@ -10895,7 +10896,7 @@ const KTL=[
  {id:'hayvan',n:'Hayvan hakları yasası',ic:'🐾',w:{cev:.8,ozg:.3},e:{dis:1,ref:1},hz:0,pop:1}];
 const KT=id=>KTL.find(b=>b.id===id);
 const DVG=[['eko','Ekonomi','#e8b04a'],['guv','İç güvenlik','#5c8fe0'],['ref','Halkın refahı','#2a9d5a'],['dis','Dış itibar','#9b6ad6'],['ord','Ordu','#b5743a']];
-function dvU(){const W=syW();if(!W.ulke)W.ulke={eko:50,guv:55,ref:45,dis:50,ord:60,hzn:M(6e11)};if(!W.dis)W.dis={};DVU.forEach(c=>{if(!W.dis[c.id])W.dis[c.id]={r:c.r,tic:c.r>20?1:0,itt:0,ger:c.komsu?30:10,yap:0}});if(!W.kv)W.kv=[];if(!W.yasa)W.yasa=[];return W.ulke}
+function dvU(){const W=syW();if(!W.ulke)W.ulke={eko:50,guv:55,ref:45,dis:50,ord:60,hzn:M(6e11)};if(!W.dis)W.dis={};[...DVU,...DVGR].forEach(c=>{if(!W.dis[c.id])W.dis[c.id]={r:c.r,tic:c.r>20?1:0,itt:0,ger:c.komsu?30:c.real?0:10,yap:0}});if(!W.kv)W.kv=[];if(!W.yasa)W.yasa=[];return W.ulke}
 const dvAdd=(k,v)=>{const U=dvU();U[k]=clamp(Math.round((U[k]+v)*10)/10)};
 const dvOrt=()=>{const U=dvU();return DVG.reduce((t,g)=>t+U[g[0]],0)/DVG.length};
 const dvCB=()=>!!(S.sy&&S.sy.gor&&S.sy.gor.t==='cb'&&!S.sy.yasak);
@@ -11030,7 +11031,16 @@ const DVU=[
  {id:'sarmat',n:'Sarmat Cumhuriyeti',c:'#8a8a3a',g:40,t:'Güney komşun; sınırda istikrarsızlık',r:-5,komsu:1},
  {id:'zerhan',n:'Zerhan Emirliği',c:'#2a9d5a',g:35,t:'Zengin enerji ülkesi, büyük yatırımcı',r:30},
  {id:'kestria',n:'Kestria Cumhuriyeti',c:'#c0567f',g:25,t:'Küçük, kardeş ülke',r:55}];
-const DVUf=id=>DVU.find(c=>c.id===id);
+const DVGR=[
+ {id:'de',n:'Almanya',f:'🇩🇪',g:80,t:'En büyük ticaret ortaklarından; büyük Türk toplumu',r:30,real:1},
+ {id:'az',n:'Azerbaycan',f:'🇦🇿',g:35,t:'Kardeş ülke; enerji ortaklığı',r:70,real:1},
+ {id:'gb',n:'Birleşik Krallık',f:'🇬🇧',g:78,t:'Finans ve savunma sanayii ortağı',r:25,real:1},
+ {id:'jp',n:'Japonya',f:'🇯🇵',g:82,t:'Teknoloji ve altyapı yatırımcısı',r:30,real:1},
+ {id:'qa',n:'Katar',f:'🇶🇦',g:30,t:'Büyük yatırımcı, enerji',r:45,real:1},
+ {id:'kr',n:'Güney Kore',f:'🇰🇷',g:72,t:'Sanayi ve teknoloji ortağı',r:30,real:1},
+ {id:'it',n:'İtalya',f:'🇮🇹',g:70,t:'Ticaret ve turizm ortağı',r:28,real:1},
+ {id:'br',n:'Brezilya',f:'🇧🇷',g:60,t:'Tarım ve ticaret ortağı',r:20,real:1}];
+const DVUf=id=>DVU.find(c=>c.id===id)||DVGR.find(c=>c.id===id);
 const DVRAK={atlas:['kuzey','ejder'],kuzey:['atlas','avalon'],ejder:['atlas'],avalon:['kuzey'],helvara:['sarmat'],sarmat:['helvara','kestria'],kestria:['sarmat'],zerhan:[]};
 const dvR=id=>dvU()&&syW().dis[id];
 const dvRad=r=>r>=60?'Çok yakın':r>=25?'İyi':r>=-10?'Mesafeli':r>=-45?'Gergin':'Düşmanca';
@@ -11038,11 +11048,16 @@ function dvBonus(){const D=dvD();return ((D.kab.disisleri||{lv:50}).lv-50)/250+d
 function dvZar(tab){const a=dvBonus(),ps=tab.map((x,i)=>Math.max(.03,x.p+(i===0?a:-a/(tab.length-1))));let r=Math.random()*ps.reduce((t,v)=>t+v,0);for(let i=0;i<tab.length;i++){r-=ps[i];if(r<=0)return tab[i]}return tab[tab.length-1]}
 const dvRel=(id,v)=>{const x=dvR(id);x.r=clamp(x.r+v,-100,100)};
 const dvGer=(id,v)=>{const x=dvR(id);x.ger=clamp(x.ger+v)};
-function dvDisQ(){DVU.forEach(c=>{const x=dvR(c.id);x.ger=clamp(x.ger+(c.komsu?R(0,4):R(-2,2))+(x.r<-30?3:x.r>30?-3:0)+(x.yap?2:0)-(x.itt?3:0));x.r=clamp(x.r+(x.r>0?-.5:.5)+R(-1,1),-100,100);if(x.tic)dvAdd('eko',x.tic*c.g/1500)})}
+function dvDisQ(){DVGR.forEach(c=>{const x=dvR(c.id);x.ger=0;x.r=clamp(x.r+(x.r>30?-.4:.3)+R(-1,1),-100,100);if(x.tic)dvAdd('eko',x.tic*c.g/1500)});DVU.forEach(c=>{const x=dvR(c.id);x.ger=clamp(x.ger+(c.komsu?R(0,4):R(-2,2))+(x.r<-30?3:x.r>30?-3:0)+(x.yap?2:0)-(x.itt?3:0));x.r=clamp(x.r+(x.r>0?-.5:.5)+R(-1,1),-100,100);if(x.tic)dvAdd('eko',x.tic*c.g/1500)})}
 /* Diplomasi eylemleri */
 function dvDip(id,op){const c=DVUf(id),x=dvR(id),back=()=>setTimeout(()=>{if(!Q.length)openSheet('dvdis')},60);if(!c)return;
   if(op==='menu'){closeSheet();const sav=syW().savas&&syW().savas.c===id;return queue({nofb:true,back:'dvdis',title:`${c.n}`,text:`${c.t}. İlişkiler: <b>${dvRad(x.r)}</b>${x.itt?' · Müttefikin':''}${x.tic?` · Ticaret anlaşması ${x.tic}. kademe`:''}${x.yap?' · Yaptırım uyguluyorsun':''}${x.ger>=60?' · <b>Gerilim yüksek</b>':''}${sav?' · <b>Savaştasınız</b>':''}`,choices:[
-    ...(sav?[{t:'Savaş masasına dön',fn:()=>dvSavasMenu()}]:[
+    ...(c.real?[
+      {t:'Resmî ziyaret',sub:fmtS(M(5e7))+' hazineden',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();dvHzOde(M(5e7));sySon('✈️ Resmî ziyaret',syUyg(dvZar([{p:.7,f:()=>dvRel(id,R(6,12)),h:R(0,2),t:`${c.n} ziyaretin verimli geçti; yeni iş birliği alanları konuşuldu.`},{p:.3,c:'dim',f:()=>dvRel(id,2),t:'Görüşmeler nazik ama sonuçsuz geçti.'}])),back)}},
+      {t:x.tic>=3?'Ticaret anlaşmaları tam':'Ticaret anlaşması imzala',dis:x.tic>=3||x.r<15||syLeft()<=0,sub:x.r<15?'İlişkiler buna yetecek kadar iyi değil':'',fn:()=>{if(!syUse())return back();sySon('🤝 Ticaret',syUyg(dvZar([{p:.7,f:()=>{x.tic++;dvRel(id,4);dvAdd('eko',c.g/30)},t:`${c.n} ile yeni ticaret anlaşması imzalandı.`},{p:.3,c:'dim',f:()=>dvRel(id,1),t:'Müzakereler bir sonraki tura kaldı.'}])),back)}},
+      {t:'Yatırım daveti',sub:'Türkiye\'ye yatırım için heyet gönder',dis:x.r<30||syLeft()<=0,fn:()=>{if(!syUse())return back();sySon('🏭 Yatırım',syUyg(dvZar([{p:.55,f:()=>{dvAdd('eko',2);dvHzOde(-M(2e10))},h:1,t:`${c.n}'den büyük bir fabrika yatırımı geldi.`},{p:.45,c:'dim',t:'Yatırımcılar "değerlendiriyoruz" dedi.'}])),back)}},
+      {t:'İnsani yardım gönder',sub:fmtS(M(5e9))+' hazineden',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();dvHzOde(M(5e9));sySon('📦 Yardım',syUyg({f:()=>{dvRel(id,R(5,9));dvAdd('dis',1)},t:`Yardımın ${c.n}'de takdirle karşılandı.`}),back)}}]:
+    sav?[{t:'Savaş masasına dön',fn:()=>dvSavasMenu()}]:[
     {t:'Resmî ziyaret',sub:fmtS(M(5e7))+' hazineden',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();dvHzOde(M(5e7));sySon('✈️ Resmî ziyaret',syUyg(dvZar([{p:.62,f:()=>{dvRel(id,R(8,14));dvGer(id,-8)},h:R(0,2),t:`${c.n} ziyaretin sıcak geçti; ortak basın toplantısında el sıkıştınız.`},{p:.23,c:'dim',f:()=>dvRel(id,2),t:'Görüşmeler nazik ama sonuçsuz geçti.'},{p:.15,c:'bad',f:()=>{dvRel(id,-6)},h:-1,t:'Protokolde yaşanan bir gaf diplomatik krize dönüştü.'}])),back)}},
     {t:x.tic>=3?'Ticaret anlaşmaları tam':'Ticaret anlaşması imzala',dis:x.tic>=3||x.r<15||!!x.yap||syLeft()<=0,sub:x.r<15?'İlişkiler buna yetecek kadar iyi değil':'',fn:()=>{if(!syUse())return back();sySon('🤝 Ticaret',syUyg(dvZar([{p:.7,f:()=>{x.tic++;dvRel(id,4);dvAdd('eko',c.g/30)},t:`${c.n} ile yeni ticaret anlaşması imzalandı. İhracatçılar sevindi.`},{p:.3,c:'dim',f:()=>dvRel(id,1),t:'Müzakereler tarım ürünlerinde tıkandı; imza bir sonraki tura kaldı.'}])),back)}},
     {t:x.itt?'İttifakı sonlandır':'Savunma işbirliği ve ittifak',dis:(!x.itt&&x.r<55)||syLeft()<=0,sub:!x.itt&&x.r<55?'Bunun için ilişkilerin çok yakın olmalı':'',fn:()=>{if(!syUse())return back();if(x.itt){x.itt=0;dvRel(id,-15);return sySon('🛡 İttifak',syUyg({c:'dim',t:`${c.n} ile ittifak sona erdi.`}),back)}
@@ -11213,12 +11228,15 @@ EXTRA.devlet=()=>{if(!dvCB())return['Devlet','<p class="note">Bu ekran Cumhurba�
   h+=row('data-go="dvdis"','🌍','Dış ilişkiler','Ziyaret, ticaret, ittifak, kriz ve savaş','›',false);
   h+=row('data-go="dvic"','🏗','İç işler','Bütçe, büyük projeler, kararnameler','›',false);
   h+=row('data-go="tbmm"','🏛','Meclis (TBMM)','Sandalyeler, kanun teklifleri, oylamalar','›',false);
-  h+='<p class="note">Cumhurbaşkanlığı Hükümet Sisteminde yürütme Cumhurbaşkanındadır; başbakan yoktur. Ülkeler, kurumların başındaki kişiler ve bakanlar hayalidir.</p>';
+  h+=row('data-go="konvoy"','🚘','Konvoy','Polis eskortu, zırhlı araçlar, özel tim','›',false);
+  h+='<p class="note">Cumhurbaşkanlığı Hükümet Sisteminde yürütme Cumhurbaşkanındadır; başbakan yoktur. Bakanlar, kurumların başındaki kişiler ve kriz yaşanan ülkeler hayalidir.</p>';
   return['Devlet yönetimi',h]};
 EXTRA.dvkabine=()=>{const D=dvD();let h='<p class="note">Bir makama dokun: yeni isimler arasından atama yaparsın. Liyakatli bakanlar alanlarını hızla iyileştirir; sadakati düşük olanlar istifa edip seni eleştirebilir.</p>';
   DVB.forEach(([id,n])=>{const m=D.kab[id];h+=row(`data-x="dv:bakan:${id}"`,id==='cby'?'🎗':'👔',id==='cby'?n:n+' Bakanı',m?`${m.ad} · ${DVTIP[m.tip]} · Liyakat ${dvNokta(m.lv)}`:'Boş','›',false)});return['Kabine',h]};
 EXTRA.dvkurum=()=>{const D=dvD();let h='';DVK.forEach(K=>{const k=D.kur[K.id];h+=row(`data-x="dv:kurum:${K.id}"`,K.ic,K.n,`${k.bas.ad} · Liyakat ${dvNokta(k.bas.lv)}${K.pol?' · '+K.pol.find(p=>p[0]===k.pol)[1]:''}`,'›',false)});return['Kurumlar',h]};
-EXTRA.dvdis=()=>{dvU();const W=syW();let h='<p class="note">Ülkeler hayalidir. Her diplomatik adım bu çeyrekteki zamanından yer.</p>';
+EXTRA.dvdis=()=>{dvU();const W=syW();let h='<p class="note">Her diplomatik adım bu çeyrekteki zamanından yer.</p><div class="sec">🤝 Dost ve ortak ülkeler</div>';
+  DVGR.forEach(c=>{const x=dvR(c.id),w=Math.round((x.r+100)/2);h+=`<button class="row" data-x="dv:dip:${c.id}|menu"><span class="ic" style="font-size:24px;display:grid;place-items:center">${c.f}</span><span class="tx"><b>${c.n}</b><span>${dvRad(x.r)}${x.tic?' · 🤝 Ticaret':''}</span><span style="display:block;height:6px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden"><i style="display:block;height:100%;width:${w}%;background:${x.r>=25?'#2fae5e':x.r>=-10?'#c9a227':'#d23c36'}"></i></span></span><span class="rt">›</span></button>`});
+  h+='<div class="sec">🌍 Bölgedeki diğer ülkeler (hayali)</div><p class="note">Kriz, yaptırım ve savaş bu kurgusal ülkelerle yaşanır.</p>';
   DVU.forEach(c=>{const x=dvR(c.id),sav=W.savas&&W.savas.c===c.id;const w=Math.round((x.r+100)/2);
     h+=`<button class="row" data-x="dv:dip:${c.id}|menu"><span class="ic"><i style="display:block;width:22px;height:22px;border-radius:50%;background:${c.c};margin:auto"></i></span><span class="tx"><b>${c.n}</b><span>${sav?'⚔️ Savaş hâli':dvRad(x.r)}${x.itt?' · 🛡 Müttefik':''}${x.tic?' · 🤝 Ticaret':''}${x.yap?' · 📉 Yaptırım':''}${x.ger>=60&&!sav?' · ⚠️ Gerilim':''}</span><span style="display:block;height:6px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden"><i style="display:block;height:100%;width:${w}%;background:${x.r>=25?'#2fae5e':x.r>=-10?'#c9a227':'#d23c36'}"></i></span></span><span class="rt">›</span></button>`});
   return['Dış ilişkiler',h]};
@@ -11228,6 +11246,151 @@ EXTRA.dvic=()=>{const D=dvD(),U=dvU();let h=`<div class="sec">📒 Bütçe polit
   h+='<div class="sec">📜 Cumhurbaşkanlığı kararnameleri</div>';DVKAR.forEach(K=>{const son=D.kar[K[0]],bek=son!==undefined&&son>QS()-8;h+=row(`data-x="dv:kar:${K[0]}"`,K[2],K[1],bek?'Yakın zamanda çıkarıldı':K[3]>0?`Hazineye yükü ${fmtS(M(K[3]))}`:K[3]<0?'Hazineye tasarruf sağlar':'Bütçeye yükü yok','',bek||syLeft()<=0)});
   return['İç işler',h]};
 Object.assign(PARENT,{tbmm:'siyaset',devlet:'siyaset',dvkabine:'devlet',dvkurum:'devlet',dvdis:'devlet',dvic:'devlet'});
+
+/* ============ KONVOY: araç seç, koruma ve özel tim, yolda üstten görünen mini oyun ============ */
+/* sp: sprite sayfasındaki hücre (4x2). gr: kim alabilir (uw: mafya/kabadayı, sy: siyasetçi, is: iş insanı, pol: polis eskortu hakkı) */
+const KNA={
+ sedan:{n:'Lüks sedan',ic:'🚘',sp:0,c:4e6,z:1,hp:70,kol:0,gr:['uw','sy','is'],d:'Senin aracın; karartılmış camlar'},
+ vip:{n:'Zırhlı VIP SUV',ic:'🛡',sp:1,c:1.8e7,z:4,hp:150,kol:0,gr:['uw','sy','is'],d:'Kurşun geçirmez; içinde sen varsan en güvenli yer'},
+ suv:{n:'Koruma SUV\'u',ic:'🚙',sp:2,c:6e6,z:2,hp:95,kol:4,gr:['uw','sy','is'],d:'4 koruma taşır'},
+ mini:{n:'Özel tim minibüsü',ic:'🚐',sp:3,c:5e6,z:1,hp:85,tim:8,gr:['uw','sy'],d:'8 kişilik özel tim'},
+ polis:{n:'Polis eskort aracı',ic:'🚓',sp:4,c:0,z:2,hp:90,pol:1,gr:['pol'],d:'Devlet tahsis eder; trafiği açar'},
+ motor:{n:'Polis motosikleti',ic:'🏍',sp:5,c:0,z:0,hp:40,pol:1,gr:['pol'],d:'Önden gider, kavşakları keser'},
+ zirhli:{n:'Zırhlı personel aracı',ic:'🚛',sp:6,c:2.5e7,z:5,hp:220,tim:6,gr:['uw','cb'],d:'6 kişilik tim taşır, pusuya karşı kalkan'},
+ otobus:{n:'Otobüs',ic:'🚌',sp:7,c:9e6,z:1,hp:130,gr:['sy','is'],d:'Kampanya ya da ekip otobüsü; yavaş ve büyük'}};
+const KNMAX=8,KNKOR=()=>M(45000),KNTIM=()=>M(60000);
+function knyGr(){const g=[];try{if(inUW())g.push('uw')}catch(e){}const s=S.sy;if(s&&s.p&&!s.yasak)g.push('sy');if(s&&s.gor&&['cb','bakan','bsb'].includes(s.gor.t)&&!s.yasak)g.push('pol');if(s&&s.gor&&s.gor.t==='cb'&&!s.yasak)g.push('cb');try{if(netWorth()>=M(5e7)||S.co||S.firms&&S.firms.length||S.hold)g.push('is')}catch(e){}return g}
+const knyAcik=()=>S.age>=18&&!S.jail&&knyGr().length>0;
+const knyOK=k=>{const a=KNA[k],g=knyGr();return a&&a.gr.some(x=>g.includes(x))};
+function knyD(){if(!S.kny)S.kny={a:[],kor:0,tim:0,yol:0};return S.kny}
+const knyKap=()=>{const D=knyD();return{kol:D.a.reduce((t,v)=>t+(KNA[v.t].kol||0),0),tim:D.a.reduce((t,v)=>t+(KNA[v.t].tim||0),0)}};
+const knyVal=v=>Math.round(M(KNA[v.t].c)*v.hp/KNA[v.t].hp);
+/* devlet araçları makam bitince geri alınır */
+function knyTemiz(){const D=knyD(),g=knyGr();const once=D.a.length;D.a=D.a.filter(v=>!KNA[v.t].pol||g.includes('pol'));if(D.a.length<once)log('🚓 Makamın sona erdi; polis eskortu konvoyundan ayrıldı.','dim');const k=knyKap();D.kor=Math.min(D.kor,k.kol);D.tim=Math.min(D.tim,k.tim)}
+function knyQ(){if(!S.kny)return;knyTemiz();const D=knyD();if(!D.a.length)return;
+  const bak=D.a.filter(v=>!KNA[v.t].pol).reduce((t,v)=>t+M(KNA[v.t].c)*.006,0),mas=D.kor*KNKOR()+D.tim*KNTIM(),top=Math.round(bak+mas);
+  if(top>0){if(canPay(top))pay(top);else{D.kor=0;D.tim=0;log('🛡 Maaşları ödenemeyen korumalar ve özel tim işi bıraktı.','bad')}}
+  /* bir yere gitmen gerekiyor */
+  if(ch(.22)&&!Q.length){const H=knyHedef();if(H.length){const h=pick(H);queue({nofb:true,title:`🚘 ${h.n}`,text:`${h.d}<br><br>Konvoyun hazır: ${D.a.length} araç, ${D.kor} koruma${D.tim?`, ${D.tim} kişilik özel tim`:''}.`,choices:[{t:'Konvoyla yola çık',fn:()=>knyBasla(h.id)},{t:'Bu sefer gitme',fn:()=>{knyOdul(h,0);log(`${h.n}: gitmedin.`,'dim')}}]})}}}
+/* gidilecek yerler */
+const KNH=[
+ {id:'aile',gr:'uw',n:'Aile toplantısı',d:'Ailenin büyükleri şehrin dışındaki çiftlikte toplanıyor. Yokluğun konuşulur.',uz:1,p:.35},
+ {id:'liman',gr:'uw',n:'Limanda teslimat',d:'Gece limanda büyük bir iş var. Başında bulunman lazım.',uz:1.2,p:.5},
+ {id:'adliye',gr:'uw',n:'Adliye çıkışı',d:'İfaden alındı; adliyeden çıkışta gazeteciler ve rakip aileler pusuda olabilir.',uz:.8,p:.4},
+ {id:'miting',gr:'sy',n:'Miting alanı',d:'Bugün büyük bir miting var. Kalabalık seni bekliyor.',uz:1,p:.15},
+ {id:'meclis',gr:'sy',n:'Meclis\'e',d:'Kritik bir oylama için Ankara\'dasın; Meclis\'e yetişmen gerek.',uz:.9,p:.08},
+ {id:'zirve',gr:'cb',n:'Uluslararası zirve',d:'Havalimanından zirve salonuna geçeceksin. Güzergâh önceden açıklandı.',uz:1.2,p:.2},
+ {id:'acilis',gr:'is',n:'Fabrika açılışı',d:'Yeni tesisin açılışında kurdeleyi sen keseceksin.',uz:1,p:.12},
+ {id:'havalimani',gr:'is',n:'Havalimanı',d:'Yurt dışı uçuşuna yetişmen gerek; trafik yoğun.',uz:1.1,p:.08}];
+function knyHedef(){const g=knyGr();return KNH.filter(h=>g.includes(h.gr))}
+function knyOdul(h,ok){if(!ok){if(h.gr==='uw')add('respect',-2);else if(h.gr==='sy'||h.gr==='cb')try{syAdd('halk',-1)}catch(e){}else add('happy',-1);return ''}
+  let t='';if(h.gr==='uw'){gainResp(3);t='Saygın arttı.'}else if(h.gr==='sy'||h.gr==='cb'){try{syAdd('halk',2);syAdd('org',1)}catch(e){}t='Kalabalığa yetiştin.'}else{const m=M(R(2,6)*1e5);S.money+=m;t=`İşi bağladın: ${fmt(m)}.`}
+  if(knyD().a.some(v=>v.t==='otobus')&&(h.gr==='sy'||h.gr==='cb')){try{syAdd('halk',1)}catch(e){}t+=' Otobüsün meydanda ilgi topladı.'}return t}
+/* ---- Sprite sayfası (ChatGPT ile çizildi) ---- */
+let KNSP=null;function knySp(){if(KNSP)return KNSP;KNSP=new Image();KNSP.src='img/konvoy/araclar.webp';return KNSP}
+let KNTR=null;function knyTr(){if(KNTR)return KNTR;KNTR=new Image();KNTR.src='img/konvoy/trafik.webp';return KNTR}
+/* ---- Mini oyun ---- */
+let KG=null;
+function knyBasla(hid){const D=knyD();if(!D.a.length)return toast('Önce konvoyuna araç ekle');const h=KNH.find(x=>x.id===hid)||knyHedef()[0];if(!h)return;closeSheet();
+  if(!document.getElementById('knyw')){const w=document.createElement('div');w.id='knyw';w.innerHTML='<canvas id="knyc"></canvas><div id="knyo"></div><button id="knyx" type="button">Konvoyu durdur</button>';document.body.appendChild(w);
+    const st=document.createElement('style');st.textContent='#knyw{position:fixed;inset:0;background:#1d2024;z-index:9000;display:none;touch-action:none}#knyw.on{display:block}#knyc{position:absolute;inset:0;margin:auto;display:block;touch-action:none}#knyx{position:absolute;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);background:rgba(11,12,15,.75);color:#f2f4f7;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:7px 12px;font:700 12px system-ui,-apple-system,sans-serif}#knyo{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);margin:0 auto;max-width:400px;padding:0 14px;display:none}#knyo.on{display:block}#knyo .k{background:rgba(11,12,15,.92);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;color:#f2f4f7;font:15px/1.4 system-ui,-apple-system,sans-serif}#knyo b{font-size:17px}#knyo button{display:block;width:100%;margin-top:8px;padding:12px;border-radius:14px;border:0;background:#2a2e36;color:#f2f4f7;font:700 15px system-ui,-apple-system,sans-serif;text-align:left}#knyo button small{display:block;font-weight:500;color:#9aa0a8;font-size:12px}';document.head.appendChild(st);
+    const cv=document.getElementById('knyc');const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*390/r.width,y:(e.clientY-r.top)*844/r.height}};
+    cv.addEventListener('pointerdown',e=>{if(!KG)return;KG.drag=true;KG.tx=pt(e).x;cv.setPointerCapture&&cv.setPointerCapture(e.pointerId)});
+    cv.addEventListener('pointermove',e=>{if(KG&&KG.drag)KG.tx=pt(e).x});
+    const up=()=>{if(KG)KG.drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    document.getElementById('knyx').onclick=()=>{if(KG&&!KG.end)knyBitir(false,'Konvoyu durdurdun ve geri döndün.')}}
+  const vs=knyDiz(D),pol=vs.some(v=>KNA[v.t].pol);
+  KG={h,vs,x:195,tx:195,hist:[],d:0,L:2400*h.uz,sp:pol?230:205,tr:[],ev:[],t:0,pusu:ch(Math.min(.85,h.p*(h.gr==='uw'?1+(S.heat||0)/120:1))),pz:R(45,70)/100,bar:ch(.6)?R(20,40)/100:null,dmg:0,hit:0,last:performance.now(),pol,end:false,paused:false,yavas:vs.some(v=>v.t==='otobus')?.86:1,msg:null};
+  KG.sp*=KG.yavas;const cv=document.getElementById('knyc');const fit=()=>{const dpr=Math.min(3,window.devicePixelRatio||1),s=Math.min(innerWidth/390,innerHeight/844);cv.style.width=390*s+'px';cv.style.height=844*s+'px';cv.width=Math.round(390*s*dpr);cv.height=Math.round(844*s*dpr)};fit();KG.fit=fit;addEventListener('resize',fit);
+  knySp();knyTr();document.getElementById('knyw').classList.add('on');document.getElementById('knyo').classList.remove('on');requestAnimationFrame(knyKare)}
+/* dizilim: polis önde, sonra koruma, VIP/sedan ortada, tim arkada */
+function knyDiz(D){const o={motor:0,polis:1,suv:2,sedan:3,vip:3,otobus:4,mini:5,zirhli:6};return D.a.slice().sort((a,b)=>o[a.t]-o[b.t]).slice(0,KNMAX)}
+const KNR={l:60,r:330},KNLN=4,knLx=i=>KNR.l+(KNR.r-KNR.l)/KNLN*(i+.5);
+const KNYY=250,KNGAP=62;
+function knyKare(now){const G=KG;if(!G)return;const dt=Math.min(.033,(now-G.last)/1000);G.last=now;if(!G.paused&&!G.end)knyAdim(dt);knyCiz();if(!G.end||G.kapat>0){if(G.end)G.kapat-=dt;requestAnimationFrame(knyKare)}else{document.getElementById('knyw').classList.remove('on');removeEventListener('resize',G.fit);KG=null}}
+function knyAdim(dt){const G=KG;G.t+=dt;const v=G.sp*dt;G.d+=v;
+  G.x+=(clamp(G.tx,KNR.l+14,KNR.r-14)-G.x)*Math.min(1,dt*7);G.hist.unshift(G.x);if(G.hist.length>400)G.hist.length=400;
+  /* trafik: polis eskortu varsa seyrek ve kenara çekilir */
+  const yog=G.pol?.55:1;if(Math.random()<dt*1.15*yog){const ln=Math.floor(Math.random()*KNLN);if(!G.tr.some(c=>Math.abs(c.y+60)<80&&c.ln===ln))G.tr.push({ln,x:knLx(ln),y:-60,vs:R(35,95),k:Math.floor(Math.random()*4)})}
+  G.tr.forEach(c=>{c.y+=v-c.vs*dt;if(G.pol&&c.y>KNYY-330&&c.y<KNYY-40&&!c.kc){c.kc=1;c.hx=c.x<195?KNR.l+8:KNR.r-8}if(c.hx!=null)c.x+=(c.hx-c.x)*Math.min(1,dt*3)});
+  G.tr=G.tr.filter(c=>c.y<900);
+  /* barikat */
+  if(G.bar!=null&&!G.bv&&G.d>G.L*G.bar){G.bv={y:-40,gap:Math.floor(Math.random()*KNLN)};if(G.pol){G.bv.ac=1;knyMsg('🚓 Polis eskortu barikatı açtırdı')}}
+  if(G.bv){G.bv.y+=v;if(G.bv.y>900)G.bv=null}
+  /* çarpışma */
+  const pos=knyPos();pos.forEach((p,i)=>{const V=G.vs[i];if(V.hp<=0)return;const hl=knyBoy(V.t)[1]/2;
+    G.tr.forEach(c=>{if(c.hitT)return;if(Math.abs(c.x-p.x)<26&&Math.abs(c.y-p.y)<hl+24){c.hitT=1;c.y=999;const z=KNA[V.t].z;const d=Math.round(R(18,30)*(1-z*.12));V.hp-=d;G.dmg+=d;G.hit++;G.shake=.3;if(V.hp<=0)knyMsg(`${KNA[V.t].n} kullanılamaz hâle geldi`)}});
+    if(G.bv&&!G.bv.ac){const by=G.bv.y;if(Math.abs(by-p.y)<hl+10){const gx=knLx(G.bv.gap);if(Math.abs(p.x-gx)>34&&!V.bh){V.bh=1;const d=Math.round(30*(1-KNA[V.t].z*.12));V.hp-=d;G.dmg+=d;G.hit++;G.shake=.4}}}});
+  /* pusu */
+  if(G.pusu&&!G.pd&&G.d>G.L*G.pz){G.pd=1;G.paused=true;knyPusu()}
+  if(G.msgT>0)G.msgT-=dt;
+  if(G.d>=G.L)knyBitir(true)}
+const knyBoy=t=>{const k=KNA[t].sp;return k===7?[34,84]:k===5?[16,36]:k===6?[32,62]:[28,56]};
+function knyPos(){const G=KG;let y=KNYY,prev=0;return G.vs.map((V,i)=>{const L=knyBoy(V.t)[1];if(i)y+=prev/2+L/2+8;prev=L;const h=Math.round((y-KNYY)/7);return{x:G.hist[Math.min(G.hist.length-1,h)]||G.x,y}})}
+function knyMsg(t){KG.msg=t;KG.msgT=2.4}
+function knyCiz(){const G=KG,cv=document.getElementById('knyc');if(!cv)return;const g=cv.getContext('2d'),s=cv.width/390;g.setTransform(s,0,0,s,0,0);const sh=G.shake>0?(G.shake-=.016,R(-3,3)):0;g.save();g.translate(sh,0);
+  /* yol */
+  g.fillStyle='#3d6b3a';g.fillRect(0,0,390,844);g.fillStyle='#2e3236';g.fillRect(KNR.l-10,0,KNR.r-KNR.l+20,844);g.fillStyle='#d9d9d9';g.fillRect(KNR.l-10,0,4,844);g.fillRect(KNR.r+6,0,4,844);
+  const off=(G.d%60);g.fillStyle='rgba(255,255,255,.75)';for(let i=1;i<KNLN;i++){const x=KNR.l+(KNR.r-KNR.l)/KNLN*i-1.5;for(let y=-60+off;y<844;y+=60)g.fillRect(x,y,3,30)}
+  g.fillStyle='#294d27';for(let y=-120+(G.d*1%120);y<844;y+=120){g.beginPath();g.arc(28,y,14,0,7);g.arc(362,y+60,14,0,7);g.fill()}
+  /* barikat */
+  if(G.bv){for(let i=0;i<KNLN;i++){if(i===G.bv.gap||G.bv.ac)continue;const x=knLx(i);g.fillStyle='#d23c36';g.fillRect(x-30,G.bv.y-7,60,14);g.fillStyle='#f2f4f7';for(let k=-24;k<30;k+=16)g.fillRect(x+k,G.bv.y-7,7,14)}}
+  /* trafik */
+  const TR=knyTr(),tok=TR.complete&&TR.naturalWidth;G.tr.forEach(c=>knyArac(g,tok?TR:null,c.k,c.x,c.y,26,c.k===3?62:54,['#e8e8e8','#f5c518','#c0262d','#4a6fa5'][c.k],[4,1]));
+  /* konvoy */
+  const SP=knySp(),ok=SP.complete&&SP.naturalWidth,pos=knyPos();
+  for(let i=pos.length-1;i>=0;i--){const V=G.vs[i],A=KNA[V.t],p=pos[i];if(V.hp<=0){g.globalAlpha=.35}const big=knyBoy(V.t);knyArac(g,ok?SP:null,A.sp,p.x,p.y,big[0],big[1],A.pol?'#f2f4f7':'#15171c',[4,2]);g.globalAlpha=1;
+    if(A.pol){const on=Math.floor(G.t*6)%2===0,ly=p.y-big[1]*(A.sp===5?.32:.06);const gr=g.createRadialGradient(p.x+(on?-5:5),ly,0,p.x+(on?-5:5),ly,8);gr.addColorStop(0,on?'rgba(255,80,70,.85)':'rgba(90,140,255,.85)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(p.x+(on?-5:5),ly,8,0,7);g.fill()}
+    if(V.hp<KNA[V.t].hp){g.fillStyle='#0008';g.fillRect(p.x-16,p.y+big[1]/2+3,32,4);g.fillStyle=V.hp/KNA[V.t].hp>.5?'#2fae5e':'#d23c36';g.fillRect(p.x-16,p.y+big[1]/2+3,32*Math.max(0,V.hp)/KNA[V.t].hp,4)}}
+  g.restore();
+  /* üst bilgi */
+  g.fillStyle='rgba(11,12,15,.78)';g.beginPath();g.roundRect(10,48,250,50,16);g.fill();g.fillStyle='#f2f4f7';g.font='800 14px system-ui,-apple-system,sans-serif';g.textAlign='left';g.fillText(G.h.n,24,68);
+  g.fillStyle='#2a2e36';g.fillRect(24,78,222,8);g.fillStyle='#c6ff3d';g.fillRect(24,78,222*Math.min(1,G.d/G.L),8);
+  if(G.msg&&G.msgT>0){g.fillStyle='rgba(11,12,15,.85)';g.beginPath();g.roundRect(30,120,330,40,14);g.fill();g.fillStyle='#f2f4f7';g.font='700 13px system-ui,-apple-system,sans-serif';g.textAlign='center';g.fillText(G.msg,195,145)}
+  if(G.t<3.5&&!G.paused){g.fillStyle='rgba(11,12,15,.7)';g.beginPath();g.roundRect(40,760,310,34,14);g.fill();g.fillStyle='#f2f4f7';g.font='600 13px system-ui,-apple-system,sans-serif';g.textAlign='center';g.fillText('Parmağını sağa sola kaydır: konvoy seni izler',195,782)}}
+function knyArac(g,img,k,x,y,w,h,col,grid){if(img){const gc=grid[0],gr=grid[1],cw=img.naturalWidth/gc,ch=img.naturalHeight/gr,dw=h*cw/ch;g.drawImage(img,(k%gc)*cw,Math.floor(k/gc)*ch,cw,ch,x-dw/2,y-h/2,dw,h);return}
+  g.fillStyle=col;g.beginPath();g.roundRect(x-w/2,y-h/2,w,h,7);g.fill();g.fillStyle='rgba(120,160,200,.55)';g.fillRect(x-w/2+4,y-h/2+8,w-8,h*.18);g.fillRect(x-w/2+4,y+h/2-h*.22,w-8,h*.12)}
+/* pusu: oyun durur, karar verirsin */
+function knyPusu(){const G=KG,D=knyD(),uw=G.h.gr==='uw',cb=G.h.gr==='cb';const z=G.vs.reduce((t,v)=>t+(v.hp>0?KNA[v.t].z:0),0),vip=G.vs.some(v=>(v.t==='vip')&&v.hp>0),kor=D.kor,tim=D.tim;
+  const baslik=uw?'⚠️ Pusu!':cb?'⚠️ Güzergâhta tehdit':'⚠️ Kaçırma girişimi',metin=uw?'İki araç yolu kesti; camlardan namlular göründü. Rakip aile seni bekliyormuş.':cb?'İstihbarat, güzergâhta şüpheli bir aracın beklediğini bildirdi. Konvoy yavaşladı.':'Bir minibüs konvoyun önüne kırdı; maskeli adamlar iniyor.';
+  const sec=(k)=>{const o=document.getElementById('knyo');o.classList.remove('on');let p=0,t='',hasar=0,yara=0;
+    if(k==='gaz'){p=.35+z*.07+(vip?.15:0);hasar=R(15,35);t=['Gaza bastın; konvoy aradan sıyrıldı.','Gaza bastın ama araçlar ağır hasar aldı.']}
+    else if(k==='kor'){p=.3+kor*.06+z*.03;hasar=R(10,25);yara=1;t=['Korumaların karşılık verdi; saldırganlar kaçtı.','Korumalar geri püskürtüldü; konvoy zor kurtuldu.']}
+    else if(k==='tim'){p=.45+tim*.05+z*.02;hasar=R(5,15);yara=1;t=['Özel tim dakikalar içinde durumu kontrol altına aldı.','Tim müdahale etti ama araçlar zarar gördü.']}
+    else{p=.85;hasar=0;t=['Konvoy geri döndü; alternatif güzergâhtan gidiyorsun. Geç kalacaksın.','']}
+    const iyi=ch(clamp(p,.05,.95));if(k==='geri'){G.L+=G.L*.35;G.gec=1}
+    const al=G.vs.filter(v=>v.hp>0);const dg=iyi?Math.round(hasar*.4):Math.round(hasar*1.4);al.forEach(v=>{if(ch(.5)){v.hp-=Math.round(dg*(1-KNA[v.t].z*.12));G.dmg+=dg}});
+    if(!iyi&&k!=='geri'){if(yara&&kor+tim>0){G.yara=(G.yara||0)+1}if(!vip&&ch(.35)){add('health',-R(10,25));G.ben=1}}
+    if(uw&&iyi&&k!=='geri')gainResp(2);
+    knyMsg(iyi?t[0]:t[1]||t[0]);G.pusuS=iyi?'iyi':'kotu';G.paused=false};
+  const o=document.getElementById('knyo');o.innerHTML=`<div class="k"><b>${baslik}</b><br>${metin}<button data-k="gaz">Gaza bas, yarıp geç<small>Zırh ve araçların dayanıklılığı önemli</small></button>${kor?`<button data-k="kor">Korumalar karşılık versin<small>${kor} koruma</small></button>`:''}${tim?`<button data-k="tim">Özel tim müdahale etsin<small>${tim} kişilik tim</small></button>`:''}<button data-k="geri">Geri dön, alternatif yoldan git<small>Güvenli ama geç kalırsın</small></button></div>`;
+  o.querySelectorAll('button').forEach(b=>b.onclick=()=>sec(b.dataset.k));o.classList.add('on')}
+function knyBitir(vardi,neden){const G=KG;if(!G||G.end)return;G.end=true;G.kapat=.25;document.getElementById('knyo').classList.remove('on');const D=knyD();
+  /* hasar kalıcı: araçların durumu kaydedilir, yok olanlar gider */
+  const kayip=G.vs.filter(v=>v.hp<=0&&!KNA[v.t].pol);D.a=D.a.filter(v=>v.hp>0||KNA[v.t].pol);D.a.forEach(v=>{if(KNA[v.t].pol)v.hp=KNA[v.t].hp});const k=knyKap();D.kor=Math.min(D.kor,k.kol);D.tim=Math.min(D.tim,k.tim);
+  if(G.yara){const y=Math.min(G.yara,D.kor+D.tim);if(D.kor>0)D.kor=Math.max(0,D.kor-y);else D.tim=Math.max(0,D.tim-y)}
+  D.yol=(D.yol||0)+1;let odul='';const ok=vardi&&!G.gec;if(vardi)odul=knyOdul(G.h,1);else knyOdul(G.h,0);
+  if(G.gec&&vardi){odul='Geç kaldın ama vardın.'}
+  const hasar=D.a.filter(v=>v.hp<KNA[v.t].hp&&!KNA[v.t].pol);
+  log(`🚘 Konvoy: ${G.h.n} · ${vardi?'vardın':'yarıda döndün'}${G.hit?` · ${G.hit} çarpma`:''}${kayip.length?` · ${kayip.length} araç kaybedildi`:''}${G.pusuS?` · pusu ${G.pusuS==='iyi'?'atlatıldı':'ağır geçti'}`:''}`,vardi?'good':'dim');
+  setTimeout(()=>{queue({nofb:true,back:'konvoy',title:vardi?'🚘 Vardın':'🚘 Konvoy döndü',text:`${neden||G.h.n}${odul?`<br>${odul}`:''}${G.hit?`<br>Yolda ${G.hit} kez çarpıldı.`:''}${kayip.length?`<br><b>Kaybedilen araçlar:</b> ${kayip.map(v=>KNA[v.t].n).join(', ')}.`:''}${G.yara?'<br>Korumalarından yaralananlar oldu; bir süre görev yapamayacaklar.':''}${G.ben?'<br><b>Sen de yaralandın.</b>':''}${hasar.length?`<br>Hasarlı araçların onarımı garajda: ${fmt(hasar.reduce((t,v)=>t+knyOnarim(v),0))}.`:''}`,choices:[{t:'Devam',fn:()=>{afterChange()}}]})},300)}
+const knyOnarim=v=>Math.round(M(KNA[v.t].c)*(1-v.hp/KNA[v.t].hp)*.5);
+ACT.kny=a=>{const [op,x]=String(a).split(':');const D=knyD(),back=()=>setTimeout(()=>{if(!Q.length)openSheet('konvoy')},60);if(!knyAcik())return;
+  if(op==='al'){const A=KNA[x];if(!A||!knyOK(x))return;if(D.a.length>=KNMAX)return toast(`Konvoy en fazla ${KNMAX} araç`);if(A.pol&&D.a.filter(v=>KNA[v.t].pol).length>=4)return toast('En fazla 4 polis aracı tahsis edilir');const c=M(A.c);if(c&&!canPay(c))return toast('Paran yetmiyor');if(c)pay(c);D.a.push({t:x,hp:A.hp,id:Date.now()+''+R(0,999)});log(`${A.ic} Konvoya ${A.n} eklendi${c?` (${fmt(c)})`:''}.`,'dim');return done()}
+  if(op==='sat'){const i=D.a.findIndex(v=>v.id===x);if(i<0)return;const v=D.a[i],A=KNA[v.t];const p=A.pol?0:Math.round(knyVal(v)*.6);D.a.splice(i,1);S.money+=p;const k=knyKap();D.kor=Math.min(D.kor,k.kol);D.tim=Math.min(D.tim,k.tim);log(`${A.ic} ${A.n} konvoydan çıkarıldı${p?`; ${fmt(p)}'ye satıldı`:''}.`,'dim');return done()}
+  if(op==='onar'){const t=D.a.filter(v=>v.hp<KNA[v.t].hp).reduce((s2,v)=>s2+knyOnarim(v),0);if(!t)return;if(!canPay(t))return toast('Paran yetmiyor');pay(t);D.a.forEach(v=>v.hp=KNA[v.t].hp);log(`🔧 Konvoyun onarıldı: ${fmt(t)}.`,'dim');return done()}
+  if(op==='kor'||op==='tim'){const k=knyKap(),mx=op==='kor'?k.kol:k.tim;const cur=op==='kor'?D.kor:D.tim;closeSheet();return queue({nofb:true,back:'konvoy',title:op==='kor'?'🕴 Korumalar':'🎯 Özel tim',text:`Araçların ${mx} kişi taşıyabilir. Şu an ${cur} kişi. Kişi başı çeyreklik maaş ${fmt(op==='kor'?KNKOR():KNTIM())}.`,choices:[...[0,Math.round(mx/2),mx].filter((v,i,a)=>a.indexOf(v)===i).map(n=>({t:`${n} kişi`,sub:`Çeyreklik ${fmt(n*(op==='kor'?KNKOR():KNTIM()))}`,dis:n===cur,fn:()=>{if(op==='kor')D.kor=n;else D.tim=n;back()}})),{t:'Geri',fn:back}]})}
+  if(op==='yol'){if(!D.a.length)return toast('Önce konvoyuna araç ekle');const H=knyHedef();closeSheet();return queue({nofb:true,back:'konvoy',title:'🚘 Nereye?',text:'Konvoy yola çıkıyor. Parmağınla öndeki aracı yönlendir; konvoy seni izler.',choices:[...H.map(h=>({t:h.n,sub:h.d,fn:()=>knyBasla(h.id)})),{t:'Geri',fn:back}]})}};
+EXTRA.konvoy=()=>{knyTemiz();const D=knyD(),k=knyKap(),g=knyGr();let h=`<div class="card" style="padding:12px;margin-bottom:10px"><small style="color:var(--muted);letter-spacing:.1em">KONVOYUN</small><div style="font-size:26px;margin:6px 0">${D.a.length?knyDiz(D).map(v=>KNA[v.t].ic).join(' '):'—'}</div><div class="note" style="margin:0">${D.a.length}/${KNMAX} araç · ${D.kor} koruma${k.tim?` · ${D.tim} kişilik özel tim`:''} · ${D.yol||0} yolculuk</div></div>`;
+  if(D.a.length)h+=row('data-x="kny:yol"','🛣','Yola çık','Gideceğin yeri seç; yolda konvoyu sen yönetirsin','›',false);
+  const ham=D.a.filter(v=>v.hp<KNA[v.t].hp&&!KNA[v.t].pol);if(ham.length)h+=row('data-x="kny:onar"','🔧','Hasarlı araçları onar',`${ham.length} araç`,fmtS(ham.reduce((t,v)=>t+knyOnarim(v),0)),false);
+  if(k.kol)h+=row('data-x="kny:kor"','🕴','Korumalar',`${D.kor}/${k.kol} kişi`,'›',false);if(k.tim)h+=row('data-x="kny:tim"','🎯','Özel tim',`${D.tim}/${k.tim} kişi`,'›',false);
+  if(D.a.length){h+='<div class="sec">Araçların</div>';knyDiz(D).forEach(v=>{const A=KNA[v.t];h+=row(`data-x="kny:sat:${v.id}"`,A.ic,A.n,`${A.pol?'Devlet tahsisi':'Değeri '+fmtS(knyVal(v))} · Dayanıklılık %${Math.round(v.hp/A.hp*100)}`,A.pol?'Çıkar':'Sat',false)})}
+  h+='<div class="sec">Araç ekle</div>';Object.entries(KNA).forEach(([id,A])=>{if(!knyOK(id))return;h+=row(`data-x="kny:al:${id}"`,A.ic,A.n,A.d,A.c?fmtS(M(A.c)):'Ücretsiz',D.a.length>=KNMAX)});
+  if(!g.includes('pol'))h+='<p class="note">Polis eskortu yalnızca Cumhurbaşkanı, bakan ve büyükşehir belediye başkanlarına verilir.</p>';
+  h+='<p class="note">Araçların bakımı, korumaların ve timin maaşı her çeyrek kasandan çıkar.</p>';return['🚘 Konvoy',h]};
+PARENT.konvoy='varlik';
+
 
 
 function syRowH(){if(!SIYASET_ON||S.age<16)return'';const s=S.sy,e=syEngel('uye');let t,d;
