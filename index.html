@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.15-1620';
+const APPV='2026.12.15-2230';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -1014,7 +1014,7 @@ function ageUp(){
   quarterSystems(f);
   if(!kid){try{eduQuarter()}catch(e){console.error(e)}}
   payExpenses(f);
-  if(!kid){try{yolQ()}catch(e){console.error(e)}try{streetQ()}catch(e){console.error(e)}try{kgQ()}catch(e){console.error(e)}try{invQuarter()}catch(e){console.error(e)}try{uniQ()}catch(e){console.error(e)}try{polQ()}catch(e){console.error(e)}try{syQ()}catch(e){console.error(e)}try{avQ()}catch(e){console.error(e)}try{distQ()}catch(e){console.error(e)}try{wcQ()}catch(e){console.error(e)}try{fkQ(kid)}catch(e){console.error(e)}try{ortQ()}catch(e){console.error(e)}try{danQ()}catch(e){console.error(e)}try{if(S.q===0)kvYear()}catch(e){console.error(e)}orgQuarter(f);try{fjQuarter()}catch(e){console.error(e)}try{friendQuarter()}catch(e){console.error(e)}fxQuarter();acctQuarter();bossQuarter();relQuarter();abroadQuarter();artistsQuarter();smQuarter();clubQuarter();coQuarter();labelQuarter();galQuarter();try{sagkolQ()}catch(e){console.error(e)}semtQuarter();routesQuarter();blackQuarter();goldQuarter();loansQuarter();cityQuarter();wmQuarter();firmQuarter();nightQuarter()}
+  if(!kid){try{yolQ()}catch(e){console.error(e)}try{streetQ()}catch(e){console.error(e)}try{kgQ()}catch(e){console.error(e)}try{invQuarter()}catch(e){console.error(e)}try{uniQ()}catch(e){console.error(e)}try{polQ()}catch(e){console.error(e)}try{syQ()}catch(e){console.error(e)}try{askQ()}catch(e){console.error(e)}try{avQ()}catch(e){console.error(e)}try{distQ()}catch(e){console.error(e)}try{wcQ()}catch(e){console.error(e)}try{fkQ(kid)}catch(e){console.error(e)}try{ortQ()}catch(e){console.error(e)}try{danQ()}catch(e){console.error(e)}try{if(S.q===0)kvYear()}catch(e){console.error(e)}orgQuarter(f);try{fjQuarter()}catch(e){console.error(e)}try{friendQuarter()}catch(e){console.error(e)}fxQuarter();acctQuarter();bossQuarter();relQuarter();abroadQuarter();artistsQuarter();smQuarter();clubQuarter();coQuarter();labelQuarter();galQuarter();try{sagkolQ()}catch(e){console.error(e)}semtQuarter();routesQuarter();blackQuarter();goldQuarter();loansQuarter();cityQuarter();wmQuarter();firmQuarter();nightQuarter()}
   if(newYear){if(hasL('yat'))add('happy',3);if(hasL('kangal'))add('happy',1)}
   if(newYear&&!kid){econYear();councilYear()}
   if(newYear){try{boxYear()}catch(e){}carYear();yearSystems();if(!kid){taxTime();try{dosYear()}catch(e){console.error(e)}}}
@@ -1201,7 +1201,7 @@ function actLeft(k){if(!S.aq||S.aq.q!==QS()||!S.aq.m)S.aq={q:QS(),m:{}};return (
 function useAct(k,n){if(!k||S.premium)return true;if(actLeft(k)<=0){const m=AMSG[k];toast(typeof m==='function'?m():m||(ALIM[k]===1?`${n}: bu çeyrek uygun fırsat yok. Ortalığın sakinleşmesini bekle.`:`${n}: bu çeyreklik yeterince yaptın. Sonraki çeyreği bekle.`));return false}S.aq.m[k]=(S.aq.m[k]||0)+1;return true}
 const actDone=k=>!S.premium&&actLeft(k)<=0;
 function failP(c){return clamp((c.id==='kacak'&&S.origin==='karadeniz'?-.05:0)+c.risk-(S.school?.04:0)-karizma()*.003-rank()*.02+S.heat*.003-(has('tetikci')?.06:0)-Math.min(.06,friends('sokak')*.02)-(hasY('stiletto')?c.risk*.1:0),.05,.85)}
-function doCrime(id,forced){if(S.yol==='polis'){toast('Sen polissin.');return}
+function doCrime(id,forced){if(askerde()){toast('Askerdesin.');return}if(S.yol==='polis'){toast('Sen polissin.');return}
   const c=CRIMES.find(x=>x.id===id);if(S.yol==='kabadayi'&&c.id!=='baskin'){toast('Kabadayı bu işe girmez.');return}if(!S.yol&&S.age>20)S.yol='mafya';
   if(S.abroad){toast('Yurt dışındayken burada iş çeviremezsin.');return}
   if(forced===undefined&&!useAct(c.id,c.n))return;
@@ -2173,8 +2173,175 @@ ACT.uni=id=>{const d=DEPTS.find(x=>x.id===id);closeSheet();
     {t:'Sınava gir',sub:`Şans %${Math.round(uniP()*100)}`,fn:()=>{if(ch(uniP())){S.edu={d:id,left:d.q};log(`${d.n} sınavını kazandın! Öğrencisin.`,'good')}else log(`${d.n} sınavını kazanamadın. Seneye tekrar dene.`,'bad')}},
     {t:'Vazgeç',fn:()=>{}}]})};
 ACT.unidrop=()=>{log('Okulu bıraktın.','dim');S.edu=null;done()};
-ACT.job=id=>{if(fkPro()){toast('Profesyonel futbolcusun; sözleşmen başka işte çalışmana izin vermiyor');return}const d=DEPTS.find(x=>x.id===id);if(S.job&&S.job.id!==d.job&&(d.job!=='polis'||polClean())&&!(d.job==='avukat'&&S.av&&S.av.ihrac)){if(S.job.id==='avukat'&&S.av)avEnd();log(`${S.job.n} işinden ayrıldın.`,'dim');S.job=null}if(d.job==='avukat'){if(avStart())done();return}if(d.job==='polis'){if(!polClean()){toast('Sabıka kaydın ya da yeraltı bağlantın varken teşkilat seni almaz.');return}polStart();return done()}S.job={id:d.job,n:d.jn,sal:d.sal,q:0};log(inUW()?`${d.jn} olarak işe başladın. Gündüz ${d.jn.toLowerCase()}, gece başka biri.`:`${d.jn} olarak işe başladın.`,'gold');done()};
+ACT.job=id=>{if(askerde()){toast('Askerdeyken işe giremezsin.');return}if(askKacak()){toast('Yoklama kaçağısın; işe giriş kaydın yapılamıyor.');return}{const d_=DEPTS.find(x=>x.id===id);if(d_&&d_.job==='polis'&&S.gender!=='k'&&!S.asker){toast('Polis olabilmek için askerliğini yapmış olman gerekiyor.');return}}if(fkPro()){toast('Profesyonel futbolcusun; sözleşmen başka işte çalışmana izin vermiyor');return}const d=DEPTS.find(x=>x.id===id);if(S.job&&S.job.id!==d.job&&(d.job!=='polis'||polClean())&&!(d.job==='avukat'&&S.av&&S.av.ihrac)){if(S.job.id==='avukat'&&S.av)avEnd();log(`${S.job.n} işinden ayrıldın.`,'dim');S.job=null}if(d.job==='avukat'){if(avStart())done();return}if(d.job==='polis'){if(!polClean()){toast('Sabıka kaydın ya da yeraltı bağlantın varken teşkilat seni almaz.');return}polStart();return done()}S.job={id:d.job,n:d.jn,sal:d.sal,q:0};log(inUW()?`${d.jn} olarak işe başladın. Gündüz ${d.jn.toLowerCase()}, gece başka biri.`:`${d.jn} olarak işe başladın.`,'gold');done()};
 ACT.quit=()=>{if(!S.job)return;if(S.job.id==='avukat'&&S.av){avEnd('⚖️ Cübbeni astın, büroya dilekçeni bıraktın. Ruhsatın duruyor; istersen dönersin.');closeSheet();return done()}if(S.yol==='polis'){polEnd('👮 İstifa dilekçeni verdin, rozetini ve silahını teslim ettin.');closeSheet();return done()}log(`${S.job.n} işinden istifa ettin.`,'dim');S.job=null;done()};
+/* ============ Askerlik: celp, tecil, bedelli, yoklama kaçağı, er / yedek subay, sözleşmeli kariyer ============ */
+const ABEDEL=()=>M(333000);
+const ABIR=["Kars'ta bir piyade taburu","Sarıkamış'ta bir dağ komando bölüğü","Hakkari'de bir sınır karakolu","Çanakkale'de bir topçu bataryası","Erzurum'da bir zırhlı birlik","Van'da bir jandarma komando bölüğü","Kayseri'de bir hava indirme taburu","Edirne'de bir hudut taburu","Ağrı'da bir piyade bölüğü","Şırnak'ta bir jandarma karakolu"];
+const AKOLAY=["İstanbul'da bir lojistik birliği","Ankara'da bir karargâh bölüğü","İzmir'de bir eğitim tugayı","Bursa'da bir ikmal deposu","Eskişehir'de bir hava üssü"];
+/* rütbeler: kd = önceki rütbede gereken çeyrek, p = gereken performans, sura = Yüksek Askerî Şûra kararı (yaz dönemi) */
+const ASUB=[{n:'Teğmen',g:'Takım komutanı',sal:950000},{n:'Üsteğmen',g:'Takım komutanı',sal:1050000,kd:8,p:40},{n:'Yüzbaşı',g:'Bölük komutanı',sal:1200000,kd:10,p:50},{n:'Binbaşı',g:'Tabur komutanı',sal:1400000,kd:14,p:60},{n:'Yarbay',g:'Tabur komutanı',sal:1600000,kd:14,p:65},{n:'Albay',g:'Alay komutanı',sal:1850000,kd:12,p:70},{n:'Tuğgeneral',g:'Tugay komutanı',sal:2200000,kd:12,p:80,sura:1},{n:'Tümgeneral',g:'Tümen komutanı',sal:2500000,kd:10,p:82,sura:1},{n:'Korgeneral',g:'Kolordu komutanı',sal:2800000,kd:10,p:85,sura:1},{n:'Orgeneral',g:'Ordu komutanı',sal:3200000,kd:8,p:88,sura:1}];
+const AUZ=[{n:'Sözleşmeli er',g:'Tim mensubu',sal:450000},{n:'Uzman çavuş',g:'Tim komutanı',sal:700000,kd:4,p:45},{n:'Kıdemli uzman çavuş',g:'Manga komutanı',sal:850000,kd:16,p:55},{n:'Astsubay',g:'Takım astsubayı',sal:1000000,kd:20,p:70}];
+function askE(){if(!S.ask)S.ask={st:S.asker?'bitti':'yok'};const a=S.ask;if(S.asker&&(a.st==='yok'||a.st==='kacak'||a.st==='tecil'))a.st='bitti';return a}
+const askerde=()=>!!(S&&S.ask&&S.ask.st==='hizmet');
+const askKacak=()=>!!(S&&S.ask&&S.ask.st==='kacak');
+const askKar=()=>!!(S&&S.job&&(S.job.id==='subay'||S.job.id==='uzman')&&S.ask&&S.ask.kar);
+const askUni=()=>(S.grads||[]).length>0;
+const askYuk=()=>S.gender!=='k'&&S.age>=20&&S.age<41&&!S.asker;
+const askTemiz=()=>{try{return !inUW()&&!(S.stats&&S.stats.crimes>0)&&!((S.jailYears||0)>0)&&!S.jail&&!((S.black||0)>0)}catch(e){return false}};
+const askCeza=()=>{const a=askE(),y=Math.max(0,Math.floor((QS()-(a.kq||QS()))/4));return M(12000)+M(9000)*y};
+const askRk=K=>(K.tip==='subay'?ASUB:AUZ)[K.r];
+function askDurum(){const a=askE();if(askKar())return askRk(a.kar).n;return {yok:S.age<20?'Henüz çağda değil':'Yapmadı',tecil:'Tecilli',hizmet:a.tur==='bedelli'?'Bedellide':a.tur==='subay'?'Yedek subay':'Er',kacak:'Yoklama kaçağı',bitti:'Yaptı'}[a.st]||'—'}
+function askZar(tab){let r=Math.random()*tab.reduce((t,x)=>t+x.p,0);for(const x of tab){r-=x.p;if(r<=0)return x}return tab[tab.length-1]}
+function askUyg(o){const a=askE();if(o.h)add('health',o.h);if(o.m)add('happy',o.m);if(o.r)gainResp(o.r);if(o.pf){if(a.kar)a.kar.perf=clamp(a.kar.perf+o.pf);else a.perf=clamp((a.perf||55)+o.pf)}if(o.uz&&a.st==='hizmet'){a.bit+=o.uz}if(o.f)try{o.f()}catch(e){console.error(e)}log(o.t,o.c||'good');return o}
+const askSon=(title,o)=>setTimeout(()=>sySon(title,o,()=>{}),60);
+function askBasla(tur,opt){opt=opt||{};const a=askE();a.st='hizmet';a.tur=tur;a.bas=QS();a.bit=QS()+(tur==='bedelli'?1:tur==='subay'?4:2);a.perf=opt.kolay?66:55;a.izin=0;a.olayQ=QS();a.gq=-1;
+  a.birlik=tur==='bedelli'?pick(["Burdur'da","Tokat'ta","Yozgat'ta","Sivas'ta"])+' bedelli temel eğitim':opt.kolay?pick(AKOLAY):pick(ABIR);
+  if(tur!=='bedelli'){if(S.job&&!askKar()){a.job=S.job;S.job=null;log(`${a.job.n} işinden askerlik için ayrıldın; terhis olunca dönebilirsin.`,'dim')}if(S.edu){a.edu=S.edu;S.edu=null;log('Okul kaydını dondurdun.','dim')}}
+  log(tur==='bedelli'?`🪖 Bedelli askerlik: ${a.birlik}. 28 günlük temel eğitimin başladı.`:tur==='subay'?`🪖 Yedek subay olarak askere gittin. Birliğin: ${a.birlik}. Teğmen rütbesiyle takım komutanısın.`:`🪖 Askere gittin. Birliğin: ${a.birlik}. Şafak ${(a.bit-QS())*91}.`,'gold');afterChange()}
+function askBitir(){const a=askE(),tur=a.tur;a.st='bitti';S.asker=1;a.biy=syYil();a.btur=tur;
+  if(a.job){if(!S.job){S.job=a.job;log(`${S.job.n} işine geri döndün.`,'good')}a.job=null}if(a.edu){if(!S.edu){S.edu=a.edu;log('Okuluna geri döndün.','good')}a.edu=null}
+  if(tur==='bedelli'){log('🪖 Bedelli askerliğini tamamladın. Terhis belgen elinde.','good');return afterChange()}
+  log(tur==='subay'?'🪖 Yedek subaylığın bitti. Terhis töreninde takımın seni omuzlarında taşıdı.':'🪖 Şafak doğdu: terhis oldun! Kışla kapısından çıkarken arkana bakmadın.','gold');gainResp(2);
+  const kal=a.perf>=50&&S.age<=(tur==='subay'?32:27)&&askTemiz();
+  if(kal)queue({nofb:true,title:tur==='subay'?'🎖 Muvazzaf subaylık teklifi':'🎖 Sözleşmeli er teklifi',text:tur==='subay'?`Tabur komutanın terhisinden önce seni odasına çağırdı: "Sende iş var. Muvazzaf subaylığa geç, orduda kal. Teğmen olarak başlar, rütbe rütbe yükselirsin."`:`Bölük komutanın: "İyi askerdin. Sözleşmeli er olarak kal; uzman çavuşluğa, astsubaylığa kadar yolu var. Maaşı da fena değil."`,choices:[
+    {t:tur==='subay'?'Orduda kal: Teğmen':'Sözleşme imzala: Sözleşmeli er',sub:`Yıllık ${fmt(M((tur==='subay'?ASUB:AUZ)[0].sal))}`,fn:()=>askKariyer(tur==='subay'?'subay':'uzman',0,a.birlik)},
+    {t:'Teşekkür et, eve dön',fn:()=>log('Teklifi geri çevirdin; sivil hayata döndün.','dim')}]});
+  afterChange()}
+function askKariyer(tip,r,birlik){const a=askE(),L=tip==='subay'?ASUB:AUZ;if(S.job&&!askKar())log(`${S.job.n} işinden ayrıldın.`,'dim');S.job={id:tip,n:L[r].n,sal:M(L[r].sal),q:0};a.kar={tip,r,kd:0,top:0,perf:60,birlik:birlik||pick(ABIR),olayQ:QS(),akq:-1,tq:-1};a.st=S.asker||S.gender==='k'?a.st:'bitti';if(S.gender!=='k')S.asker=1;
+  log(`🎖 ${L[r].n} rütbesiyle ${tip==='subay'?'muvazzaf subay':'sözleşmeli personel'} oldun. Görevin: ${L[r].g}, ${a.kar.birlik}.`,'gold');afterChange()}
+function askEmekli(neden){const a=askE(),K=a.kar,yil=Math.floor(K.top/4),ikr=Math.round(S.job.sal/12*Math.min(30,Math.max(1,yil)));S.money+=ikr;if(K.top>=80)a.emk=Math.round(S.job.sal*.6/4);const rn=askRk(K).n;
+  log(`🎖 ${neden}: ${rn} rütbesiyle emekli oldun. ${yil} yıllık hizmet. Emekli ikramiyesi ${fmt(ikr)}${a.emk?`, emekli maaşı yılda ${fmt(a.emk*4)}`:''}.`,'gold');if(K.r>=6&&K.tip==='subay')news(`${rn} ${S.first} ${S.last} emekliye ayrıldı`,2);a.emkR=rn;a.kar=null;S.job=null;afterChange()}
+function askIhrac(neden){const a=askE(),rn=askRk(a.kar).n;log(`🚫 ${neden} Silahlı kuvvetlerden ihraç edildin; ${rn} rütben söküldü.`,'bad');news(`${rn} ${S.first} ${S.last} ordudan ihraç edildi`,2);a.kar=null;S.job=null;afterChange()}
+function askIstifa(){const a=askE(),K=a.kar;closeSheet();if(K.top>=80)return queue({nofb:true,back:'meslek',title:'🎖 Emeklilik',text:`${Math.floor(K.top/4)} yıllık hizmetin var; emekliliğini isteyebilirsin. İkramiye alır, emekli maaşına bağlanırsın.`,choices:[{t:'Emekliliğimi istiyorum',fn:()=>askEmekli('Dilekçeni verdin')},{t:'Vazgeç',fn:()=>{}}]});
+  const tz=K.tip==='subay'&&K.top<16?Math.round(M(500000)*(16-K.top)/16/1000)*1000:0;
+  queue({nofb:true,back:'meslek',title:'🎖 İstifa',text:tz?`Mecburi hizmet süren dolmadı. Ayrılmak için devlete <b>${fmt(tz)}</b> tazminat ödemen gerekiyor.`:'Emekliliğini hak etmeden ayrılırsan ikramiye ve emekli maaşı alamazsın.',choices:[{t:'İstifa et',sub:tz?fmt(tz):'',dis:tz>0&&!canPay(tz),fn:()=>{if(tz&&!pay(tz))return;log(`🎖 ${askRk(K).n} rütbesindeyken istifa ettin.`,'dim');a.kar=null;S.job=null;afterChange()}},{t:'Vazgeç',fn:()=>{}}]})}
+function askCelp(neden){const a=askE(),okul=!!S.edu&&S.age<29&&neden!=='tecilsiz',c=ABEDEL();
+  queue({nofb:true,title:'🪖 Askerlik celbi',text:(neden==='tecil'?'Tecilin sona erdi. ':'')+`Askerlik şubesinden celp kâğıdın geldi. ${askUni()?'Üniversite mezunusun; yedek subay olarak 12 ay, ya da er olarak 6 ay hizmet edebilirsin.':'Er olarak 6 ay hizmet edeceksin.'}${okul?' Öğrenci olduğun için okulun bitene kadar tecil ettirebilirsin.':''}`,
+    prem:{t:'Dayın bir telefon açsın',sub:'Evine yakın, rahat bir birlik',fn:()=>askBasla(askUni()?'subay':'er',{kolay:1})},choices:[
+    ...(askUni()?[{t:'Yedek subay olarak git',sub:'12 ay · maaşlı · takım komutanı',fn:()=>askBasla('subay')}]:[]),
+    {t:askUni()?'Er olarak git':'Teslim ol, askere git',sub:'6 ay',fn:()=>askBasla('er')},
+    {t:'Bedelli askerlik',sub:`${fmt(c)} · 28 gün temel eğitim`,dis:!canPay(c),fn:()=>{if(!pay(c))return;askBasla('bedelli')}},
+    ...(okul?[{t:'Tecil ettir',sub:'Okulun bitene kadar ertelenir',fn:()=>{a.st='tecil';log('🪖 Askerliğin öğrenim nedeniyle tecil edildi.','dim');afterChange()}}]:[]),
+    {t:'Gitme',sub:'Yoklama kaçağı olursun; yakalanırsan para cezası ve sevk',fn:()=>{a.st='kacak';a.kq=QS();log('🪖 Celbe uymadın. Artık yoklama kaçağısın.','bad');afterChange()}}]})}
+function askSevk(baslik,metin){const c=ABEDEL();queue({nofb:true,title:baslik,text:metin+' Seni askerlik şubesine sevk ettiler. Kaçacak yer yok.',choices:[
+    ...(askUni()?[{t:'Yedek subay olarak git',sub:'12 ay',fn:()=>askBasla('subay')}]:[]),{t:askUni()?'Er olarak git':'Askere git',sub:'6 ay',fn:()=>askBasla('er')},
+    {t:'Bedelli askerlik',sub:`${fmt(c)} · 28 gün`,dis:!canPay(c),fn:()=>{if(!pay(c))return;askBasla('bedelli')}}]})}
+function askYakala(yer){const f=askCeza(),o=Math.min(Math.max(0,S.money),f);S.money-=o;log(`🚓 ${yer} yoklama kaçağı olduğun ortaya çıktı. ${fmt(f)} idari para cezası kesildi${o<f?` (${fmt(o)} ödenebildi)`:''}.`,'bad');askSevk('🚓 Yakalandın',`${yer[0].toLocaleUpperCase('tr-TR')+yer.slice(1)} kimliğin sorgulandı.`)}
+/* hizmet sırasındaki durumlar: tablo satırları {p, t, c, h sağlık, m mutluluk, r saygı, p_ performans (pf), uz: hizmet uzar} */
+const AOLAY=[
+ {t:'Nöbet',k:a=>a.tur==='er',q:'Gece nöbetindesin. Yanındaki er ayakta uyuyakaldı. Uzaktan devriyenin el feneri yaklaşıyor.',ch:[
+  {t:'Dürt, uyandır',o:[{p:.7,pf:4,m:2,t:'Son anda uyandırdın. Devriye bir şey fark etmedi; arkadaşın sana bir paket sigara borçlu.'},{p:.3,pf:-3,c:'bad',t:'Uyandırırken ses çıktı; devriye ikinizi de yazdı. Hafta sonu iznin kesildi.'}]},
+  {t:'Görmezden gel',o:[{p:.5,c:'dim',t:'Devriye başka yöne döndü. Bu gece kimse bir şey görmedi.'},{p:.5,pf:-6,uz:1,c:'bad',t:'Devriye uyuyanı yakaladı; "sen neden haber vermedin" diye sana da ceza kesildi. Oda hapsinde geçen günler hizmetten sayılmadı.'}]},
+  {t:'Devriyeye kendin bildir',o:[{p:.45,pf:6,t:'Komutan "kurala uyan asker" dedi, takdir aldın.'},{p:.55,m:-6,c:'bad',t:'Koğuşta sana "ispiyoncu" dediler. Kalan günlerin yalnız geçti.'}]}]},
+ {t:'Komutanın özel işi',k:a=>a.tur==='er',q:'Bölük astsubayı arabasının yıkanmasını, evine erzak taşınmasını istiyor. Bunlar askerin işi değil ama itiraz eden yok.',ch:[
+  {t:'Sesini çıkarma, yap',o:[{p:.6,pf:4,t:'Astsubay hoşnut kaldı; nöbet listesinde adın hep gündüze yazıldı.'},{p:.4,m:-4,c:'dim',t:'İş bitmedi; her hafta yeni bir "rica" geldi.'}]},
+  {t:'Kibarca reddet',o:[{p:.5,r:2,c:'dim',t:'Astsubay bir şey demedi ama bakışları değişti.'},{p:.5,pf:-5,c:'bad',t:'Ertesi hafta en soğuk nöbetler senindi.'}]},
+  {t:'Bölük komutanına anlat',o:[{p:.4,pf:5,r:3,t:'Bölük komutanı astsubayı uyardı; koğuşta adın "dik duran" diye anıldı.'},{p:.6,pf:-6,c:'bad',t:'Konu kapatıldı. Astsubay seni sevmedi; izinlerin hep son sıraya kaldı.'}]}]},
+ {t:'Koğuşta kavga',k:a=>a.tur!=='bedelli',q:'Koğuşta iki asker birbirine girdi; biri senin hemşehrin. Herkes sana bakıyor.',ch:[
+  {t:'Araya gir, ayır',o:[{p:.65,pf:4,r:2,t:'İkisini ayırdın, olay büyümeden kapandı.'},{p:.35,h:-6,c:'bad',t:'Ayırırken dirseği yüzüne yedin. Revirde iki dikiş.'}]},
+  {t:'Hemşehrini koru',o:[{p:.4,r:3,m:3,t:'Hemşehrin seni unutmayacak; koğuşta artık arkan sağlam.'},{p:.6,pf:-8,uz:1,c:'bad',t:'Kavgaya karıştın sayıldın; disiplin kuruluna çıktın. Oda hapsi hizmetten sayılmadı.'}]},
+  {t:'Nöbetçi astsubayı çağır',o:[{p:.7,pf:3,t:'Astsubay geldi, olay tutanakla kapandı.'},{p:.3,m:-3,c:'dim',t:'Astsubay gelene kadar iş işten geçmişti.'}]}]},
+ {t:'Haber',k:a=>a.tur!=='bedelli',q:()=>S.partner?`${S.partner.name||'Sevdiğin'} iki haftadır telefonlarını açmıyor. Telefon kulübesinde sıra uzun, kartının kontörü az.`:'Annen hastaneye kaldırılmış. Haber kuzeninden geldi; ayrıntı yok.',ch:[
+  {t:'Komutandan mazeret izni iste',o:[{p:.55,m:8,t:'Üç gün mazeret izni çıktı. Eve gidip içini rahatlattın.'},{p:.45,m:-6,c:'dim',t:'İzin çıkmadı: "Tatbikat var." Geceleri uyuyamadın.'}]},
+  {t:'Sabret, sıranı bekle',o:[{p:.6,m:2,c:'dim',t:'Sonunda telefon açıldı; endişelenecek bir şey yokmuş.'},{p:.4,m:-8,c:'bad',t:'Haftalarca haber alamadın. Koğuşta sessizleştin.'}]},
+  {t:'Gizlice telefon bul',o:[{p:.5,m:6,t:'Bir arkadaşın kaçak telefonunu verdi; sesini duydun, içine su serpildi.'},{p:.5,pf:-8,uz:1,c:'bad',t:'Telefonla yakalandın. Disiplin cezası aldın; o günler hizmetten sayılmadı.'}]}]},
+ {t:'Atış talimi',k:a=>a.tur!=='bedelli',q:'Atış poligonundasın. Ölçme değerlendirmede birliğin puanı yazılacak, komutanlar izliyor.',ch:[
+  {t:'Nefesini tut, sakin nişan al',o:[{p:.6,pf:7,r:2,t:'Hedef tahtasında hepsi merkeze yakın. Takdir belgesi aldın.'},{p:.4,pf:1,c:'dim',t:'Ortalama bir atış. Kimse bir şey demedi.'}]},
+  {t:'Hızlı bitir',o:[{p:.35,pf:4,t:'Hem hızlı hem isabetli; komutan kronometreye baktı, gülümsedi.'},{p:.65,pf:-4,c:'bad',t:'Mermilerin yarısı tahtaya bile değmedi. Ek talime kaldın.'}]}]},
+ {t:'Tatbikat',k:a=>a.tur!=='bedelli',q:a=>`Dağda gece tatbikatı. ${a.tur==='subay'?'Takımın':'Mangan'} yönünü kaybetti; telsiz cızırdıyor, sis iniyor.`,ch:[
+  {t:'Pusulaya ve haritaya güven',o:[{p:.65,pf:7,t:'Sabaha karşı toplanma noktasına ilk sizin birlik vardı.'},{p:.35,h:-4,pf:-2,c:'bad',t:'Bir yamaçta yanlış dereye indiniz; sabah buldular. Ayakların su kabarcığı içinde.'}]},
+  {t:'Olduğun yerde bekle, telsizle yer bildir',o:[{p:.6,pf:2,c:'dim',t:'Arama ekibi sizi buldu; "doğru karar" dendi ama alkış da yoktu.'},{p:.4,h:-5,c:'bad',t:'Telsiz çekmedi; soğukta sabahladınız.'}]},
+  {t:'Kestirmeden in',o:[{p:.4,pf:8,r:2,t:'Kestirme tuttu; herkesten önce vardınız.'},{p:.6,h:-9,pf:-4,c:'bad',t:'Kayalıkta biri burkuldu; onu sırtında taşıdın. Revirde iki gün yattın.'}]}]},
+ {t:'Usta lazım',k:a=>a.tur==='er',q:'Bölük komutanı içtimada sordu: "Aranızda fırıncı, berber, elektrikçi olan var mı?"',ch:[
+  {t:'Parmak kaldır',o:[{p:.6,m:5,pf:3,t:'Seni kantine verdiler. Nöbet yok, sıcak bir köşe var.'},{p:.4,pf:-3,c:'dim',t:'Elinden geleni anlattın ama bildiğin iş çıkmadı; yeniden piyadeye döndün.'}]},
+  {t:'Sus, kalabalıkta kaybol',o:[{p:.7,c:'dim',t:'Kimse seni fark etmedi.'},{p:.3,pf:-2,c:'dim',t:'Komutan tam sana baktı: "Sen, temizlik timine."'}]}]},
+ {t:'Firari er',k:a=>a.tur==='subay',q:'Takımından bir er izinden dönmedi. Ailesi telefonda ağlıyor: "Oğlumuz korkuyor, bir hafta daha verin."',ch:[
+  {t:'Aileyi ara, ikna et',o:[{p:.6,pf:6,r:2,t:'Erin babasıyla konuştun; çocuk iki gün sonra kendisi geldi. Ceza hafif kaldı.'},{p:.4,pf:-4,c:'bad',t:'Çocuk gelmedi. Bildirmeyi geciktirdiğin için sen de ifade verdin.'}]},
+  {t:'Hemen tutanak tut',o:[{p:.7,pf:3,c:'dim',t:'Usulüne uygun davrandın; dosya askeri savcılığa gitti.'},{p:.3,m:-5,c:'dim',t:'Kurala uydun ama gece aklından çıkmadı.'}]},
+  {t:'Birkaç gün idare et, yazma',o:[{p:.35,pf:4,t:'Er sessizce döndü; kimse bilmedi.'},{p:.65,pf:-10,uz:1,c:'bad',t:'Bölük komutanı durumu öğrendi. Hakkında disiplin soruşturması açıldı.'}]}]},
+ {t:'Depo sayımı',k:a=>a.tur==='subay',q:'Zimmetindeki depo sayımında iki telsiz ve bir dürbün eksik çıktı. Komisyon yarın geliyor.',ch:[
+  {t:'Durumu raporla',o:[{p:.65,pf:3,t:'Soruşturmada eksiklerin önceki dönemden kaldığı anlaşıldı; adın temize çıktı.'},{p:.35,pf:-5,c:'bad',f:()=>{const c=M(60000);S.money=Math.max(0,S.money-c)},t:'Zimmet senin üstünde göründü; eksikleri maaşından kestiler.'}]},
+  {t:'Cebinden alıp yerine koy',o:[{p:.7,c:'dim',f:()=>{S.money=Math.max(0,S.money-M(45000))},t:'Çarşıdan aynılarını bulup yerine koydun. Komisyon bir şey fark etmedi; cebin hafifledi.'},{p:.3,pf:-6,c:'bad',f:()=>{S.money=Math.max(0,S.money-M(45000))},t:'Aldıkların seri numaralarıyla tutmadı; durum daha da karıştı.'}]}]},
+ {t:'Yanlış emir',k:a=>a.tur==='subay',q:'Tabur komutanı tatbikat için bir emir verdi; uygulanırsa takımın tehlikeli bir yamaçtan geçecek.',ch:[
+  {t:'Saygıyla itiraz et',o:[{p:.55,pf:6,r:3,t:'Komutan haritaya bir daha baktı, güzergâhı değiştirdi. "İyi gördün" dedi.'},{p:.45,pf:-5,c:'bad',t:'"Emir tartışılmaz" diye azar işittin; siciline not düşüldü.'}]},
+  {t:'Emri uygula, takımı dikkatli geçir',o:[{p:.6,pf:3,t:'Yavaş ama sorunsuz geçtiniz.'},{p:.4,h:-6,c:'bad',t:'Bir er kaydı; onu tutarken sen de yuvarlandın. Revirlik oldunuz.'}]}]},
+ {t:'Afet bölgesi',k:a=>a.tur!=='bedelli',q:'Komşu ilde büyük bir sel oldu. Birlikten gönüllü bir ekip gönderilecek.',ch:[
+  {t:'Gönüllü yaz',o:[{p:.7,pf:7,r:4,m:3,t:'Üç gün çamurun içinde çalıştın; bir yaşlı kadını damdan indirdiniz. Bunu hiç unutmayacaksın.'},{p:.3,h:-6,pf:3,c:'bad',t:'Çalıştın ama soğuk suyun içinde zatürre olup döndün.'}]},
+  {t:'Sıranı bekle',o:[{p:1,c:'dim',t:'Ekip senden önce doldu. Haberleri koğuşta izledin.'}]}]}];
+const AKOL=[
+ {t:'Tayin',q:K=>`Tayin listesi açıklandı: ${pick(ABIR)}. Ailenden uzak, zorlu bir yer.`,ch:[{t:'Selam ver, git',o:[{p:.7,pf:6,m:-4,f:()=>{const a=askE();a.kar.birlik=pick(ABIR)},t:'Yeni birliğine vardın. Zor bir yer ama sicilin güçleniyor.'},{p:.3,m:-8,f:()=>{const a=askE();a.kar.birlik=pick(ABIR)},c:'bad',t:'Yeni birliğin beklediğinden de zor çıktı; aylarca evini göremedin.'}]},{t:'Mazeret dilekçesi ver',o:[{p:.45,m:4,t:'Dilekçen kabul edildi, bulunduğun yerde kaldın.'},{p:.55,pf:-6,c:'bad',f:()=>{const a=askE();a.kar.birlik=pick(ABIR)},t:'Dilekçen reddedildi; üstelik "nazlı" diye not düşüldü. Yine de gittin.'}]}]},
+ {t:'Büyük tatbikat',q:K=>`Birliğin büyük bir tatbikatta değerlendirilecek. Sonuç ${askRk(K).g.toLocaleLowerCase('tr-TR')} olarak senin siciline yazılacak.`,ch:[{t:'Haftalarca gece gündüz çalış',o:[{p:.65,pf:9,h:-4,t:'Birliğin "pekiyi" aldı. Kolordu komutanı elini sıktı.'},{p:.35,pf:2,h:-8,c:'bad',t:'Sonuç iyi ama sen yorgunluktan çöktün; revirde serum taktılar.'}]},{t:'Ekibine güven, yetki ver',o:[{p:.55,pf:6,m:3,t:'Astların parladı; "iyi komutan iyi ekip kurar" dendi.'},{p:.45,pf:-6,c:'bad',t:'Bir halkada aksama oldu; sorumluluk sende.'}]}]},
+ {t:'Astının hatası',q:K=>'Astlarından biri bir raporu yanlış doldurdu; hata üst makama kadar çıktı.',ch:[{t:'Sorumluluğu üstlen',o:[{p:.55,pf:2,r:3,t:'Komutanın "arkasında duran amir" dedi. Astların sana bağlandı.'},{p:.45,pf:-6,c:'bad',t:'Hata senin siciline işlendi.'}]},{t:'Disipline sevk et',o:[{p:.7,pf:3,c:'dim',t:'Usulüne uygun davrandın; konu kapandı.'},{p:.3,m:-3,c:'dim',t:'Astların sana mesafeli durmaya başladı.'}]},{t:'Raporu sessizce düzelt',o:[{p:.4,pf:3,t:'Kimse bir şey anlamadı.'},{p:.6,pf:-12,c:'bad',t:'Değişiklik fark edildi; "belgede tahrifat" iddiasıyla soruşturma açıldı.'}]}]},
+ {t:'Yurt dışı görev',q:K=>'Brüksel\'deki müttefik karargâhında iki yıllık bir kadro açıldı; adın geçiyor.',ch:[{t:'Başvur',o:[{p:.5,pf:8,m:4,t:'Seçildin. Yabancı dil, yeni bir hayat; sicilinde parlayan bir satır.'},{p:.5,c:'dim',t:'Başka bir subay seçildi.'}]},{t:'Birliğimde kalırım',o:[{p:1,c:'dim',t:'Teşekkür edip adını çektin.'}]}]},
+ {t:'Afet',q:K=>'Deprem oldu; birliğinin bölgeye intikal etmesi isteniyor. Emir henüz gelmedi.',ch:[{t:'Hazırlığı başlat, emri bekleme',o:[{p:.6,pf:8,r:4,t:'Emir geldiğinde konvoyun yola çıkmıştı. İlk ulaşan birlik sizdiniz.'},{p:.4,pf:-4,c:'bad',t:'Yetkini aştığın söylendi; yine de sahada iyi iş çıkardın.'}]},{t:'Emri bekle',o:[{p:.7,pf:2,c:'dim',t:'Emir gelince yola çıktınız; görev sorunsuz tamamlandı.'},{p:.3,pf:-3,c:'dim',t:'Komşu birlik senden önce davrandı; övgüyü onlar aldı.'}]}]},
+ {t:'Gazeteci',q:K=>'Bir gazeteci birliğindeki bir kaza hakkında seni aradı.',ch:[{t:'Basın birimine yönlendir',o:[{p:.85,pf:2,c:'dim',t:'Kurala uydun; konu basın biriminden açıklandı.'},{p:.15,c:'dim',t:'Gazeteci "yorum yapmadı" diye yazdı.'}]},{t:'Kısa bir açıklama yap',o:[{p:.3,r:3,t:'Açıklaman yerinde bulundu.'},{p:.7,pf:-9,c:'bad',t:'İzinsiz basına konuştuğun için uyarı cezası aldın.'}]}]}];
+function askOlay(a,pool,K){const L=pool.filter(x=>!x.k||x.k(a));if(!L.length)return;const X=pick(L),q=typeof X.q==='function'?X.q(K||a):X.q;
+  queue({nofb:true,title:`🪖 ${X.t}`,text:q,choices:X.ch.map(c=>({t:c.t,fn:()=>{const o=askZar(c.o);askUyg(o);askSon(`🪖 ${X.t}`,o)}}))})}
+function askKarQ(a){const K=a.kar;K.kd++;K.top++;
+  if(!askTemiz())return askIhrac('Hakkındaki suç kaydı ve yeraltı bağlantıları ortaya çıktı.');
+  if(S.age>=60)return askEmekli('Yaş haddi');
+  if(K.tip==='subay'&&K.r===5&&K.kd>=28)return askEmekli('Kadrosuzluk');
+  K.perf=clamp(K.perf+R(-3,2));
+  const L=K.tip==='subay'?ASUB:AUZ,nx=L[K.r+1];
+  if(nx&&K.kd>=nx.kd){if(nx.sura&&S.q!==2){}else if(K.perf>=nx.p&&ch(nx.sura?.4+(K.perf-nx.p)/60:.75)){K.r++;K.kd=0;S.job.n=nx.n;S.job.sal=M(nx.sal);log(`🎖 ${nx.sura?'Yüksek Askerî Şûra kararıyla ':''}${nx.n} rütbesine terfi ettin! Yeni görevin: ${nx.g}.`,'gold');if(nx.sura)news(`Şûra kararları açıklandı: ${S.first} ${S.last} ${nx.n} oldu`,3)}else if(nx.sura)log(`🎖 Şûra'da terfi listesinde adın geçmedi.`,'dim')}
+  if(K.olayQ!==QS()&&ch(.45)){K.olayQ=QS();askOlay(a,AKOL,K)}}
+function askQ(){if(!S||!S.alive)return;const a=askE();
+  if(a.emk&&!askKar()){S.money+=a.emk;if(S.q===0)log(`🎖 Emekli maaşın yatıyor: yılda ${fmt(a.emk*4)}.`,'dim')}
+  if(a.kar&&!askKar())a.kar=null;
+  if(askKar()){if(!S.jail)askKarQ(a);return}
+  if(S.jail)return;
+  if(a.st==='hizmet'){if(a.tur!=='bedelli'){S.money+=Math.round(M(a.tur==='subay'?900000:42000)/4)}
+    if(QS()>=a.bit)return askBitir();
+    if(a.tur!=='bedelli'&&a.olayQ!==QS()){a.olayQ=QS();askOlay(a,AOLAY)}return}
+  if(S.gender==='k')return;
+  if(a.st==='kacak'){const y=Math.floor((QS()-(a.kq||QS()))/4),p=clamp(.05+(S.heat||0)/300+(S.job?.04:0)+y*.01,.03,.35);if(ch(p))return askYakala(pick(['bir kimlik kontrolünde','trafik çevirmesinde','bir hastane kaydında']));if(S.q===0)log('🪖 Hâlâ yoklama kaçağısın. Her kimlik kontrolü tehlike.','dim');return}
+  if(a.st==='tecil'&&(!S.edu||S.age>=29)){a.st='yok';a.tecilBitti=1}
+  if(a.st==='yok'&&askYuk()&&!S.abroad&&a.cQ!==QS()){a.cQ=QS();askCelp(a.tecilBitti?'tecil':'celp');a.tecilBitti=0}}
+const ACTASK=a=>{const A=askE(),i=a.indexOf(':'),op=i<0?a:a.slice(0,i),back=()=>setTimeout(()=>{if(!Q.length)openSheet('meslek')},60);
+  if(op==='celp'){closeSheet();return askCelp(A.st==='tecil'?'tecilsiz':'kendi')}
+  if(op==='teslim'){if(A.st!=='kacak')return;closeSheet();const f=Math.round(askCeza()/2),o=Math.min(Math.max(0,S.money),f);S.money-=o;log(`🪖 Askerlik şubesine kendin teslim oldun. Kendiliğinden geldiğin için ceza yarıya indi: ${fmt(f)}.`,'dim');return askSevk('🪖 Askerlik şubesi','Yoklama kaçaklığın kapatıldı.')}
+  if(op==='izin'){if(!askerde()||A.izin)return;A.izin=1;closeSheet();const o=askUyg(askZar([{p:.55,m:10,t:'Bölük komutanı izin kâğıdını imzaladı. On gün evdeydin; annenin yemekleri, kendi yatağın.'},{p:.3,m:-3,c:'dim',t:'İzin talebin "şimdilik" reddedildi.'},{p:.15,m:6,uz:1,c:'bad',t:'İzne çıktın ama dönüşte otobüsü kaçırıp bir gün geç kaldın. Disiplin cezası aldın; o günler hizmetten sayılmadı.'}]));return sySon('🪖 İzin',o,back)}
+  if(op==='gorev'){if(!askerde()||A.gq===QS())return;A.gq=QS();closeSheet();const o=askUyg(askZar([{p:.55,pf:6,t:'Gönüllü olduğun görevi iyi götürdün; komutanın adını öğrendi.'},{p:.3,c:'dim',t:'Görev beklenenden sıkıcıydı; kimse fark etmedi.'},{p:.15,h:-6,c:'bad',t:'Yük taşırken belini incittin; revirde bir hafta yattın.'}]));return sySon('🪖 Gönüllü görev',o,back)}
+  if(op==='dayi'){if(!askerde()||!plEdit())return;closeSheet();log('👑 Dayı araya girdi; evrakların bir günde tamamlandı.','gold');return askBitir()}
+  if(op==='kariyer'){const tip=i<0?'':a.slice(i+1);if(askKar()||!askTemiz())return;if(tip==='subay'&&!(askUni()&&S.age<=30))return;if(tip==='uzman'&&!(S.gender!=='k'&&S.age<=27&&S.asker))return;closeSheet();
+    return queue({nofb:true,back:'meslek',title:tip==='subay'?'🎖 Sözleşmeli subaylık':'🎖 Sözleşmeli erlik',text:tip==='subay'?'Üniversite mezunlarından sözleşmeli subay alımı var. Sınav, mülakat ve güvenlik soruşturmasından geçersen Teğmen olarak başlarsın.':'Sözleşmeli er alımı var. Sağlık raporu ve mülakattan geçersen göreve başlarsın.',choices:[{t:'Başvur',fn:()=>{if(ch(tip==='subay'?.7:.85))askKariyer(tip,0);else{log('🎖 Mülakatta elendin. Bir sonraki alımda yeniden deneyebilirsin.','dim');A.kbas=QS();afterChange()}}},{t:'Vazgeç',fn:()=>{}}]})}
+  if(!askKar())return;const K=A.kar;
+  if(op==='calis'){if(K.akq===QS())return;K.akq=QS();closeSheet();const o=askZar([{p:.6,pf:6,t:'Birliğinle yakından ilgilendin; eğitim raporların göz doldurdu.'},{p:.25,pf:1,h:-3,c:'dim',t:'Fazla mesai yaptın ama fark edilmedi.'},{p:.15,pf:-3,m:-5,c:'bad',t:'Astlarını fazla sıktın; şikâyet dilekçesi üst makama ulaştı.'}]);askUyg(o);return sySon('🎖 Görev',o,back)}
+  if(op==='tayin'){if(K.tq>QS())return;K.tq=QS()+4;closeSheet();const o=askZar([{p:.5,m:6,f:()=>{K.birlik=pick(AKOLAY)},t:'Tayin isteğin kabul edildi; büyük şehirde bir karargâha geçtin.'},{p:.35,c:'dim',t:'Tayin isteğin bu dönem karşılanmadı.'},{p:.15,pf:-4,c:'bad',t:'"Zor yerden kaçıyor" diye not düşüldü.'}]);askUyg(o);return sySon('🎖 Tayin isteği',o,back)}};
+ACT.ask=ACTASK;
+function askH(){const a=askE();let h='';
+  if(askKar()){const K=a.kar,rk=askRk(K),L=K.tip==='subay'?ASUB:AUZ,nx=L[K.r+1];
+    h+=`<div class="sec">🎖 Silahlı kuvvetler</div><div class="card" style="padding:12px;margin-bottom:8px"><b style="font-size:16px">${rk.n}</b><div class="note" style="margin:2px 0 0">${rk.g} · ${K.birlik}<br>Hizmet ${fmtJ(K.top/4)} · Bu rütbede ${fmtJ(K.kd/4)}${nx?`<br>Sıradaki rütbe: <b>${nx.n}</b> · ${Math.max(0,nx.kd-K.kd)} çeyrek kıdem ve %${nx.p} performans${nx.sura?' · Şûra kararıyla (yaz)':''}`:'<br>En yüksek rütbedesin.'}${K.top>=80?'<br>Emekliliğe hak kazandın.':''}</div>${okBar('Performans',`%${Math.round(K.perf)}`,'var(--gold)')}</div>`;
+    h+=row('data-x="ask:calis"','💪','Birliğinle yakından ilgilen','Sonucu belli olmaz',K.akq===QS()?'Bitti':'',K.akq===QS()||!!S.jail);
+    h+=row('data-x="ask:tayin"','🧳','Tayin iste','Büyük şehirde bir kadro',K.tq>QS()?'Bekle':'',K.tq>QS()||!!S.jail);return h}
+  if(a.emk)h+=`<div class="sec">🎖 Emekli</div><p class="note">Emekli ${a.emkR||'asker'}. Emekli maaşın yılda ${fmt(a.emk*4)}.</p>`;
+  if(S.gender==='k'){if(askUni()&&S.age<=30&&askTemiz()&&!a.emk)h+='<div class="sec">🎖 Askerî kariyer</div>'+row('data-x="ask:kariyer:subay"','🎖','Sözleşmeli subay olarak başvur','Teğmen olarak başlarsın','›',(a.kbas||-9)>=QS()-1);return h}
+  if(a.st==='hizmet'){const kal=Math.max(0,a.bit-QS());
+    h+=`<div class="sec">🪖 Askerdesin</div><div class="card" style="padding:12px;margin-bottom:8px"><b style="font-size:16px">${a.tur==='bedelli'?'Bedelli askerlik':a.tur==='subay'?'Yedek subay · Teğmen':'Er'}</b><div class="note" style="margin:2px 0 0">${a.birlik}<br><b>Şafak ${kal*91}</b> · ${kal} çeyrek kaldı${a.tur!=='bedelli'?` · ${a.tur==='subay'?'Maaş':'Harçlık'} yılda ${fmtS(M(a.tur==='subay'?900000:42000))}`:''}</div>${a.tur!=='bedelli'?okBar('Komutanların gözünde',`%${Math.round(a.perf)}`,'var(--gold)'):''}</div>`;
+    if(a.tur!=='bedelli'){h+=row('data-x="ask:izin"','🏠','İzin iste','Hizmette bir kez',a.izin?'Kullanıldı':'',!!a.izin);h+=row('data-x="ask:gorev"','💪','Gönüllü görev iste','Sonucu belli olmaz',a.gq===QS()?'Bitti':'',a.gq===QS())}
+    if(plEdit())h+=row('data-x="ask:dayi"','👑','Dayı: şafak doğsun','Hizmeti hemen bitir','⚡',false);return h}
+  if(a.st==='kacak')return h+`<div class="sec">🪖 Askerlik</div><div class="card" style="padding:12px;margin-bottom:8px;border:1px solid var(--blood)"><b style="color:var(--blood)">Yoklama kaçağısın</b><div class="note" style="margin:2px 0 0">Kayıtlı bir işe giremez, yurt dışına çıkamaz, siyasete giremezsin. Her kimlik kontrolünde yakalanabilirsin; yakalanırsan para cezası ödersin ve sevk edilirsin. Şu an ceza ${fmt(askCeza())}.</div></div>`+row('data-x="ask:teslim"','🏛','Şubeye kendin teslim ol','Ceza yarıya iner',fmtS(Math.round(askCeza()/2)),false);
+  if(a.st==='tecil')return h+'<div class="sec">🪖 Askerlik</div><p class="note">Askerliğin öğrenim nedeniyle tecilli. Okulun bitince ya da 29 yaşında celp gelir.</p>'+row('data-x="ask:celp"','🪖','Tecili bozdur, şimdi git','Er, yedek subay ya da bedelli','›',false);
+  if(a.st==='bitti'||S.asker){h+=`<div class="sec">🪖 Askerlik</div><p class="note">Askerliğini yaptın${a.btur?` (${a.btur==='bedelli'?'bedelli':a.btur==='subay'?'yedek subay':'er'}${a.biy?', '+a.biy:''})`:''}.</p>`;
+    if(!a.emk&&askTemiz()){if(askUni()&&S.age<=30)h+=row('data-x="ask:kariyer:subay"','🎖','Sözleşmeli subay olarak başvur','Teğmen olarak başlarsın','›',(a.kbas||-9)>=QS()-1);else if(S.age<=27)h+=row('data-x="ask:kariyer:uzman"','🎖','Sözleşmeli er olarak başvur','Uzman çavuşluğa, astsubaylığa yol açık','›',(a.kbas||-9)>=QS()-1)}return h}
+  if(askYuk())return h+'<div class="sec">🪖 Askerlik</div>'+row('data-x="ask:celp"','🪖','Askerlik şubesine git','Er, yedek subay, bedelli ya da tecil','›',false);
+  return h}
+/* yaratıcı mod */
+ACT.gmask=x=>{const a=askE();closeSheet();const back=()=>setTimeout(()=>openSheet('gm'),60);
+  if(x==='rutbe'||x==='uzrutbe'){const L=x==='rutbe'?ASUB:AUZ;return queue({nofb:true,back:'gm',title:'🎖 Rütbe seç',text:'Hangi rütbeden başlasın?',choices:[...L.map((r,i)=>({t:r.n,sub:r.g,fn:()=>{if(askKar()&&a.kar.tip===(x==='rutbe'?'subay':'uzman')){a.kar.r=i;a.kar.kd=0;S.job.n=r.n;S.job.sal=M(r.sal);log(`🛠 Rütbe: ${r.n}.`,'dim');afterChange()}else askKariyer(x==='rutbe'?'subay':'uzman',i);back()}})),{t:'Vazgeç',fn:back}]})}
+  return queue({nofb:true,back:'gm',title:'🪖 Askerlik',text:`Şu an: <b>${askDurum()}</b>.`,choices:[
+    {t:'Askerliğini yapmış say',fn:()=>{if(askerde()){a.st='bitti'}a.st='bitti';a.btur=a.btur||'er';S.asker=1;afterChange();back()}},
+    {t:'Yapmamış say',fn:()=>{if(askKar()){a.kar=null;S.job=null}a.st='yok';S.asker=0;afterChange();back()}},
+    {t:'Yoklama kaçağı yap',fn:()=>{a.st='kacak';a.kq=QS();S.asker=0;afterChange();back()}},
+    {t:'Hizmete başlat: er',fn:()=>{S.asker=0;askBasla('er');back()}},
+    {t:'Hizmete başlat: yedek subay',fn:()=>{S.asker=0;askBasla('subay');back()}},
+    ...(askerde()?[{t:'Hizmeti hemen bitir',fn:()=>{askBitir();back()}}]:[]),
+    {t:'Subay kariyeri: rütbe seç',fn:()=>setTimeout(()=>ACT.gmask('rutbe'),60)},
+    {t:'Uzman kariyeri: rütbe seç',fn:()=>setTimeout(()=>ACT.gmask('uzrutbe'),60)},
+    {t:'Vazgeç',fn:back}]})};
+{const _q=ACT.quit;ACT.quit=()=>{if(askKar())return askIstifa();return _q()}}
+
 /* ============ Hizmet sektörü ve iş ilanları ============ */
 const SVC=[
   ['garson','🍽','Restoran',['Garson','Şef garson','Restoran müdürü'],108e3,16,false],
@@ -2196,7 +2363,7 @@ const SVC=[
 const SV=id=>SVC.find(x=>x[0]===id);
 const svcCap=J=>{const v=SV(J.id);return v?Math.round(svcSal(v,J.lv)*1.5/1e3)*1e3:Infinity};
 const svcSal=(v,lv)=>Math.round(v[4]*[1,1.5,2.3][lv]*(S.cpi||1)/1e3)*1e3;
-function svcHire(id){if(fkPro()){toast('Profesyonel futbolcusun; sözleşmen başka işte çalışmana izin vermiyor');return}const v=SV(id);if(!v)return;if(S.family||S.org){toast('Bir ailenin adamıyken normal bir işe giremezsin.');return}if(S.job){toast('Önce şu anki işinden istifa et.');return}if(S.age<v[5]||S.jail)return;if(v[6]&&!S.school){toast('Bu iş için lise diploması istiyorlar.');return}
+function svcHire(id){if(askerde()){toast('Askerdeyken işe giremezsin.');return}if(askKacak()){toast('Yoklama kaçağısın; işe giriş kaydın yapılamıyor. Önce askerlik şubesine git.');return}if(fkPro()){toast('Profesyonel futbolcusun; sözleşmen başka işte çalışmana izin vermiyor');return}const v=SV(id);if(!v)return;if(S.family||S.org){toast('Bir ailenin adamıyken normal bir işe giremezsin.');return}if(S.job){toast('Önce şu anki işinden istifa et.');return}if(S.age<v[5]||S.jail)return;if(v[6]&&!S.school){toast('Bu iş için lise diploması istiyorlar.');return}
   if(!useAct('basvuru','İş başvurusu'))return;closeSheet();
   const p=Math.min(.95,.55+(S.school?.12:0)+karizma()*.004-(S.heat>=60?.25:0)-(S.snitch?.1:0));
   queue({back:'meslek',title:`${v[1]} ${v[2]} · İş görüşmesi`,text:`${v[3][0]} pozisyonu için görüşmeye girdin. Yıllık maaş ${fmt(svcSal(v,0))}, her çeyrek ${fmt(Math.round(svcSal(v,0)/4))} eline geçer.`,choices:[
@@ -2212,7 +2379,7 @@ ACT.svcask=()=>{const J=S.job;if(!J||!J.svc)return;if(!useAct('zam','Zam iste'))
 function svcQuarter(){const J=S.job;if(!J||!J.svc||S.jail)return;{const cap=svcCap(J);if(J.sal>cap){J.sal=cap;log(`İşyerin maaşları yeniden düzenledi. ${J.n} pozisyonunun tavanı yıllık ${fmt(cap)}.`,'dim')}}J.perf=Math.max(0,Math.min(100,J.perf+R(-6,3)+(S.heat>=70?-4:0)));
   if(J.perf<15&&ch(.5)){log(`${J.n} işinden kovuldun. Patron performansından memnun değildi.`,'bad');S.job=null;return}
   if(ch(.04)){const e=pick(['Bir müşteri bahşiş olarak '+fmt(Math.round(5e3*(S.cpi||1)))+' bıraktı.','Patron bayram ikramiyesi dağıttı.']);S.money+=Math.round(5e3*(S.cpi||1));log(e,'good')}}
-EXTRA.meslek=()=>{let h='';const J=S.job;h+=uwMeslekH();
+EXTRA.meslek=()=>{let h='';const J=S.job;h+=uwMeslekH();h+=askH();
   if(J){h+=`<div class="sum"><div><span>İşin</span><b>${J.n}</b></div>${J.svc?`<div><span>İşyeri</span><b>${SV(J.id)[2]}</b></div>`:''}<div><span>Yıllık maaş</span><b>${fmt(Math.round(J.sal*(1+Math.min(.5,(J.q||0)*.01))))}</b></div><div><span>Çeyreklik maaş</span><b style="color:var(--good)">${fmt(Math.round(J.sal*.25*(1+Math.min(.5,(J.q||0)*.01))))}</b></div><div><span>Kıdem</span><b>${fmtJ((J.q||0)/4)}</b></div>${J.svc?`<div><span>Performans</span><b style="color:${J.perf<30?'var(--bad)':'var(--gold)'}">%${J.perf}</b></div>`:''}</div>`;
     if(J.svc){h+=row('data-x="svcwork:"','💪','Daha çok çalış','Performans artar · Mutluluk biraz düşer',actDone('calis')?'Bitti':'',actDone('calis')||!!S.jail);
       h+=row('data-x="svcask:"','📈',J.lv>=2?'Zam iste':'Terfi iste',J.lv>=2?'En üst kademedesin':`Sıradaki: ${SV(J.id)[3][J.lv+1]} · %70 performans ve 1 yıl kıdem gerekir`,actDone('zam')?'Bitti':'',actDone('zam')||!!S.jail)}
@@ -2896,7 +3063,7 @@ function abQ(){if(!abOn())return;const a=abE(),d=abD();a.q++;
     if(t==='dedikodu')return queue({title:'🗣 Dedikodu',text:`Memleketten bir dost aradı: "${S.partner}'i bir restoranda biriyle görmüşler. Belki bir şey yoktur ama..."`,choices:[{t:`${S.partner}'i ara, konuş`,fn:()=>{if(ch(.6)){S.prel=clamp(S.prel+8);log(`${S.partner} ile uzun uzun konuştunuz. Kuzeniymiş.`,'good')}else{S.prel=clamp(S.prel-10);log(`${S.partner}: "Bana güvenmiyorsan ne işim var?" Telefonu kapattı.`,'bad')}}},{t:'Adamlarına takip ettir',sub:'Öğrenirse çok kızar',fn:()=>{if(ch(.35)){S.prel=clamp(S.prel-18);log(`${S.partner} takip edildiğini anladı. Küplere bindi.`,'bad')}else log('Adamların baktı: bir şey yok.','dim')}},{t:'Boş ver',fn:()=>{add('happy',-4)}}]});
     if(t==='cocuk'){const k=pick(S.kids.filter(x=>x.age>=6));return queue({title:`🎓 ${k.name}`,text:`${k.name}'in ${k.age>=22?'düğünü':k.age>=17?'mezuniyeti':'okul gösterisi'} var. "${S.gender==='k'?'Annem':'Babam'} gelecek mi?" diye soruyormuş.`,choices:[{...fly(`${k.name}'in en önemli gününde yanındaydın.`,0),fn:()=>{if(!abTrip())return;k.rel=clamp(k.rel+20);add('happy',8);log(`${k.name}'in en önemli gününde yanındaydın.`,'good')}},{t:'Görüntülü ara, hediye gönder',sub:fmtS(M(1e5)),dis:!canPay(M(1e5)),fn:()=>{pay(M(1e5));k.rel=clamp(k.rel+4);log(`${k.name}'e hediye gönderdin, ekrandan izledin.`,'dim')}},{t:'Gidemem',fn:()=>{k.rel=clamp(k.rel-15);add('happy',-6);log(`${k.name} seni bekledi, gelmedin.`,'bad')}}]})}}}
 const abFly=()=>S.premium?0:Math.round(abD().trip*2*S.cpi);
-function abTrip(){if(!S.premium){if(!pay(abFly()))return false;if(S.heat>=50&&ch(.12+(S.heat-50)/250)){log('Havalimanında pasaport kontrolünde yakalandın!','bad');S.abroad=null;S.city='istanbul';abSell();arrest('Havalimanında yakalandı',[2,5]);return false}}return true}
+function abTrip(){if(askerde()){toast('Askerdesin.');return false}if(askKacak()&&ch(.5)){askYakala('havalimanı pasaport kontrolünde');return false}if(!S.premium){if(!pay(abFly()))return false;if(S.heat>=50&&ch(.12+(S.heat-50)/250)){log('Havalimanında pasaport kontrolünde yakalandın!','bad');S.abroad=null;S.city='istanbul';abSell();arrest('Havalimanında yakalandı',[2,5]);return false}}return true}
 function abBring(){const a=abE();if(!pay(abPr(1.5e6)))return;if(ch(clamp(.45+prel()/180,.2,.95))){a.with=true;S.prel=clamp(S.prel+15);log(`${S.partner}${(S.kids||[]).length?' ve çocuklar':''} ${abD().n}'e yanına geldi.`,'gold')}else{log(`${S.partner}: "Benim hayatım burada, gelemem." Bilet parası yandı.`,'bad')}}
 function abSell(){const a=S.ab;if(!a)return;let m=0;if(a.home&&a.home.own)m+=Math.round(a.home.paid*.8);if(a.car&&a.car.own)m+=Math.round(a.car.paid*.7);if(m){S.money+=m;log(`Yurt dışındaki ev ve arabanı elden çıkardın: ${fmt(m)}.`,'dim')}S.ab=null}
 function abRows(){const a=abE(),d=abD();let h='<div class="sec">🏠 Buradaki hayatın</div><p class="note">Türkiye\'deki evin ve araban burada işe yaramaz. Ev tutmazsan otelde kalırsın, araba almazsan karizman düşer.</p>';
@@ -3245,7 +3412,7 @@ PLAT.forEach(P=>{EXTRA['sm_'+P.k]=()=>smPage(P.k)});
 
 /* ============ Ek olaylar ============ */
 function EV(w,c,f){EVENTS.push({w,c,e:f})}
-const okE=()=>!S.jail&&!S.abroad;
+const okE=()=>!S.jail&&!S.abroad&&!askerde();
 EV(2,()=>okE()&&S.age>=18,()=>({title:'Düğün baskını',text:'Kuzeninin düğününde rakip bir grup salona daldı. Herkes sana bakıyor.',prem:{t:'Dayın kalksın',sub:'Tek bakışla salon boşalır',fn:()=>{gainResp(6);log('Dayın ayağa kalktı, davetsizler sessizce çıktı.','gold')}},choices:[
   {t:'Ayağa kalk, hesap sor',sub:'Saygı ++ · Risk',fn:()=>{if(ch(.7)){gainResp(7);add('heat',6);log('Davetsizleri salondan sen çıkardın. Halaylar kaldığı yerden devam etti.','good')}else{hurt(R(8,20),'Düğün kavgası');log('Arbede çıktı, yaralandın.','bad')}}},
   {t:'Ortalığı yatıştır',sub:'Saygı +',fn:()=>{gainResp(2);log('Herkesi sakinleştirdin. Düğün kurtuldu.','dim')}}]}));
@@ -3315,7 +3482,6 @@ EV(1,()=>okE()&&rank()>=2,()=>{const a=R(5,30)*100000;return{title:'Kara para te
 EV(1,()=>okE()&&cashA()<50000&&S.age>=18,()=>({title:'Tefeci',text:'Bir tefeci ₺200.000 borç veriyor, bir yıl sonra ₺400.000 geri isteyecek.',choices:[{t:'Al',fn:()=>{S.money+=M(200000);S.tefeci=(S.tefeci||0)+400000;log('Tefeciden borç aldın.','bad')}},{t:'Alma',fn:()=>log('Tefeciye gitmedin.','dim')}]}));
 EV(1,()=>okE()&&(S.tefeci||0)>0,()=>({title:'Tefeci kapında',text:`Tefeci ${fmt(S.tefeci)} istiyor.`,choices:[{t:'Öde',dis:!canPay(S.tefeci),fn:()=>{pay(S.tefeci);S.tefeci=0;log('Tefeci borcunu kapattın.','good')}},{t:'Kafa tut',sub:'Risk',fn:()=>{if(ch(.5)){S.tefeci=0;gainResp(5);log('Tefeci bir daha kapına gelmedi.','good')}else{hurt(R(10,25),'Tefeci adamları');log('Tefecinin adamları seni hastanelik etti.','bad')}}}]}));
 EV(1,()=>okE()&&S.age>=18,()=>({title:'İftar sofrası',text:'Ramazan geldi. Mahalleye iftar sofrası kurabilirsin.',choices:[{t:'Sofra kur',sub:fmt(M(200000)),dis:!canPay(M(200000)),fn:()=>{pay(M(200000));gainResp(6);S.fame=clamp((S.fame||0)+2);log('Bin kişilik iftar sofrası kurdun.','good');news(`${S.first} ${S.last}'ten bin kişilik iftar`,1)}},{t:'Bu yıl değil',fn:()=>log('İftara misafir oldun.','dim')}]}));
-EV(1,()=>okE()&&S.age>=20&&S.age<=29&&!S.asker,()=>({title:'Askerlik',text:'Askerlik celbin geldi.',choices:[{t:'Git',sub:'Saygı + · Sağlık +',fn:()=>{S.asker=1;gainResp(3);add('health',8);log('Askerliğini yaptın, bir adam oldun döndün.','good')}},{t:'Bedelli',sub:fmt(M(300000)),dis:!canPay(M(300000)),fn:()=>{pay(M(300000));S.asker=1;log('Bedelli askerlik yaptın.','dim')}},{t:'Yoklama kaçağı ol',sub:'Dikkat +10',fn:()=>{add('heat',10);log('Yoklama kaçağısın.','bad')}}]}));
 EV(1,()=>okE()&&S.age>=18,()=>({title:'Deprem',text:'Gece büyük bir deprem oldu. Şehir yaralı.',choices:[{t:'Yardım kampanyası başlat',sub:fmt(M(1000000)),dis:!canPay(M(1000000)),fn:()=>{pay(M(1000000));gainResp(8);S.fame=clamp((S.fame||0)+5);log('Tırlarca yardım gönderdin.','good');news(`${S.first} ${S.last} deprem bölgesine yardım tırları gönderdi`,2)}},{t:'Kendi ailene bak',fn:()=>{add('happy',-5);log('Ailenle güvendesin.','dim')}}]}));
 EV(1,()=>okE(),()=>{log(pick(['Kahvede bir falcı "yakında büyük para göreceksin" dedi.','Bir köpek yavrusu peşine takıldı, ona mama aldın.','Eski bir okul fotoğrafını buldun, gülümsedin.','Boğaz\'da balık tuttun, hiçbir şey çıkmadı.','Bir taksici seni tanıdı, para almadı.','Mahalle bakkalı veresiye defterini sana gösterdi, hepsini kapattın.']),'dim');return null});
 EV(1,()=>okE()&&S.age>=16&&S.age<=40,()=>{const n=pick(NAMES)+' '+pick(SURN);if(S.friends.length<MAXF)S.friends.push({id:'o'+R(0,99999),name:n,job:pick(['polis','avukat','doktor','esnaf']),rel:R(45,65)});log(`Eski okul arkadaşın ${n} ile karşılaştın. Yeniden dost oldunuz.`,'good');return null});
@@ -6735,7 +6901,7 @@ ACT.gmmg=k=>{if(!gmOK())return;closeSheet();const back=()=>setTimeout(()=>{toast
 EXTRA.gm=()=>{if(!gmOK())return['GM','<p class="note">Kapalı.</p>'];let h='';
   if(!GMP.length){h+='<p class="note" style="color:#6cf">🛠 Yaratıcı mod. Burada yaptığın her değişiklik anında kayda işlenir. Yanlış bir değer oyunu bozabilir; emin olmadığın alanlara dokunma.</p>';
     const Q_=[['money','💰'],['black','🖤'],['health','❤️'],['happy','😊'],['respect','🎖'],['heat','🚨'],['fame','⭐'],['age','🎂'],['kb','🕶'],['guz','💎'],['zek','🧠']];
-    h+='<div class="sec">Yol</div>'+row('data-x="gmrutbe:"','🎖','Unvan / rütbe','Dokun: seç (Ayakçı, Tetikçi, Kabadayı…)',rankN(rank()),false)+row('data-x="gmyol:"','⚖️','Yol',`Dokun: değiştir`,S.yol==='kabadayi'?'Kabadayı':S.yol==='mafya'?'Mafya':'Seçilmedi',false)+(S.yol==='kabadayi'?row('data-x="gmhz:"','🕊️','Mahalle Huzuru','',String(S.huzur===undefined?50:S.huzur),false)+row('data-x="gmyz:"','🖤','Yozlaşma','',String(S.yoz||0),false)+row('data-x="gmkt:"','🗺️','Kabadayılık aşaması','Dokun: değiştir',KTN[S.kT||0],false):'');
+    h+='<div class="sec">Yol</div>'+row('data-x="gmrutbe:"','🎖','Unvan / rütbe','Dokun: seç (Ayakçı, Tetikçi, Kabadayı…)',rankN(rank()),false)+row('data-x="gmask:"','🪖','Askerlik','Dokun: durum ve askerî rütbe',askDurum(),false)+row('data-x="gmyol:"','⚖️','Yol',`Dokun: değiştir`,S.yol==='kabadayi'?'Kabadayı':S.yol==='mafya'?'Mafya':'Seçilmedi',false)+(S.yol==='kabadayi'?row('data-x="gmhz:"','🕊️','Mahalle Huzuru','',String(S.huzur===undefined?50:S.huzur),false)+row('data-x="gmyz:"','🖤','Yozlaşma','',String(S.yoz||0),false)+row('data-x="gmkt:"','🗺️','Kabadayılık aşaması','Dokun: değiştir',KTN[S.kT||0],false):'');
     h+='<div class="sec">Hızlı ayar</div>';Q_.forEach(([k,ic])=>h+=row(`data-x="gmq:${k}"`,ic,GML[k]||k,'',gmFmt(S[k]===undefined?0:S[k]),false));
     if(S.bank)h+=row('data-x="gmb:"','🏦','Banka vadesiz','',gmFmt(S.bank.dep),false);
     h+='<div class="sec">Şirket kasaları</div>';[['label','💿','Müzik şirketi'],['co','🏗','İnşaat'],['gal','🏪','Galeri'],['yap','🎬','Yapım'],['club','⚽','Kulüp']].forEach(([k,ic,n])=>{if(S[k])h+=row(`data-x="gmc:${k}"`,ic,n+' kasası',S[k].name||'',gmFmt(S[k].cash||0),false)});
@@ -10121,6 +10287,7 @@ function syEngel(tip){if(!SIYASET_ON)return 'Siyaset bu sürümde kapalı.';
   if(S.age<18)return 'Parti üyeliği 18 yaşında açılır.';
   if(syKirli()&&!S.jail)return 'Yeraltı dünyasıyla bağın var. Suç kaydı, kara para ya da yeraltı unvanı olan kimse partiye alınmaz, aday olamaz.';
   if(S.jail)return 'Cezaevindesin.';
+  if(askKar())return 'Silahlı kuvvetler mensuplarının siyasete girmesi yasak. Önce ordudan ayrılmalısın.';if(askerde())return 'Askerdesin.';if(askKacak())return 'Yoklama kaçağısın; önce askerlik durumunu düzelt.';
   if(tip==='aday'){if(isPol())return 'Kamu görevlisisin. Aday olmak için önce emniyetten istifa etmelisin.';if(S.gender!=='k'&&!S.asker&&S.age>=20)return 'Askerliğini yapmadan aday olamazsın.'}
   return ''}
 function syInit(pid){const o=S.sy||{};S.sy={p:pid,uy:QS(),kad:S.age<=30?'gk_uye':'uye',ana:'uye',org:6,halk:Math.max(8,o.halk||0),lider:35,ag:[],gor:o.gor||null,gec:o.gec||[],aday:null,proj:o.proj||[],evL:[],akt:{q:-1,n:0},bag:0,kong:{}};syAg();syGec(`${SYPf(pid).n} üyesi oldu`)}
@@ -10137,7 +10304,7 @@ const syKad=()=>{const s=S.sy;return SYK[s.kad]||SYK.uye};
 const syUnvan=()=>{const s=S.sy;if(!s||!s.p)return'';const g=s.gor&&SYG[s.gor.t]?SYG[s.gor.t].n:'';const k=syKad().n;return g?`${g} · ${k}`:k};
 function syMaas(){const s=S.sy;if(!s||!s.gor)return 0;return Math.round((SYG[s.gor.t].m||0)*(S.cpi||1))}
 const syLim=()=>S.premium?99:(S.sy&&S.sy.gor?4:3);
-function syUse(){const s=S.sy;if(s.akt.q!==QS())s.akt={q:QS(),n:0};if(s.akt.n>=syLim()){toast('🏛 Bu çeyrek siyasete ayırabileceğin zamanı doldurdun.');return false}s.akt.n++;return true}
+function syUse(){if(askerde()){toast('Askerdesin; siyasetle uğraşamazsın.');return false}const s=S.sy;if(s.akt.q!==QS())s.akt={q:QS(),n:0};if(s.akt.n>=syLim()){toast('🏛 Bu çeyrek siyasete ayırabileceğin zamanı doldurdun.');return false}s.akt.n++;return true}
 const syLeft=()=>{const s=S.sy;return s.akt.q!==QS()?syLim():Math.max(0,syLim()-s.akt.n)};
 function syAdd(k,v){const s=S.sy;s[k]=clamp((s[k]||0)+v);if(k==='lider'){const L=syAgR('lider');if(L)L.rel=s.lider}}
 
@@ -10560,7 +10727,7 @@ EXTRA.siyaset=()=>{const W=syW();let h='';const s=S.sy;
     if(s&&s.gec&&s.gec.length)h+='<div class="sec">Siyasi geçmişin</div>'+s.gec.slice(0,8).map(g=>`<div class="clip"><small>${g.y}</small><b>${g.t}</b></div>`).join('');
     return['Siyaset',h]}
   const P=SYPf(s.p),K=syKad(),g=s.gor;
-  h+=`<div class="card" style="padding:14px;margin-bottom:10px;border-left:4px solid ${P.c}"><b style="font-size:16px">🏛 ${g?SYG[g.t].n+(g.bk?' · '+g.bk:''):K.n}</b><div class="note" style="margin:2px 0 0">${P.n} (${P.k})${g?' · '+K.n:''}${s.kurucu&&s.p==='benim'?' · Kurucu':''}${s.p==='benim'?' · Anket %'+String(W.v.benim).replace('.',',')+(W.v.benim<SYBARAJ?' (baraj altı)':''):''}${s.ittifak?' · '+SYPf(s.ittifak.p).k+' ile ittifak':''} · Bu çeyrek kalan ${S.premium?'sınırsız':syLeft()} hamle</div>${okBar('Teşkilat gücü',Math.round(s.org),'var(--gold)')}${okBar('Halk desteği',Math.round(s.halk),'var(--good)')}${okBar('Genel başkanla ilişki',Math.round(s.lider),P.c)}</div>`;
+  h+=`<div class="card" style="padding:14px;margin-bottom:10px;border-left:4px solid ${P.c}"><b style="font-size:16px">🏛 ${g?SYG[g.t].n+(g.bk?' · '+g.bk:''):K.n}</b><div class="note" style="margin:2px 0 0">${P.n} (${P.k})${g?' · '+K.n:''}${s.kurucu&&s.p==='benim'?' · Kurucu':''}${s.p==='benim'?' · Anket %'+String(W.v.benim).replace('.',',')+(W.v.benim<SYBARAJ?' (baraj altı)':''):''}${s.ittifak?' · '+SYPf(s.ittifak.p).k+' ile ittifak':''} · Bu çeyrek kalan ${S.premium?'sınırsız':syLeft()} hamle</div>${okBar('Teşkilat gücü',Math.round(s.org),'var(--gold)')}${okBar('Halk desteği',Math.round(s.halk),'var(--good)')}${s.kad==='genel'?'':okBar('Genel başkanla ilişki',Math.round(s.lider),P.c)}</div>`;
   const nx=Object.values(SYK).find(v=>v.ust===s.kad);
   if(nx)h+=`<p class="note">Sıradaki basamak: <b>${nx.n}</b> · ${nx.yol==='kongre'?'kongrede seçilir':nx.yol==='kurultay'?'kurultayda seçilir':'üst kademe atar'} · Teşkilat gücü %${nx.o}${nx.l?' ve genel başkanla ilişki %'+nx.l:''} gerekir${nx.kol==='gk'?' · Gençlik kolları 30 yaşına kadar':''}. Sıradaki kongre ${syNext(syKongreMi)}, kurultay ${syNext(syKurultayMi)}.</p>`;
   h+=oyH;
