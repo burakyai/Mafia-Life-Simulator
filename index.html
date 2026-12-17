@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.16-0410';
+const APPV='2026.12.17-1445';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -10910,7 +10910,7 @@ function tbSand(v){const ps=SYP.filter(p=>(v[p.id]||0)>=SYBARAJ);const n={};SYP.
   for(let i=0;i<TBN;i++){let b=null,bq=-1;ps.forEach(p=>{const q=v[p.id]/(n[p.id]+1);if(q>bq){bq=q;b=p.id}});n[b]++}return n}
 function tbS(){const W=syW();if(!W.sand||Object.keys(W.sand).some(k=>!SYP.some(p=>p.id===k))||SYP.some(p=>W.sand[p.id]===undefined))W.sand=tbSand(W.v);return W.sand}
 const tbSira=()=>SYP.slice().sort((a,b)=>tbPx(a.id)-tbPx(b.id));
-const tbIkt=()=>{const W=syW();return (W.cb&&W.cb.p)||W.ikt};
+const tbIkt=()=>{const W=syW();try{if(S.sy&&S.sy.gor&&S.sy.gor.t==='cb'&&!S.sy.yasak&&S.sy.p){if(W.cb&&W.cb.me)W.cb.p=S.sy.p;return S.sy.p}}catch(e){}return (W.cb&&W.cb.p)||W.ikt};
 /* Yarım daire oturma planı: 600 koltuk, 12 sıra */
 let TBGEO=null;
 function tbGeo(){if(TBGEO)return TBGEO;const rows=12,r0=46,dr=8.6,rs=[...Array(rows)].map((_,i)=>r0+i*dr),tot=rs.reduce((a,b)=>a+b,0);let ns=rs.map(r=>Math.floor(TBN*r/tot));let k=TBN-ns.reduce((a,b)=>a+b,0);for(let i=rows-1;k>0;i=(i-1+rows)%rows,k--)ns[i]++;
@@ -10925,7 +10925,7 @@ function tbKart(){const n=tbS(),ikt=tbIkt();const ik=n[ikt]||0;
 
 /* ---- Oylama ---- */
 function tbDestek(pid,b,prop,ext){const e=tbEks(pid),ikt=tbIkt();let sc=0;Object.keys(b.w||{}).forEach(k=>sc+=(e[k]||0)*b.w[k]);
-  if(pid===prop)sc+=.75;else if(prop===ikt)sc+=pid===ikt?.75:-.4;else if(pid===ikt)sc-=.25;
+  if(pid===prop)sc+=1.6;else if(prop===ikt)sc-=.4;else if(pid===ikt)sc-=.25;
   sc+=((ext&&ext[pid])||0)+R(-15,15)/100;return sc}
 function tbOyla(b,prop,opt){opt=opt||{};const n=tbS(),P={};let e=0,h=0,c=0,y=0;const cols=[];
   tbSira().forEach(p=>{const k=n[p.id]||0;if(!k)return;let hat=opt.hat&&opt.hat[p.id];if(!hat){const sc=tbDestek(p.id,b,prop,opt.ext);hat=sc>.15?'e':sc<-.15?'h':'c'}
