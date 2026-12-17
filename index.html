@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.17-1830';
+const APPV='2026.12.17-1900';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -3031,12 +3031,26 @@ const DEST=[
   {id:'marsilya',n:'Marsilya',ic:'⚓',trip:200000,op:{id:'liman',n:'Liman bağlantısı kur',c:3000000,d:'Konteyner işi · çeyreklik büyük gelir, dikkat +'}},
   {id:'batum',n:'Batum',ic:'🌊',trip:40000,op:GAMBLE?{id:'casino',n:'Kumarhanede oyna',c:0,d:'Batum kumarhanesi'}:{id:'casino',n:'Sahilde gece hayatı',c:0,d:'Müzik, deniz, mutluluk +'}},
   {id:'monako',n:'Monako',ic:'🛥',trip:600000,op:{id:'yat',n:'Yat partisi ver',c:2500000,d:'Ün +, karizma, ünlü dostlar'}}];
+/* Futbol için gidilen ülkeler: Avrupa kulübüne transfer olunca oraya yerleşirsin */
+const FDEST=[
+ {c:'Atletico Ribera',s:'madrid'},{c:'Real Meseta',s:'madrid'},{c:'Olympique Azur',s:'paris'},{c:'Sporting Lusitano',s:'lizbon'},
+ {c:'Rheinland 04',s:'berlin'},{c:'Hansa Nordhafen',s:'munih'},{c:'Inter Lombarda',s:'milano'},{c:'Torino Alpina',s:'roma'},
+ {c:'Harbour Celtic',s:'glasgow'},{c:'Royal Brabant',s:'bruksel'},{c:'Slavia Vltava',s:'prag'},{c:'Nordsjö BK',s:'kopenhag'},
+ {c:'Helvetia SC',s:'zurih'},{c:'Kızıl Yıldız Tuna',s:'belgrad'},{c:'Dinamo Karpat',s:'bukres'},{c:'Vistula Stal',s:'varsova'}];
+const abDest=id=>DEST.find(x=>x.id===id);
+const fdSehir=club=>{const f=FDEST.find(u=>u.c===club);return CITIES.find(c=>c.id===(f?f.s:'londra'))||CITIES[1]};
+const fdUlkeOf=club=>{const c=fdSehir(club);return{ic:c.fl,n:c.n}};
+/* futbolcunun kulübü yurt dışındaysa o şehirde yaşar; Türkiye'ye dönünce İstanbul'a döner */
+function fdUlke(F){if(!F||F.youth)return;
+  if(!F.ret&&F.lv===5){const c=fdSehir(F.club);if(S.city!==c.id||S.abroad){if(S.abroad){abSell();S.abroad=null}else if(S.city&&S.city!=='istanbul')abSell();S.city=c.id;F.fcity=c.id;S.ab={home:null,car:null,vekil:null,with:false,q:0};
+      log(`${c.fl} Yeni şehrin ${c.n}. Ailen ve dostların Türkiye'de kaldı; aranızdaki bağ zamanla zayıflar. Şehir ekranından arayabilir, para gönderebilir, uçakla gidip görebilir ya da aileni yanına alabilirsin.`,'gold');news(`${S.first} ${S.last} Avrupa'ya transfer oldu: ${F.club}`,2)}}
+  else if(F.fcity&&S.city===F.fcity&&!F.ret){abSell();S.city='istanbul';F.fcity=null;log(`🇹🇷 ${F.club} ile anlaştın ve İstanbul'a döndün.`,'gold')}}
 /* ============ Yurt dışı yaşam: ev, araba, memleketle bağ ============ */
 const ABH=[['st','Stüdyo daire','🏢',60e3,6e6,2],['da','Deniz manzaralı daire','🌅',150e3,18e6,5],['vi','Havuzlu villa','🏡',500e3,70e6,9]];
 const ABC=[['ek','Ekonomik araç','🚗',25e3,1.2e6,1],['lu','Lüks sedan','🚘',90e3,6e6,5],['sp','Spor araba','🏎',250e3,20e6,9]];
 const abOn=()=>!!S&&(!!S.abroad||(!!S.city&&S.city!=='istanbul'));
-const abD=()=>{if(S.abroad)return DEST.find(x=>x.id===S.abroad)||{n:'Yurt dışı',trip:150000};const c=CITY();return{n:c.n,trip:Math.round((c.cost||8e5)/5)}};
-function abBack(){if(S.abroad)return ACT.don();if(S.city&&S.city!=='istanbul'){const n=CITY().n;S.city='istanbul';abSell();log(`${n}'dan İstanbul'a döndün.`,'gold');afterChange()}}
+const abD=()=>{if(S.abroad)return abDest(S.abroad)||{n:'Yurt dışı',trip:150000};const c=CITY();return{n:c.n,trip:Math.round((c.cost||8e5)/5)}};
+function abBack(){if(S.abroad)return ACT.don();if(S.city&&S.city!=='istanbul'){const n=CITY().n;S.city='istanbul';abSell();log(`${trDen(n)} İstanbul'a döndün.`,'gold');afterChange()}}
 const abLv=()=>{const d=abD();return d?Math.pow(d.trip/60000,.6):1};
 const abE=()=>{if(!S.ab)S.ab={home:null,car:null,vekil:null,with:false,q:0};return S.ab};
 const abPr=(base)=>M(base*abLv());
@@ -3049,7 +3063,7 @@ function abTies(d,who){const a=abE();const W=who||'all';let n=0;
 function abQ(){if(!abOn())return;const a=abE(),d=abD();a.q++;
   // ev ve araba
   if(a.home){const H_=ABH.find(x=>x[0]===a.home.k);if(!a.home.own){const c=abPr(H_[3]);if(cashA()>=c){spend(c)}else{a.home=null;log(`${d.n}: kirayı ödeyemedin, ev sahibi seni çıkardı.`,'bad')}}if(a.home&&S.q===0)add('happy',H_[5])}
-  else{const c=abPr(90e3);spend(Math.min(cashA(),c));add('happy',-3);log(`${d.n}'de evin yok, otelde kalıyorsun: ${fmt(c)}.`,'dim')}
+  else{const c=abPr(90e3);spend(Math.min(cashA(),c));add('happy',-3);log(`${trDe(d.n)} evin yok, otelde kalıyorsun: ${fmt(c)}.`,'dim')}
   if(a.car&&!a.car.own){const C_=ABC.find(x=>x[0]===a.car.k);const c=abPr(C_[3]);if(cashA()>=c)spend(c);else{a.car=null;log(`${d.n}: kiralık arabanın ücretini ödeyemedin, araba geri alındı.`,'bad')}}
   // bağların aşınması (yumuşak)
   if(S.partner&&!a.with){prel();S.prel=clamp(S.prel-R(1,2))}
@@ -3118,7 +3132,7 @@ function abroadQuarter(){const o=S.offs||{};try{abQ()}catch(e){console.error(e)}
   if(o.offAmt&&S.q===0){o.offAmt=Math.round(o.offAmt*1.1)}
   if(S.abroad){add('heat',-10);if(ch(.25))log(pick(['Yabancı bir şehirde sessiz bir mevsim.','Memleketi özledin.','Yeni restoranlar keşfettin.']),'dim')}
   S.offs=o}
-ACT.trip=id=>{const d=DEST.find(x=>x.id===id);if(tripCost(d)&&!pay(tripCost(d)))return;add('happy',R(12,22));add('heat',-8);log(`${d.n} seyahati: ${pick(['lüks otel, iyi yemek, dinlenme.','eski dostlarla buluştun.','yeni bağlantılar kurdun.'])}`,'good');if(ch(.3))news(`${S.first} ${S.last} ${d.n}'de görüntülendi`,1);done()};
+ACT.trip=id=>{const d=DEST.find(x=>x.id===id);if(tripCost(d)&&!pay(tripCost(d)))return;add('happy',R(12,22));add('heat',-8);log(`${d.n} seyahati: ${pick(['lüks otel, iyi yemek, dinlenme.','eski dostlarla buluştun.','yeni bağlantılar kurdun.'])}`,'good');if(ch(.3))news(`${S.first} ${S.last} ${trDe(d.n)} görüntülendi`,1);done()};
 ACT.op=id=>{const d=DEST.find(x=>x.id===id);const o=S.offs=S.offs||{};const k=d.op.id;
   if(k==='casino'){if(!GAMBLE){closeSheet();add('happy',R(6,12));log('Batum sahilinde sabaha kadar eğlendin.','good');return done()}backTo='hayat';return goSheet('kumar')}
   if(k==='offshore'){closeSheet();if(!o.offshore){if(!pay(d.op.c))return;o.offshore=true;o.offAmt=0;log('Kıbrıs\'ta offshore hesap açtın.','good')}
@@ -3129,11 +3143,11 @@ ACT.op=id=>{const d=DEST.find(x=>x.id===id);const o=S.offs=S.offs||{};const k=d.
       ...(o.offAmt?[{t:'Hepsini çek',sub:fmt(o.offAmt),fn:()=>{S.money+=o.offAmt;log(`Offshore hesaptan ${fmt(o.offAmt)} çektin.`,'dim');o.offAmt=0}}]:[]),{t:'Kapat',fn:()=>{}}]})}
   if(k==='yat'){if(!pay(d.op.c))return;S.fame=clamp((S.fame||0)+10);add('happy',15);if(S.sm)S.sm.f+=R(20,80)*1000;log('Monako\'da yat partisi verdin. Ünlüler, prensler, fotoğrafçılar...','gold');news(`${S.first} ${S.last}'in Monako partisi olay oldu`,2);return done()}
   if(o[k])return;if(!pay(opCost(d)))return;o[k]=true;log(`${d.n}: ${d.op.n.toLowerCase()} tamam.`,'gold');done()};
-ACT.yerles=id=>{const d=DEST.find(x=>x.id===id);closeSheet();queue({back:'yurtdisi',title:`${d.n}'e yerleş`,text:'Yurt dışındayken polis sana ulaşamaz, dikkat hızla düşer. Ama burada suç işleyemezsin ve aile işlerinden gelen gelir yarıya iner.<br><br>Türkiye\'deki evin ve araban burada kullanılamaz: orada ev ve araba tutman gerekir. Memleketteki eşin, dostların ve adamlarınla bağın zamanla zayıflar; arayarak, para göndererek ya da gidip görerek ayakta tutarsın.',choices:[
-  {t:'Yerleş',sub:fmt(d.trip*2),dis:!canPay(d.trip*2),fn:()=>{pay(d.trip*2);S.abroad=id;S.ab={home:null,car:null,vekil:null,with:false,q:0};log(`${d.n}'e yerleştin. Memleket artık uzak.`,'gold');news(`${S.first} ${S.last} yurt dışına yerleşti`,2)}},{t:'Vazgeç',fn:()=>{}}]})};
-ACT.don=()=>{const d=DEST.find(x=>x.id===S.abroad);S.abroad=null;abSell();log(`${d?d.n:'Yurt dışı'}ndan Türkiye'ye döndün.`,'gold');done()};
+ACT.yerles=id=>{const d=DEST.find(x=>x.id===id);closeSheet();queue({back:'yurtdisi',title:`${trYe(d.n)} yerleş`,text:'Yurt dışındayken polis sana ulaşamaz, dikkat hızla düşer. Ama burada suç işleyemezsin ve aile işlerinden gelen gelir yarıya iner.<br><br>Türkiye\'deki evin ve araban burada kullanılamaz: orada ev ve araba tutman gerekir. Memleketteki eşin, dostların ve adamlarınla bağın zamanla zayıflar; arayarak, para göndererek ya da gidip görerek ayakta tutarsın.',choices:[
+  {t:'Yerleş',sub:fmt(d.trip*2),dis:!canPay(d.trip*2),fn:()=>{pay(d.trip*2);S.abroad=id;S.ab={home:null,car:null,vekil:null,with:false,q:0};log(`${trYe(d.n)} yerleştin. Memleket artık uzak.`,'gold');news(`${S.first} ${S.last} yurt dışına yerleşti`,2)}},{t:'Vazgeç',fn:()=>{}}]})};
+ACT.don=()=>{const d=abDest(S.abroad);S.abroad=null;abSell();log(`${d?d.n:'Yurt dışı'}ndan Türkiye'ye döndün.`,'gold');done()};
 EXTRA.yurtdisi=()=>{const o=S.offs||{};let h='';
-  if(S.abroad){const d=DEST.find(x=>x.id===S.abroad);h+=`<div class="sum"><div><span>Şu an yaşadığın yer</span><b>${d.ic} ${d.n}</b></div></div>`+row('data-x="don:"','🇹🇷','Türkiye\'ye dön','Polis dikkatin şu an %'+S.heat,'',false)+abRows()}
+  if(S.abroad){const d=abDest(S.abroad);h+=`<div class="sum"><div><span>Şu an yaşadığın yer</span><b>${d.ic} ${d.n}</b></div></div>`+row('data-x="don:"','🇹🇷','Türkiye\'ye dön','Polis dikkatin şu an %'+S.heat,'',false)+abRows()}
   else h+='<p class="note">Seyahat et, yurt dışında iş kur ya da sıcak günlerde yurt dışına yerleş.</p>';
   DEST.forEach(d=>{h+=`<div class="sec">${d.ic} ${d.n}</div>`;
     h+=row(`data-x="trip:${d.id}"`,'✈️','Seyahat','Mutluluk ++ · Dikkat −',tripCost(d)?fmtS(tripCost(d)):'Bedava',!canPay(tripCost(d))||!!S.jail);
@@ -4467,13 +4481,19 @@ function loansQuarter(){if(!S.loans||!S.loans.length)return;const b=S.bank;S.loa
 ACT.lnclose=id=>{const L=(S.loans||[]).find(x=>x.id===id);if(!L)return;const c=Math.round(L.mo*L.left*.92);if(!pay(c))return;S.loans=S.loans.filter(x=>x!==L);log(`${L.n} kredisini erken kapattın: ${fmt(c)}.`,'good');done()};
 
 /* ============ Dünyada yaşanacak şehirler ============ */
-const CITIES=[['istanbul','İstanbul','🇹🇷',0,0,0,0],['londra','Londra','🇬🇧',9e5,4,2,8],['paris','Paris','🇫🇷',8e5,4,2,7],['dubai','Dubai','🇦🇪',1.1e6,6,3,10],['newyork','New York','🇺🇸',1.2e6,5,3,9],['la','Los Angeles','🇺🇸',1.1e6,5,3,9],['miami','Miami','🇺🇸',1e6,6,3,9],['monako','Monako','🇲🇨',2e6,8,5,10],['milano','Milano','🇮🇹',8e5,4,3,7],['roma','Roma','🇮🇹',7e5,4,2,7],['barselona','Barselona','🇪🇸',6.5e5,5,2,7],['madrid','Madrid','🇪🇸',6e5,4,2,7],['berlin','Berlin','🇩🇪',6e5,3,1,7],['amsterdam','Amsterdam','🇳🇱',7e5,4,2,8],['moskova','Moskova','🇷🇺',7e5,2,2,5],['tokyo','Tokyo','🇯🇵',9e5,4,2,9],['singapur','Singapur','🇸🇬',1.1e6,4,3,10],['hongkong','Hong Kong','🇭🇰',1e6,3,3,9],['sidney','Sidney','🇦🇺',8e5,5,2,10],['rio','Rio de Janeiro','🇧🇷',4.5e5,6,2,6],['bakü','Bakü','🇦🇿',3.5e5,3,1,5]].map(([id,n,fl,cost,hap,k,heat])=>({id,n,fl,cost,hap,k,heat}));
+/* Türkçe ek: isimden sonra doğru hâl eki (ünlü uyumu ve sertleşme) */
+const trSon=n=>{const t=String(n).toLocaleLowerCase('tr-TR');const v=[...t].reverse().find(c=>'aeıioöuü'.includes(c))||'e';return{v,ince:'eiöü'.includes(v),sert:'fstkçşhp'.includes(t.slice(-1)),unl:'aeıioöuü'.includes(t.slice(-1))}};
+const trDe=n=>{const x=trSon(n);return n+"'"+(x.sert?'t':'d')+(x.ince?'e':'a')};
+const trDen=n=>trDe(n)+'n';
+const trYe=n=>{const x=trSon(n);return n+"'"+(x.unl?'y':'')+(x.ince?'e':'a')};
+const trIn=n=>{const x=trSon(n);const u={a:'ı',ı:'ı',e:'i',i:'i',o:'u',u:'u',ö:'ü',ü:'ü'}[x.v]||'i';return n+"'"+(x.unl?'n':'')+u+'n'};
+const CITIES=[['istanbul','İstanbul','🇹🇷',0,0,0,0],['londra','Londra','🇬🇧',9e5,4,2,8],['paris','Paris','🇫🇷',8e5,4,2,7],['dubai','Dubai','🇦🇪',1.1e6,6,3,10],['newyork','New York','🇺🇸',1.2e6,5,3,9],['la','Los Angeles','🇺🇸',1.1e6,5,3,9],['miami','Miami','🇺🇸',1e6,6,3,9],['monako','Monako','🇲🇨',2e6,8,5,10],['milano','Milano','🇮🇹',8e5,4,3,7],['roma','Roma','🇮🇹',7e5,4,2,7],['barselona','Barselona','🇪🇸',6.5e5,5,2,7],['madrid','Madrid','🇪🇸',6e5,4,2,7],['berlin','Berlin','🇩🇪',6e5,3,1,7],['amsterdam','Amsterdam','🇳🇱',7e5,4,2,8],['moskova','Moskova','🇷🇺',7e5,2,2,5],['tokyo','Tokyo','🇯🇵',9e5,4,2,9],['singapur','Singapur','🇸🇬',1.1e6,4,3,10],['hongkong','Hong Kong','🇭🇰',1e6,3,3,9],['sidney','Sidney','🇦🇺',8e5,5,2,10],['rio','Rio de Janeiro','🇧🇷',4.5e5,6,2,6],['bakü','Bakü','🇦🇿',3.5e5,3,1,5],['lizbon','Lizbon','🇵🇹',5e5,5,2,7],['munih','Münih','🇩🇪',6.5e5,4,2,7],['bruksel','Brüksel','🇧🇪',6e5,3,1,7],['prag','Prag','🇨🇿',4.5e5,4,1,7],['kopenhag','Kopenhag','🇩🇰',7.5e5,4,2,8],['zurih','Zürih','🇨🇭',1.1e6,4,3,9],['belgrad','Belgrad','🇷🇸',3e5,3,1,5],['bukres','Bükreş','🇷🇴',3e5,3,1,5],['varsova','Varşova','🇵🇱',4e5,3,1,6],['glasgow','Glasgow','🏴',5.5e5,3,1,7]].map(([id,n,fl,cost,hap,k,heat])=>({id,n,fl,cost,hap,k,heat}));
 const CITY=()=>CITIES.find(c=>c.id===(S.city||'istanbul'))||CITIES[0];
-ACT.city=id=>{const c=CITIES.find(x=>x.id===id);if(!c||c.id===(S.city||'istanbul'))return;closeSheet();const mv=Math.round((c.id==='istanbul'?5e5:2.5e6)*Math.max(1,S.cpi)*((hasL('jet')&&has('pilot'))?0:hasL('jet')?.5:1));
+ACT.city=id=>{if(S.fut&&!S.fut.ret&&S.fut.lv===5&&S.fut.fcity&&id!==S.fut.fcity){toast('Kulübünle sözleşmen var; başka şehre taşınamazsın');return}const c=CITIES.find(x=>x.id===id);if(!c||c.id===(S.city||'istanbul'))return;closeSheet();const mv=Math.round((c.id==='istanbul'?5e5:2.5e6)*Math.max(1,S.cpi)*((hasL('jet')&&has('pilot'))?0:hasL('jet')?.5:1));
   queue({back:'sehir',title:`${c.fl} ${c.n}`,text:c.id==='istanbul'?'İstanbul\'a, işlerinin başına dönüyorsun.':`Yıllık yaşam gideri ~${fmt(Math.round(c.cost*Math.max(1,S.cpi)))}. Mutluluk +${c.hap}/yıl, karizma +${c.k}, Türk polisinden uzak: dikkat her çeyrek −${c.heat}. İstanbul'daki işleri uzaktan yönettiğin için çete ve semt gelirin %20 düşer.`,
-    choices:[{t:'Taşın',sub:`Taşınma ${fmt(mv)}${hasL('jet')?(has('pilot')?' · Kendi jetin ve pilotunla bedava':' · Jetinle %50 indirim'):''}`,dis:!canPay(mv),fn:()=>{pay(mv);abSell();S.city=c.id;if(c.id!=='istanbul')S.ab={home:null,car:null,vekil:null,with:false,q:0};add('happy',8);log(`${c.fl} Artık ${c.n}'da yaşıyorsun.`,'gold');if(c.id!=='istanbul')news(`${S.first} ${S.last} ${c.n}'a yerleşti`,1)}},{t:'Vazgeç',fn:()=>{}}]})};
+    choices:[{t:'Taşın',sub:`Taşınma ${fmt(mv)}${hasL('jet')?(has('pilot')?' · Kendi jetin ve pilotunla bedava':' · Jetinle %50 indirim'):''}`,dis:!canPay(mv),fn:()=>{pay(mv);abSell();S.city=c.id;if(c.id!=='istanbul')S.ab={home:null,car:null,vekil:null,with:false,q:0};add('happy',8);log(`${c.fl} Artık ${trDe(c.n)} yaşıyorsun.`,'gold');if(c.id!=='istanbul')news(`${S.first} ${S.last} ${trYe(c.n)} yerleşti`,1)}},{t:'Vazgeç',fn:()=>{}}]})};
 function cityQuarter(){const c=CITY();if(c.id==='istanbul')return;const lc=Math.round(c.cost*Math.max(1,S.cpi)/4);fund(lc);(fund(lc),S.money=Math.max(0,S.money-lc));S.heat=clamp(S.heat-c.heat);if(S.q===0)add('happy',c.hap)}
-EXTRA.sehir=()=>{const cur=CITY();let h=`<p class="note">Şu an <b>${cur.fl} ${cur.n}</b>'da yaşıyorsun. Yurt dışında yaşamak mutluluk ve karizma verir, polis dikkatini düşürür; ama yaşam pahalıdır ve İstanbul'daki çete gelirin %20 azalır. Türkiye'deki evin ve araban orada kullanılamaz; orada ev ve araba tutman gerekir. Memleketle bağın zamanla zayıflar. ${hasL('jet')?(has('pilot')?'Jetin ve pilotun olduğu için taşınmak bedava.':'Jetin var; pilot tutarsan taşınmak bedava olur.'):'Özel jetin olursa taşınmak ucuzlar.'}</p>`;
+EXTRA.sehir=()=>{const cur=CITY();let h=`<p class="note">Şu an <b>${cur.fl} ${trDe(cur.n)}</b> yaşıyorsun. Yurt dışında yaşamak mutluluk ve karizma verir, polis dikkatini düşürür; ama yaşam pahalıdır ve İstanbul'daki çete gelirin %20 azalır. Türkiye'deki evin ve araban orada kullanılamaz; orada ev ve araba tutman gerekir. Memleketle bağın zamanla zayıflar. ${hasL('jet')?(has('pilot')?'Jetin ve pilotun olduğu için taşınmak bedava.':'Jetin var; pilot tutarsan taşınmak bedava olur.'):'Özel jetin olursa taşınmak ucuzlar.'}</p>`;
   if(cur.id!=='istanbul'&&!S.abroad)h+=abRows()+'<div class="sec">🌍 Şehirler</div>';
   CITIES.forEach(c=>h+=row(`data-x="city:${c.id}"`,c.fl,c.n,c.id==='istanbul'?'Memleket · Ek gider yok':`Yıllık ${fmtS(c.cost*Math.max(1,S.cpi))} · Mutluluk +${c.hap} · Karizma +${c.k}`,c.id===cur.id?'📍':'',c.id===cur.id||!!S.jail||S.age<18));
   return['Yaşadığın şehir',h]};
@@ -6373,7 +6393,7 @@ EXTRA.yeralti=()=>{const tabs=[['org','👑 Ailem'],['rakip','⚔️ Çeteler'],
   const r=EXTRA[yTab]();h+=r[1];return['Yeraltı dünyası',h]};
 ACT.ytab=t=>{yTab=t;openSheet('yeralti')};
 EXTRA.dunya=()=>{let h='<div class="sec">🌍 Yaşadığın şehir</div>'+EXTRA.sehir()[1];
-  {const o=S.offs||{};if(S.abroad){const d=DEST.find(x=>x.id===S.abroad);h+=`<div class="sec">${d?d.ic+' '+d.n:'Yurt dışı'}</div>`+row('data-x="don:"','🇹🇷','Türkiye\'ye dön','Polis dikkatin şu an %'+S.heat,'',false)+abRows()}
+  {const o=S.offs||{};if(S.abroad){const d=abDest(S.abroad);h+=`<div class="sec">${d?d.ic+' '+d.n:'Yurt dışı'}</div>`+row('data-x="don:"','🇹🇷','Türkiye\'ye dön','Polis dikkatin şu an %'+S.heat,'',false)+abRows()}
    if(o.offshore&&(o.offAmt||0)>0)h+='<div class="sec">Eski hesabın</div>'+row('data-x="op:kibris"','🏝','Offshore hesap',`Bakiye ${fmtS(o.offAmt)} · paranı çekebilirsin`,'›',false)}
   return['Dünya',h]};
 function migrateArtists(){if(!S||!S.artists||!S.artists.length)return;
@@ -8666,7 +8686,7 @@ const DBR={
  prem:{n:'Brennhaus',seg:'Premium sedan',ic:'🚘',usd:55000,mj:.15,dem:90,fee:60000000,kota:270,mods:['B3','B5','B7','Tourer','Coupé','Gran']},
  luks:{n:'Aurelio',seg:'Lüks spor',ic:'🏎️',usd:160000,mj:.19,dem:18,fee:140000000,kota:44,mods:['Corsa','Vento','Stradale','Superba','GT','Aperta']},
  ev:{n:'Voltara',seg:'Elektrikli',ic:'⚡',usd:38000,mj:.13,dem:120,fee:40000000,kota:360,mods:['E1','E3','Air','Volt','Flow','Range']}};
-const DUNL=[[3,4e9],[4,15e9],[5,36e9]];const carRk=()=>Math.max(rank(),(S&&S.carUnl)||0);
+const DUNL=[[3,4e9],[4,15e9],[5,36e9]];const carRk=()=>99;
 function distUnl(D,ciro){D.ciroR=(D.ciroR||0)+ciro/Math.max(1,M(1));DUNL.forEach(([r,t])=>{if(D.ciroR>=t&&(S.carUnl||0)<r){S.carUnl=r;const L=CAT.filter(m=>m.rank===r).map(m=>m.n);log(`🔓 ${D.n} toplam ${fmtS(M(t))} ciroyu geçti. Üreticilerle masaya oturan bir distribütörsün artık: galeride ${L.slice(0,3).join(', ')}${L.length>3?' ve '+(L.length-3)+' model daha':''} sana da satılıyor.`,'gold')}})}
 const DBAY=[['ist','İstanbul',1],['ank','Ankara',.5],['izm','İzmir',.45],['bur','Bursa',.3],['ant','Antalya',.3],['ada','Adana',.25],['kon','Konya',.2],['gaz','Gaziantep',.2],['tra','Trabzon',.12]];
 const DFY={dus:['Düşük fiyat','Çok satar, az kazandırır',1.25,.6],piy:['Piyasa fiyatı','Dengeli',1,1],yuk:['Yüksek fiyat','Az satar, çok kazandırır',.75,1.45]};
@@ -9020,7 +9040,7 @@ function hubTiles(){return [
       ['dist','🚘',S.dist?S.dist.n:'Araç distribütörlüğü',S.dist?`${DBR[S.dist.br].n} · stok ${S.dist.stok} · bu yıl ${S.dist.soldY||0} satış`:'Yabancı bir markanın Türkiye distribütörü ol',S.age>=18&&!S.jail],
       ['ogaleri','🏪','Oto galeri',S.gal?`${GTIER[S.gal.tier].n} · ${S.gal.stock.length} araç`:'Hasarlı al, tamir et, kârla sat',S.age>=18],
       ['insaat','🏗','İnşaat şirketi',S.co?`${S.co.projects.length} aktif proje`:'Müteahhit ol',S.age>=18],
-      ['yurtdisi','✈️','Yurt dışı',S.abroad?`${DEST.find(d=>d.id===S.abroad).n}'de yaşıyorsun`:'Dubai, Kıbrıs, Marsilya…',S.age>=18&&!S.jail],
+      ['yurtdisi','✈️','Yurt dışı',S.abroad?`${abDest(S.abroad).n}'de yaşıyorsun`:'Dubai, Kıbrıs, Marsilya…',S.age>=18&&!S.jail],
       ['sahne','🎤','Gece kulübü',S.artists.length?`${S.artists.length} sanatçı`:'Sanatçı yönet, konser ver',S.age>=18&&!S.jail],
       ['sosyal','📱','Sosyal medya',`${fmtF(S.sm.f)} takipçi · Kare, Döngü, Ekran, Gündem`,S.age>=13&&!S.jail],
       ['harita','🗺','Mafya savaşı haritası',S.org?`${S.org.turf.length} mekân senin`:'Kim nereyi tutuyor',true],
@@ -9213,7 +9233,7 @@ function fPress(c,M){const w=M.g>M.o,dr=M.g===M.o,L=LEAGUES[c.lv];const Qs=w?[['
   const q=pick(Qs);queue({nofb:true,title:'🎙️ Basın toplantısı',text:`Salon dolu, kameralar sende.<br><br>${q[0]}`,choices:q[1].map(([t,fn])=>({t,fn:()=>{fn();afterChange()}}))})}
 /* --- kupalar --- */
 const KOD={tk:{n:'Türkiye Kupası',ic:'🏆',rds:['Son 16','Çeyrek final','Yarı final','Final'],pz:.05},eu:{n:'Avrupa Kupası',ic:'🌍',rds:['Son 16','Çeyrek final','Yarı final','Final'],pz:.12}};
-const EUT=['Atletico Ribera','Dinamo Karpat','Olympique Azur','Sporting Lusitano','Rheinland 04','Kızıl Yıldız Tuna','Inter Lombarda','Harbour Celtic','Slavia Vltava','Royal Brabant','Nordsjö BK','Helvetia SC','Real Meseta','Torino Alpina','Hansa Nordhafen','Dnipro Stal'];
+const EUT=['Atletico Ribera','Dinamo Karpat','Olympique Azur','Sporting Lusitano','Rheinland 04','Kızıl Yıldız Tuna','Inter Lombarda','Harbour Celtic','Slavia Vltava','Royal Brabant','Nordsjö BK','Helvetia SC','Real Meseta','Torino Alpina','Hansa Nordhafen','Vistula Stal'];
 function koOpp(c,k,rd){if(k==='eu')return{n:pick(EUT),str:76+R(0,10)+rd*2,home:rd===3?true:ch(.5)};const lv=clamp(c.lv+R(-1,1)+(rd>=2?1:0),0,4);let n;do{n=`${pick(TOWNS)} ${pick(SUF)}`}while(c.season&&c.season.teams.some(t=>t.n===n));return{n,str:LEAGUES[lv].base+R(-4,6)+rd,home:rd===3?true:ch(.5)}}
 function koNew(c){c.ko={tk:{rd:0,alive:true,q:-1,opp:koOpp(c,'tk',0)}};if(c.eu){c.ko.eu={rd:0,alive:true,q:-1,opp:koOpp(c,'eu',0)};c.eu=0}}
 const koReady=(c,k)=>{const K=c.ko&&c.ko[k];return !!(K&&K.alive&&K.q!==QS())};
@@ -9530,7 +9550,7 @@ function fkTry(){if(S.fut||S.age<8||S.age>16||S.futQ===S.age)return;closeSheet()
   S.fut={pos,r:Math.round(clamp(22+S.age*1.6+R(0,6),25,50)),pot:S.futPot,club:cl,lv,youth:true,apps:0,g:0,a:0,caps:0,tr:0,wage:0,con:0,inj:0,foc:'norm',hist:[]};add('happy',8);
   log(`⚽ ${cl} altyapısına ${PNM[pos].toLocaleLowerCase('tr-TR')} olarak seçildin!`,'gold');
   queue({nofb:true,title:'⚽ Seçildin!',text:`Antrenör adını okudu: <b>${cl}</b> altyapısındasın. Mevkin ${PNM[pos].toLocaleLowerCase('tr-TR')}.<br><br>Hocan kulağına eğildi: "${S.futPot>=85?'Sende bambaşka bir şey var evlat. Kafanı kaldırma, çalış.':S.futPot>=72?'Yeteneğin var. Gerisi sana kalmış.':'Yetenek orta, ama çalışan kazanır.'}"`,choices:[{t:'Formayı giy',fn:()=>afterChange()}]})}
-function fkQ(yr){const F=S.fut;if(!F||F.ret)return;const n=yr?4:1;F._fx=F.fx;F.fx=null;for(let i=0;i<n;i++)fkStep(F,i===n-1);F._fx=null;try{fdQ()}catch(e){console.error(e)}try{if(!F.ret&&!F.youth){ioFix(F);if(F.fx&&F.fx.l.length)log(`⚽ Bu çeyrek ${F.fx.l.length} maçın var. Futbol kariyerin ekranından maça çıkabilirsin.`,'dim')}}catch(e){console.error(e)}}
+function fkQ(yr){const F=S.fut;if(!F||F.ret)return;const n=yr?4:1;F._fx=F.fx;F.fx=null;for(let i=0;i<n;i++)fkStep(F,i===n-1);F._fx=null;try{fdUlke(F)}catch(e){console.error(e)}try{fdQ()}catch(e){console.error(e)}try{if(!F.ret&&!F.youth){ioFix(F);if(F.fx&&F.fx.l.length)log(`⚽ Bu çeyrek ${F.fx.l.length} maçın var. Futbol kariyerin ekranından maça çıkabilirsin.`,'dim')}}catch(e){console.error(e)}}
 function fkStep(F,last){const age=S.age,K=FKL[F.lv];
   if(F.inj>0){F.inj--;if(!F.inj)log('⚽ Sakatlığın geçti, antrenmanlara döndün.','dim');return}
   /* gelişim */
@@ -9603,10 +9623,10 @@ const FDTIP={kaptan:'Kaptan',yildiz:'Takımın yıldızı',genc:'Genç yetenek',
 const FDSTIL={disiplin:'Disiplinli',hucum:'Hücumcu',genc:'Gençlere şans veren',tecrube:'Tecrübeye güvenen'};
 const fdAd=()=>`${pick(NAMES)} ${pick(SURN)}`;
 function fdEns(F){if(!F||F.ret||F.youth)return;const K=FKL[F.lv];
-  if(!F.tm||F.tmc!==F.club){F.tmc=F.club;const pos=['KL','DF','DF','DF','OS','OS','OS','FV','FV'];const tips=['sessiz','sakaci','kiskanc','genc','emektar','sessiz','sakaci','sessiz','genc'];
+  if(!F.tm||F.tmc!==F.club){const yeni=!!F.tmc;F.tmc=F.club;const pos=['KL','DF','DF','DF','OS','OS','OS','FV','FV'];const tips=['sessiz','sakaci','kiskanc','genc','emektar','sessiz','sakaci','sessiz','genc'];
     F.tm=pos.map((p,i)=>({id:'t'+R(1e5,1e6),ad:fdAd(),pos:p,r:clamp(K.base+R(-6,9),20,95),yas:tips[i]==='genc'?R(18,21):tips[i]==='emektar'?R(31,35):R(22,30),rel:R(38,56),tip:tips[i]}));
     const yas=F.tm.slice().sort((a,b)=>b.yas-a.yas)[0];yas.tip='kaptan';const ust=F.tm.filter(t=>t!==yas).sort((a,b)=>b.r-a.r)[0];ust.tip='yildiz';ust.r=clamp(ust.r+5,20,97);
-    F.hoca={ad:fdAd(),rel:R(42,58),stil:pick(Object.keys(FDSTIL))};F.yon=50;F.tar=48;F.kap=0;F.mkt=null}
+    F.hoca={ad:fdAd(),rel:R(42,58),stil:pick(Object.keys(FDSTIL))};F.yon=50;F.tar=48;F.kap=0;if(yeni)F.mkt=null}
   if(F.yon==null)F.yon=50;if(F.tar==null)F.tar=48}
 const fdKim=(F)=>Math.round(F.tm.reduce((t,x)=>t+x.rel,0)/F.tm.length);
 /* hocanın gözündeki güç: ilişki ve krampon */
@@ -9626,9 +9646,10 @@ function fdMkt(F){if(F.mkt&&F.mkt.q===QS())return F.mkt;const l=[];if(!fdPen()){
   for(let i=0;i<n;i++){let lv=F.lv;const up=F.r>=FKL[Math.min(5,F.lv+1)].base-4;if(up&&ch(.55))lv=Math.min(5,F.lv+1);else if(ch(.25)&&F.lv>0)lv=F.lv-1;
     const c=fkClubN(lv);if(c===F.club||l.some(x=>x.c===c))continue;const K=FKL[lv];const rol=F.r>=K.base-2?'ilk':F.r>=K.base-8?'rot':'yedek';
     const w=Math.round(Math.max(fkWage({...F,lv}),F.wage*(lv>F.lv?1.25:lv<F.lv?.85:1.05))*(1+R(-5,25)/100)*(men?1.15:1)/1000)*1000;l.push({c,lv,w,rol,yil:R(2,4)})}
+  if(F.lv>=3&&F.lv<5&&(S.fame>=35||F.r>=FKL[4].base+3)&&ch(.35+(S.fame||0)/200+(F.men?.15:0))&&!l.some(x=>x.lv===5)){const c=pick(EUT);const w=Math.round(Math.max(fkWage({...F,lv:5}),F.wage*1.5)*(1+R(0,30)/100)*(F.men?1.15:1)/1000)*1000;l.push({c,lv:5,w,rol:F.r>=FKL[5].base-2?'ilk':F.r>=FKL[5].base-8?'rot':'yedek',yil:R(3,5)})}
   F.mkt={q:QS(),l};return F.mkt}
 function fdTransfer(F,o){F.hist=F.hist||[];F.hist.push(F.club);const eski=F.club;F.club=o.c;F.lv=o.lv;F.wage=o.w;F.con=o.yil;F.tr=(F.tr||0)+1;const im=Math.round(o.w*.3);S.money+=im;S.taxW=(S.taxW||0)+im;
-  if(F.men){const kom=Math.round(o.w*.1);S.money-=kom;}F.tlist=0;F.tm=null;fdEns(F);F.mkt={q:QS(),l:[]};F.fx=null;try{ioFix(F)}catch(e){}add('happy',8);
+  if(F.men){const kom=Math.round(o.w*.1);S.money-=kom;}F.tlist=0;F.tm=null;fdEns(F);F.mkt={q:QS(),l:[]};try{fdUlke(F)}catch(e){}F.fx=null;try{ioFix(F)}catch(e){}add('happy',8);
   log(`✈️ ${eski}'den ${o.c}'e transfer oldun. ${o.yil} yıllık sözleşme, yıllık ${fmt(o.w)}, imza parası ${fmt(im)}${F.men?' (menajer komisyonu düşüldü)':''}.`,'gold');if(o.lv>=4)news(`${S.first} ${S.last} ${o.c} ile anlaştı`,o.lv===5?3:2)}
 ACT.fd=a=>{const F=S.fut;if(!F||F.ret||F.youth)return;fdEns(F);const p=String(a).split(':'),op=p[0],x=p[1],y=p[2];const back=k=>setTimeout(()=>{if(!Q.length)openSheet(k)},60);
   /* kramponlar */
@@ -9667,7 +9688,7 @@ ACT.fd=a=>{const F=S.fut;if(!F||F.ret||F.youth)return;fdEns(F);const p=String(a)
     return}
   /* transfer teklifi */
   if(op==='tek'){const M_=fdMkt(F),o=M_.l[+x];if(!o)return;closeSheet();const K=FKL[o.lv];
-    return queue({nofb:true,back:'fdmarket',title:`✈️ ${o.c}`,text:`${K.n} · ${o.yil} yıllık sözleşme · yıllık <b>${fmt(o.w)}</b><br>Rolün: ${o.rol==='ilk'?'İlk on bir':o.rol==='rot'?'Rotasyon':'Yedek'}`,choices:[
+    return queue({nofb:true,back:'fdmarket',title:`✈️ ${o.c}`,text:`${o.lv===5?fdUlkeOf(o.c).ic+' '+fdUlkeOf(o.c).n+' · ':''}${K.n} · ${o.yil} yıllık sözleşme · yıllık <b>${fmt(o.w)}</b>${o.lv===5&&S.city!==fdSehir(o.c).id?'<br>Kabul edersen '+fdSehir(o.c).n+' şehrine taşınırsın; ailen ve dostların Türkiye\'de kalır.':''}<br>Rolün: ${o.rol==='ilk'?'İlk on bir':o.rol==='rot'?'Rotasyon':'Yedek'}`,choices:[
       {t:'Kabul et',sub:`İmza parası ${fmt(Math.round(o.w*.3))}`,fn:()=>{fdTransfer(F,o);back('futkar')}},
       {t:'Daha yüksek maaş iste',fn:()=>{if(ch(F.men?.75:.55)){o.w=Math.round(o.w*1.15/1000)*1000;fdSon('✈️ Pazarlık',`${o.c} teklifini yıllık ${fmt(o.w)}'ye çıkardı.`,'good','fdmarket')}else{M_.l.splice(+x,1);fdSon('✈️ Pazarlık',`${o.c} masadan kalktı.`,'bad','fdmarket')}}},
       {t:'Reddet',fn:()=>{M_.l.splice(+x,1);F.yon=clamp(F.yon+2);F.tar=clamp(F.tar+2);back('fdmarket')}}]})}
@@ -9694,6 +9715,7 @@ function fdH(F){fdEns(F);const kim=fdKim(F),mk=fdMkt(F),bt=F.bt||0;let h='<div c
   h+=row('data-go="fdkulup"','🏢','Kulüp ve taraftar',`Yönetim ${fdRad(F.yon).toLocaleLowerCase('tr-TR')} · taraftar ${fdRad(F.tar).toLocaleLowerCase('tr-TR')}${F.tlist?' · transfer listesindesin':''}`,'›',false);
   h+=row('data-go="fdmarket"','✈️','Transfer marketi',fdPen()?`${fdPenAd()} · ${mk.l.length} teklif`:'Transfer dönemi kapalı · yazın ve kışın açılır','›',false);
   h+=`<button class="row" data-go="fdkramp"><span class="ic">${fdKImg(bt)}</span><span class="tx"><b>Kramponlar</b><span>Ayağında: ${FDK[bt].ad}${fdKK(bt)<1?' · yıpranmış':''}</span></span><span class="rt">›</span></button>`;
+  if(F.fcity&&S.city===F.fcity){const c=CITY();h+=row('data-go="sehir"',c.fl,`Yaşadığın şehir: ${c.n}`,'Ev, araba, ailenle ve dostlarınla bağ, uçakla ziyaret','›',false)}
   h+=`<p class="note">Bu çeyrek ${fdLeft()>50?'sınırsız':fdLeft()} görüşme hakkın var.</p>`;return h}
 EXTRA.fdtakim=()=>{const F=S.fut;fdEns(F);let h=`<p class="note">Takım içi uyum maçlardaki pas ve asistlere yansır. Bir arkadaşına dokun.</p>`;
   F.tm.slice().sort((a,b)=>b.rel-a.rel).forEach(t=>h+=row(`data-x="fd:tm:${t.id}"`,t.tip==='kaptan'?'©️':t.tip==='yildiz'?'⭐':'👟',t.ad,`${PNM[t.pos]} · ${t.yas} · ${FDTIP[t.tip]} · aranız ${fdRad(t.rel).toLocaleLowerCase('tr-TR')}`,'›',false));return['👟 Takım arkadaşları',h]};
@@ -9711,7 +9733,7 @@ EXTRA.fdmarket=()=>{const F=S.fut;fdEns(F);const mk=fdMkt(F);let h='';
   if(!fdPen())return['✈️ Transfer marketi','<p class="note">Transfer dönemi kapalı. Pencere yazın ve kışın açılır; o çeyrek gelen teklifler burada listelenir.</p>'+(F.tlist?'<p class="note">Transfer listesindesin; pencere açılınca daha çok kulüp arayacak.</p>':'')];
   h+=`<p class="note">${fdPenAd()}. Teklif sayısı maç puanlarına, gücüne, menajerine ve transfer listesinde olup olmamana bağlı.</p>`;
   if(!mk.l.length)h+='<p class="note">Bu dönem sana teklif gelmedi.</p>';
-  mk.l.forEach((o,i)=>h+=row(`data-x="fd:tek:${i}"`,o.lv>F.lv?'⬆️':o.lv<F.lv?'⬇️':'↔️',o.c,`${FKL[o.lv].n} · ${o.rol==='ilk'?'İlk on bir':o.rol==='rot'?'Rotasyon':'Yedek'} · ${o.yil} yıl`,fmtS(o.w),false));return['✈️ Transfer marketi',h]};
+  mk.l.forEach((o,i)=>h+=row(`data-x="fd:tek:${i}"`,o.lv===5?fdUlkeOf(o.c).ic:o.lv>F.lv?'⬆️':o.lv<F.lv?'⬇️':'↔️',o.c,`${o.lv===5?fdUlkeOf(o.c).n+' · ':''}${FKL[o.lv].n} · ${o.rol==='ilk'?'İlk on bir':o.rol==='rot'?'Rotasyon':'Yedek'} · ${o.yil} yıl`,fmtS(o.w),false));return['✈️ Transfer marketi',h]};
 EXTRA.fdkramp=()=>{const F=S.fut;let h=`<p class="note">Normal kramponlar oyun parasıyla alınır, her maçta biraz yıpranır; %70'i geçince etkisi yarıya iner, %100'de biter. Özel kramponlar 🎟 biletle alınır ve yıpranmaz. Biletin: <b>${tix()}</b></p>`;
   FDKS.forEach(i=>{const b=FDK[i],own=fdKSahip(F,i),on=(F.bt||0)===i;let rt,act;
     if(on){rt='Ayağında';act='';}else if(own){rt='Giy';act=`data-x="fd:kgiy:${i}"`}else{rt=b.d90?`🎟 ${FD90.t}+`:b.t?`🎟 ${b.t}`:fmtS(M(b.f));act=`data-x="fd:kal:${i}"`}
@@ -11222,20 +11244,20 @@ function dvDip(id,op){const c=DVUf(id),x=dvR(id),back=()=>setTimeout(()=>{if(!Q.
     ...(c.real?[
       {t:'Resmî ziyaret',sub:fmtS(M(5e7))+' hazineden',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();dvHzOde(M(5e7));sySon('✈️ Resmî ziyaret',syUyg(dvZar([{p:.7,f:()=>dvRel(id,R(6,12)),h:R(0,2),t:`${c.n} ziyaretin verimli geçti; yeni iş birliği alanları konuşuldu.`},{p:.3,c:'dim',f:()=>dvRel(id,2),t:'Görüşmeler nazik ama sonuçsuz geçti.'}])),back)}},
       {t:x.tic>=3?'Ticaret anlaşmaları tam':'Ticaret anlaşması imzala',dis:x.tic>=3||x.r<15||syLeft()<=0,sub:x.r<15?'İlişkiler buna yetecek kadar iyi değil':'',fn:()=>{if(!syUse())return back();sySon('🤝 Ticaret',syUyg(dvZar([{p:.7,f:()=>{x.tic++;dvRel(id,4);dvAdd('eko',c.g/30)},t:`${c.n} ile yeni ticaret anlaşması imzalandı.`},{p:.3,c:'dim',f:()=>dvRel(id,1),t:'Müzakereler bir sonraki tura kaldı.'}])),back)}},
-      {t:'Yatırım daveti',sub:'Türkiye\'ye yatırım için heyet gönder',dis:x.r<30||syLeft()<=0,fn:()=>{if(!syUse())return back();sySon('🏭 Yatırım',syUyg(dvZar([{p:.55,f:()=>{dvAdd('eko',2);dvHzOde(-M(2e10))},h:1,t:`${c.n}'den büyük bir fabrika yatırımı geldi.`},{p:.45,c:'dim',t:'Yatırımcılar "değerlendiriyoruz" dedi.'}])),back)}},
-      {t:'İnsani yardım gönder',sub:fmtS(M(5e9))+' hazineden',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();dvHzOde(M(5e9));sySon('📦 Yardım',syUyg({f:()=>{dvRel(id,R(5,9));dvAdd('dis',1)},t:`Yardımın ${c.n}'de takdirle karşılandı.`}),back)}}]:
+      {t:'Yatırım daveti',sub:'Türkiye\'ye yatırım için heyet gönder',dis:x.r<30||syLeft()<=0,fn:()=>{if(!syUse())return back();sySon('🏭 Yatırım',syUyg(dvZar([{p:.55,f:()=>{dvAdd('eko',2);dvHzOde(-M(2e10))},h:1,t:`${trDen(c.n)} büyük bir fabrika yatırımı geldi.`},{p:.45,c:'dim',t:'Yatırımcılar "değerlendiriyoruz" dedi.'}])),back)}},
+      {t:'İnsani yardım gönder',sub:fmtS(M(5e9))+' hazineden',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();dvHzOde(M(5e9));sySon('📦 Yardım',syUyg({f:()=>{dvRel(id,R(5,9));dvAdd('dis',1)},t:`Yardımın ${trDe(c.n)} takdirle karşılandı.`}),back)}}]:
     sav?[{t:'Savaş masasına dön',fn:()=>dvSavasMenu()}]:[
     {t:'Resmî ziyaret',sub:fmtS(M(5e7))+' hazineden',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();dvHzOde(M(5e7));sySon('✈️ Resmî ziyaret',syUyg(dvZar([{p:.62,f:()=>{dvRel(id,R(8,14));dvGer(id,-8)},h:R(0,2),t:`${c.n} ziyaretin sıcak geçti; ortak basın toplantısında el sıkıştınız.`},{p:.23,c:'dim',f:()=>dvRel(id,2),t:'Görüşmeler nazik ama sonuçsuz geçti.'},{p:.15,c:'bad',f:()=>{dvRel(id,-6)},h:-1,t:'Protokolde yaşanan bir gaf diplomatik krize dönüştü.'}])),back)}},
     {t:x.tic>=3?'Ticaret anlaşmaları tam':'Ticaret anlaşması imzala',dis:x.tic>=3||x.r<15||!!x.yap||syLeft()<=0,sub:x.r<15?'İlişkiler buna yetecek kadar iyi değil':'',fn:()=>{if(!syUse())return back();sySon('🤝 Ticaret',syUyg(dvZar([{p:.7,f:()=>{x.tic++;dvRel(id,4);dvAdd('eko',c.g/30)},t:`${c.n} ile yeni ticaret anlaşması imzalandı. İhracatçılar sevindi.`},{p:.3,c:'dim',f:()=>dvRel(id,1),t:'Müzakereler tarım ürünlerinde tıkandı; imza bir sonraki tura kaldı.'}])),back)}},
     {t:x.itt?'İttifakı sonlandır':'Savunma işbirliği ve ittifak',dis:(!x.itt&&x.r<55)||syLeft()<=0,sub:!x.itt&&x.r<55?'Bunun için ilişkilerin çok yakın olmalı':'',fn:()=>{if(!syUse())return back();if(x.itt){x.itt=0;dvRel(id,-15);return sySon('🛡 İttifak',syUyg({c:'dim',t:`${c.n} ile ittifak sona erdi.`}),back)}
       x.itt=1;dvRel(id,6);dvAdd('ord',3);(DVRAK[id]||[]).forEach(z=>{dvRel(z,-10);dvGer(z,8)});sySon('🛡 İttifak',syUyg({t:`${c.n} ile savunma ittifakı imzalandı.${(DVRAK[id]||[]).length?` ${DVRAK[id].map(z=>DVUf(z).n).join(' ve ')} bu adımı düşmanca buldu.`:''}`}),back)}},
-    {t:'İnsani yardım gönder',sub:fmtS(M(5e9))+' hazineden',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();dvHzOde(M(5e9));sySon('📦 Yardım',syUyg({f:()=>{dvRel(id,R(8,12));dvAdd('dis',2)},t:`Yardım uçakları ${c.n}'e indi. Halkı Türkiye'ye teşekkür etti.`}),back)}},
+    {t:'İnsani yardım gönder',sub:fmtS(M(5e9))+' hazineden',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();dvHzOde(M(5e9));sySon('📦 Yardım',syUyg({f:()=>{dvRel(id,R(8,12));dvAdd('dis',2)},t:`Yardım uçakları ${trYe(c.n)} indi. Halkı Türkiye'ye teşekkür etti.`}),back)}},
     {t:'Büyükelçiyi çağırıp nota ver',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();sySon('📜 Nota',syUyg(dvZar([{p:.55,h:R(1,2),f:()=>{dvRel(id,-6);dvGer(id,6)},t:`Sert notan ${c.n} basınında manşet oldu. İçeride destek gördün.`},{p:.45,c:'bad',f:()=>{dvRel(id,-12);dvGer(id,12)},t:`${c.n} misilleme olarak bizim büyükelçimizi çağırdı. Gerilim tırmanıyor.`}])),back)}},
-    {t:x.yap?'Yaptırımları kaldır':'Yaptırım uygula',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();if(x.yap){x.yap=0;dvRel(id,10);dvGer(id,-10);return sySon('📉 Yaptırım',syUyg({t:`${c.n}'e yönelik yaptırımlar kaldırıldı.`}),back)}x.yap=1;x.tic=Math.max(0,x.tic-1);dvRel(id,-20);dvGer(id,15);dvAdd('eko',-c.g/40);dvAdd('dis',c.g>70?-2:1);sySon('📉 Yaptırım',syUyg({c:'dim',t:`${c.n}'e ekonomik yaptırımlar başladı. Karşı taraf misilleme sinyali verdi.`}),back)}},
+    {t:x.yap?'Yaptırımları kaldır':'Yaptırım uygula',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();if(x.yap){x.yap=0;dvRel(id,10);dvGer(id,-10);return sySon('📉 Yaptırım',syUyg({t:`${trYe(c.n)} yönelik yaptırımlar kaldırıldı.`}),back)}x.yap=1;x.tic=Math.max(0,x.tic-1);dvRel(id,-20);dvGer(id,15);dvAdd('eko',-c.g/40);dvAdd('dis',c.g>70?-2:1);sySon('📉 Yaptırım',syUyg({c:'dim',t:`${trYe(c.n)} ekonomik yaptırımlar başladı. Karşı taraf misilleme sinyali verdi.`}),back)}},
     ...(x.ger>=55&&!x.itt?[{t:'Ültimatom ver',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();const ust=dvU().ord+dvKG('gk')*10-c.g;sySon('⚠️ Ültimatom',syUyg(dvZar([{p:clamp(.45+ust/150,.1,.85),h:R(3,6),f:()=>{dvRel(id,-8);dvGer(id,-30);dvAdd('dis',-1)},t:`${c.n} geri adım attı ve sınırdaki birliklerini çekti.`},{p:.4,c:'bad',f:()=>{dvRel(id,-15);dvGer(id,25)},t:`${c.n} ültimatomu reddetti ve sınıra yığınak yapmaya başladı.`}])),back)}}]:[]),
     ...(x.ger>=70&&!x.itt?[{t:'Meclis\'ten savaş tezkeresi iste',sub:'Savaş hâli ilanına TBMM karar verir',dis:syLeft()<=0,fn:()=>{if(!syUse())return back();dvTezkere(id)}}]:[])]),
     {t:'Geri',fn:back}]})}}
-function dvTezkere(id){const c=DVUf(id);const b={id:'tezkere',n:`${c.n}'e karşı savaş hâli tezkeresi`,ic:'🎖',w:{guv:1,ozg:-.3,ref:-.2},e:{},pop:0};
+function dvTezkere(id){const c=DVUf(id);const b={id:'tezkere',n:`${trYe(c.n)} karşı savaş hâli tezkeresi`,ic:'🎖',w:{guv:1,ozg:-.3,ref:-.2},e:{},pop:0};
   const r=tbOyla(b,tbIkt(),{ext:{[tbIkt()]:.3}});tbKayit(r);
   if(!r.ok){syAdd('halk',R(-1,2));return queue({nofb:true,title:'🎖 Tezkere reddedildi',text:tbSonucH(r,'Meclis savaş hâli ilanına onay vermedi. Diplomatik yollar açık kalıyor.'),choices:[{t:'Devam',fn:()=>afterChange()}]})}
   const W=syW();W.savas={c:id,q:QS(),cep:50,t:0};dvR(id).tic=0;syAdd('halk',R(3,7));news(`Türkiye ile ${c.n} arasında savaş hâli`,5);syGec(`${c.n} ile savaş başladı`);
@@ -11250,10 +11272,10 @@ function dvSavasMenu(){const W=syW(),v=W.savas;if(!v)return;const c=DVUf(v.c),U=
     {t:'Taarruz emri ver',sub:fmtS(M(6e10))+' hazineden',fn:()=>dene('taarruz')},
     {t:'Savunmada kal',sub:fmtS(M(3e10))+' hazineden',fn:()=>dene('savunma')},
     {t:'Ateşkes teklif et',fn:()=>{const k=clamp(.25+(v.cep-50)/80+dvBonus()+v.t*.05,.05,.9);if(ch(k)){dvBaris('ateskes')}else{log(`${c.n} ateşkes teklifini reddetti.`,'bad');syAdd('halk',-1);afterChange()}}},
-    {t:'Arabulucu ülke iste',fn:()=>{const a=DVU.filter(z=>z.id!==v.c&&dvR(z.id).r>=25).sort((p,q)=>q.g-p.g)[0];if(!a){toast('Arabuluculuk yapacak kadar yakın bir ülke yok');return}if(ch(.45+dvBonus())){dvRel(a.id,4);dvBaris('arabulucu',a)}else{log(`${a.n}'in arabuluculuğu sonuç vermedi.`,'dim');afterChange()}}}]})}
+    {t:'Arabulucu ülke iste',fn:()=>{const a=DVU.filter(z=>z.id!==v.c&&dvR(z.id).r>=25).sort((p,q)=>q.g-p.g)[0];if(!a){toast('Arabuluculuk yapacak kadar yakın bir ülke yok');return}if(ch(.45+dvBonus())){dvRel(a.id,4);dvBaris('arabulucu',a)}else{log(`${trIn(a.n)} arabuluculuğu sonuç vermedi.`,'dim');afterChange()}}}]})}
 function dvSavasBitti(){const W=syW(),v=W.savas;if(!v)return false;const c=DVUf(v.c);
   if(v.cep>=85){W.savas=null;dvRel(c.id,-30);dvR(c.id).ger=25;syAdd('halk',R(10,15));dvAdd('ord',3);dvAdd('dis',-2);add('respect',8);news(`${c.n} masaya oturdu: savaş Türkiye'nin üstünlüğüyle bitti`,5);syGec(`${c.n} savaşı zaferle bitti`);queue({nofb:true,title:'🎖 Savaş bitti',text:`${c.n} barış görüşmelerini kabul etti. Anlaşma senin şartlarınla imzalandı. Şehirlerde bayraklar asıldı.`,choices:[{t:'Devam',fn:()=>afterChange()}]});return true}
-  if(v.cep<=15){W.savas=null;dvRel(c.id,-20);dvR(c.id).ger=40;syAdd('halk',-R(15,22));dvAdd('ord',-10);dvAdd('eko',-5);news(`Ağır bedelli ateşkes: ${c.n} savaşı`,5);syGec(`${c.n} savaşı ağır kayıpla bitti`);queue({nofb:true,title:'🎖 Ağır ateşkes',text:`Cephe çöktü. ${c.n}'in şartlarıyla ateşkes imzalamak zorunda kaldın. Muhalefet istifanı istiyor.`,choices:[{t:'Devam',fn:()=>afterChange()}]});return true}return false}
+  if(v.cep<=15){W.savas=null;dvRel(c.id,-20);dvR(c.id).ger=40;syAdd('halk',-R(15,22));dvAdd('ord',-10);dvAdd('eko',-5);news(`Ağır bedelli ateşkes: ${c.n} savaşı`,5);syGec(`${c.n} savaşı ağır kayıpla bitti`);queue({nofb:true,title:'🎖 Ağır ateşkes',text:`Cephe çöktü. ${trIn(c.n)} şartlarıyla ateşkes imzalamak zorunda kaldın. Muhalefet istifanı istiyor.`,choices:[{t:'Devam',fn:()=>afterChange()}]});return true}return false}
 function dvBaris(k,a){const W=syW(),v=W.savas;if(!v)return;const c=DVUf(v.c);W.savas=null;dvR(c.id).ger=35;dvRel(c.id,10);syAdd('halk',v.cep>=55?R(3,6):-R(1,4));dvAdd('dis',3);news(`${c.n} ile ateşkes${a?`: arabulucu ${a.n}`:''}`,4);syGec(`${c.n} ile ateşkes`);log(`🕊 ${c.n} ile ateşkes imzalandı${a?`; masayı ${a.n} kurdu`:''}.`,'good');afterChange()}
 function dvSavasQ(){const W=syW(),v=W.savas;if(!v)return;if(!dvCB()){W.savas=null;log(`🕊 Yeni yönetim ${DVUf(v.c).n} ile ateşkes imzaladı.`,'dim');return}
   dvHzOde(M(4e10));dvAdd('eko',-1.5);syAdd('halk',v.t<2?1:-2);const c=DVUf(v.c);v.cep=clamp(v.cep+(dvU().ord-c.g)/20+R(-4,3));if(dvSavasBitti())return;if((v.son||-1)!==QS())dvSavasMenu()}
@@ -11262,7 +11284,7 @@ const DVKRIZ=[
  {id:'sinir',f:c=>c.komsu,t:c=>`${c.n} sınırındaki karakolumuza taciz ateşi açıldı. Can kaybı yok; komutanlar talimat bekliyor.`},
  {id:'deniz',f:c=>c.id==='helvara'||c.g>=70,t:c=>`${c.n} savaş gemileri, araştırma gemimizi karasularının hemen dışında durdurmaya çalıştı.`},
  {id:'diplomat',f:()=>true,t:c=>`${c.n}, Türkiye'nin iki diplomatını "istenmeyen kişi" ilan etti.`},
- {id:'siber',f:c=>c.g>=40,t:c=>`Kamu kurumlarına yapılan büyük bir siber saldırının izleri ${c.n}'e çıkıyor.`},
+ {id:'siber',f:c=>c.g>=40,t:c=>`Kamu kurumlarına yapılan büyük bir siber saldırının izleri ${trYe(c.n)} çıkıyor.`},
  {id:'enerji',f:c=>c.id==='kuzey'||c.id==='zerhan',t:c=>`${c.n}, "teknik sorun" gerekçesiyle Türkiye'ye enerji akışını kıstı. Kış kapıda.`},
  {id:'hava',f:c=>c.komsu||c.g>=80,t:c=>`${c.n} savaş uçakları hava sahamızı ihlal etti.`}];
 function dvKriz(){const cand=DVU.filter(c=>!dvR(c.id).itt);if(!cand.length)return;const tot=cand.reduce((t,c)=>t+dvR(c.id).ger+5,0);let r=Math.random()*tot,c=cand[0];for(const z of cand){r-=dvR(z.id).ger+5;if(r<=0){c=z;break}}
