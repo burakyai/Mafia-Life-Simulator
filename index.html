@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.17-1445';
+const APPV='2026.12.17-1715';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -9511,6 +9511,18 @@ const fkWage=F=>Math.round(pVal(F.r,S.age)*.12*(1+Math.max(0,F.r-72)/14)*(F.lv==
 const fkClubN=lv=>lv===5?pick(EUT):`${pick(TOWNS)} ${pick(SUF)}`;
 const fkAct=()=>S.fut&&!S.fut.ret;const fkPro=()=>!!(S&&S.fut&&!S.fut.ret&&!S.fut.youth);
 function fkQuitJob(){if(!S.job)return;const n=S.job.n;try{if(S.job.id==='avukat'&&S.av)avEnd();else if(S.yol==='polis')polEnd();else S.job=null}catch(e){S.job=null}if(S.job)S.job=null;log(`Profesyonel futbolcu oldun; ${n} işinden ayrıldın.`,'dim')}
+/* İşler ekranındaki futbol bölümü: altyapı, amatör kulüp, GM */
+function fkIsH(){const F=S.fut,amOk=S.age>=16&&S.age<=28&&!S.abroad&&(!F||F.fail);let h='';
+  if(F&&!F.fail)h+=row('data-go="futkar"','⚽',F.ret?'Futbol kariyerin':`${F.club} · ${PNM[F.pos]}`,F.ret?`${F.apps} maç · ${F.g} gol`:`Güç ${F.r} · ${FKL[F.lv].n}${F.youth?' altyapısı':''}`,'›',false);
+  else if(S.age>=8&&S.age<=16&&!S.abroad)h+=row('data-x="futk:try"','⚽','Altyapı seçmelerine git',(S.futTry||0)>=3?'Üç kez denedin':'Yeteneğin varsa bir kulübün altyapısına alınırsın','›',(S.futTry||0)>=3||S.futQ===S.age);
+  if(amOk)h+=row('data-x="futk:amator"','🥅','Amatör kulübe yazıl','Amatör ligde başla; iyi oynarsan üst liglerden teklif gelir','›',false);
+  if(gmOK()&&!S.abroad&&S.age>=8){h+=row('data-x="futk:gmpot"','🛠','GM: Futbol yeteneği',S.futPot==null?'Henüz belirlenmedi':`Şu an ${S.futPot}`,'›',false);if(!F&&(S.futTry||0)>0)h+=row('data-x="futk:gmtry"','🛠','GM: Seçme haklarını sıfırla',`${S.futTry} kez denedin`,'›',false);if(F&&!F.ret)h+=row('data-x="futk:gmguc"','🛠','GM: Futbolcu gücü',`Güç ${F.r} · potansiyel ${F.pot}`,'›',false)}
+  return h?'<div class="sec">Futbol</div>'+h:''}
+const fkPotAl=()=>{if(S.futPot==null)S.futPot=Math.round(clamp(58+gauss()*13+(S.health-60)/8,40,97));return S.futPot};
+function fkAmator(){if(S.age<16||S.age>28||S.abroad||(S.fut&&!S.fut.fail))return;closeSheet();fkPotAl();let okul=false;try{const O=okulEns();okul=!!(O&&O.kl==='futbol')}catch(e){}
+  queue({nofb:true,title:'🥅 Amatör kulüp',text:'Semtin amatör takımı oyuncu arıyor. Antrenmanlar akşamları, maçlar hafta sonu. Hangi mevkide oynamak istersin?',choices:[...['FV','OS','DF','KL'].map(pos=>({t:PNM[pos],fn:()=>{
+    const r=Math.round(clamp(24+(S.futPot-40)*.45+Math.min(S.age,22)*.9+(okul?4:0)+R(0,5),25,62));const F={pos,r,pot:Math.max(S.futPot,r+2),club:fkClubN(0),lv:0,youth:false,amator:1,apps:0,g:0,a:0,caps:0,tr:0,wage:0,con:2,inj:0,foc:'norm',hist:[]};F.wage=Math.max(M(24000),fkWage(F));S.fut=F;
+    add('happy',5);log(`🥅 ${F.club} amatör takımına ${PNM[pos].toLocaleLowerCase('tr-TR')} olarak yazıldın. Yıllık ${fmt(F.wage)} harçlık.`,'gold');try{ioFix(F)}catch(e){}afterChange()}})),{t:'Vazgeç',fn:()=>{}}]})}
 function fkTry(){if(S.fut||S.age<8||S.age>16||S.futQ===S.age)return;closeSheet();S.futQ=S.age;S.futTry=(S.futTry||0)+1;if(S.futPot==null)S.futPot=Math.round(clamp(58+gauss()*13+(S.health-60)/8,40,97));
   const ok=S.futPot>=66||(S.futTry>=2&&S.futPot>=60);
   if(!ok){add('happy',-3);log('⚽ Altyapı seçmelerine katıldın. Hocalar "Seneye yine gel" dedi.','dim');return queue({nofb:true,title:'⚽ Altyapı seçmeleri',text:`Yüzlerce çocukla sahaya çıktın. Antrenör listeyi okudu; adın yoktu.${S.futTry>=3?' Hoca omzuna dokundu: "Evladım, futbol herkese göre değil."':' "Seneye yine gel" dediler.'}`,choices:[{t:'Eve dön',fn:()=>afterChange()}]})}
@@ -9551,7 +9563,10 @@ EXTRA.futkar=()=>{const F=S.fut;if(!F)return['Futbol',''];const K=FKL[F.lv];let 
   h+='<div class="sec">Bu dönem neye ağırlık vereceksin?</div>'+[['ekstra','🏋️','Ekstra antrenman','Herkes gittikten sonra sahada kal'],['norm','⚽','Normal program','Hocanın dediğini yap'],['gece','🌃','Hayatın tadını çıkar','Antrenman sonrası şehre in']].map(([k,ic,n,d])=>row(`data-x="futk:foc:${k}"`,ic,n,d,F.foc===k?'✓':'',false)).join('');
   if(!F.youth)h+='<p class="note">Sözleşmen gereği futbolu bırakana kadar başka bir işte çalışamazsın.</p><div class="sec">Kariyer</div>'+row('data-x="futk:ret"','👋','Futbolu bırak','Jübile yap','',false);
   if(F.hist.length)h+=`<p class="note">Geçmiş kulüpler: ${F.hist.join(', ')}.</p>`;return['⚽ Futbol kariyerin',h]};
-ACT.futk=a=>{const F=S.fut;if(a==='try')return fkTry();if(!F||F.ret)return;const [op,v]=a.split(':');if(op==='foc'){F.foc=v;return done()}
+ACT.futk=a=>{const F=S.fut;if(a==='try')return fkTry();if(a==='amator')return fkAmator();
+  if(a==='gmpot'){if(!gmOK())return;closeSheet();const cur=fkPotAl();return dvNum('🛠 Futbol yeteneği',cur,v=>{S.futPot=Math.max(20,v);if(S.fut&&!S.fut.ret){S.fut.pot=Math.max(S.futPot,S.fut.r)}toast(`Futbol yeteneği ${S.futPot}`);afterChange()},'is',99)}
+  if(a==='gmtry'){if(!gmOK())return;S.futTry=0;S.futQ=null;toast('Seçme hakların sıfırlandı');return done()}
+  if(a==='gmguc'){if(!gmOK()||!F||F.ret)return;closeSheet();return dvNum('🛠 Futbolcu gücü',F.r,v=>{F.r=Math.max(20,v);F.pot=Math.max(F.pot,F.r);if(F.fx&&F.fx.q===QS())F.fx=null;try{ioFix(F)}catch(e){}afterChange()},'futkar',99)}if(!F||F.ret)return;const [op,v]=a.split(':');if(op==='foc'){F.foc=v;return done()}
   if(op==='ret'){closeSheet();queue({nofb:true,back:'futkar',title:'Futbolu bırak',text:'Kramponları asarsan geri dönüş yok.',choices:[{t:'Jübile yap',fn:()=>fkRet(F,false)},{t:'Vazgeç',fn:()=>{}}]})}};
 
 /* ============ İlk Onbir maç motoru: profesyonel futbolcuyken her çeyrek 5 maç ============ */
@@ -9832,7 +9847,7 @@ function openSheet(k){if(k==='gard')k='insan';if(typeof k==='string'&&/^bk_my\d+
     if(S.abroad)h+='<p class="note">Yurt dışındasın. Suç işleri Türkiye\'ye dönünce açılır.</p>';
     if(S.jail){h+='<div class="sec">Koğuş</div>';JAIL.filter(a=>!a.prem||S.premium).forEach(a=>{const c=a.dyn?Math.round(a.dyn()):0;h+=row(`data-j="${a.id}"`,a.ic,a.n,a.d,c?fmtS(c):'',(c&&cashA()<c)||(!S.premium&&HEALIDS.includes(a.id)&&healLeft()<=0))})}
     else{
-      if(S.fut)h+='<div class="sec">Futbol</div>'+row('data-go="futkar"','⚽',S.fut.ret?'Futbol kariyerin':`${S.fut.club} · ${PNM[S.fut.pos]}`,S.fut.ret?`${S.fut.apps} maç · ${S.fut.g} gol`:`Güç ${S.fut.r} · ${FKL[S.fut.lv].n}${S.fut.youth?' altyapısı':''}`,'›',false);else if(S.age>=8&&S.age<=16&&!S.abroad)h+='<div class="sec">Futbol</div>'+row('data-x="futk:try"','⚽','Altyapı seçmelerine git',(S.futTry||0)>=3?'Üç kez denedin':'Yeteneğin varsa bir kulübün altyapısına alınırsın','›',(S.futTry||0)>=3||S.futQ===S.age);
+      h+=fkIsH();
       if(!S.abroad)h+=myBizH();
       if(inSchool()){const O=okulEns();h+='<div class="sec">Okul</div>'+row('data-go="okul"','🎒',O.n,`Not ${O.not} · ${okPopT(O.pop)}`,'›',false)}
       if(S.age>=16&&S.age<=40){const g=(S.grads||[]).length;h+=(inSchool()?'':'<div class="sec">Eğitim</div>')+row('data-go="egitim"','🎓',S.edu?'Üniversite: '+DEPTS.find(x=>x.id===S.edu.d).n:'Üniversite ve sınav',S.edu?`Mezuniyete ${fmtJ(S.edu.left/4)} kaldı`:!hasDip()?(S.age<18&&S.school===true?'Sınava şimdiden hazırlan':'Önce lise diploması: okula dön ya da açık lise'):S.puanY===S.age?`Bu yılki puanın ${S.puan} · Bölüm seç`:`Hazırlık %${Math.round(S.prep||0)} · Sınava gir, bölüm seç${g?' · '+g+' diploman var':''}`,'›',false)}
