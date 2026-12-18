@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.17-2045';
+const APPV='2026.12.18-2110';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -9623,12 +9623,41 @@ function fdKMac(F,oyn){const i=F.bt||0;if(!i||!oyn)return '';const b=FDK[i];if(b
 /* ---- Kulüp içi dünya ---- */
 const FDTIP={kaptan:'Kaptan',yildiz:'Takımın yıldızı',genc:'Genç yetenek',emektar:'Emektar',kiskanc:'Kıskanç',sakaci:'Şakacı',sessiz:'Sessiz'};
 const FDSTIL={disiplin:'Disiplinli',hucum:'Hücumcu',genc:'Gençlere şans veren',tecrube:'Tecrübeye güvenen'};
-const fdAd=()=>`${pick(NAMES)} ${pick(SURN)}`;
+/* Avrupa kulüplerinde yerel isimler: şehir -> isim havuzu (uydurma birleşimler, gerçek oyuncu değil) */
+const FDAD={
+ es:[['Javier','Sergio','Álvaro','Pablo','Diego','Raúl','Iker','Marcos','Adrián','Rubén','Hugo','Mario','Daniel','Carlos'],['García','Martínez','López','Sánchez','Romero','Navarro','Torres','Ruiz','Ortega','Molina','Delgado','Castro','Herrera','Vidal']],
+ fr:[['Lucas','Théo','Hugo','Mathis','Antoine','Julien','Maxime','Nathan','Bastien','Romain','Clément','Yanis','Quentin','Florian'],['Moreau','Lefèvre','Garnier','Fournier','Girard','Bonnet','Dupont','Lambert','Rousseau','Mercier','Blanc','Faure','Chevalier','Leroy']],
+ pt:[['João','Tiago','Rúben','Diogo','André','Gonçalo','Rafael','Bruno','Nuno','Pedro','Vasco','Miguel','Duarte','Rodrigo'],['Silva','Santos','Ferreira','Pereira','Costa','Oliveira','Carvalho','Rodrigues','Almeida','Sousa','Pinto','Gomes','Lopes','Marques']],
+ de:[['Lukas','Jonas','Leon','Felix','Tim','Niklas','Maximilian','Jan','Florian','Moritz','Tobias','Paul','Fabian','Sebastian'],['Müller','Schmidt','Schneider','Fischer','Weber','Becker','Hoffmann','Wagner','Koch','Richter','Klein','Wolf','Neumann','Krüger']],
+ it:[['Lorenzo','Matteo','Alessandro','Andrea','Davide','Federico','Riccardo','Simone','Marco','Gianluca','Nicolò','Tommaso','Luca','Stefano'],['Rossi','Russo','Ferrari','Esposito','Bianchi','Romano','Colombo','Ricci','Marino','Greco','Bruno','Gallo','Conti','De Luca']],
+ sc:[['Callum','Ryan','Liam','Scott','Jamie','Craig','Ross','Euan','Lewis','Connor','Fraser','Kieran','Ewan','Grant'],['MacLeod','Campbell','Stewart','Robertson','Murray','Fraser','Reid','Ross','Paterson','Hamilton','Kerr','Wallace','Burns','Mackay']],
+ be:[['Arthur','Louis','Jules','Thibault','Wout','Jens','Kobe','Senne','Brecht','Maxim','Robbe','Lars','Victor','Simon'],['Peeters','Janssens','Maes','Jacobs','Mertens','Willems','Claes','Goossens','Wouters','De Smet','Dubois','Lambrecht','Vermeulen','Hermans']],
+ cz:[['Jakub','Tomáš','Ondřej','Lukáš','Matěj','Vojtěch','Filip','Adam','Patrik','Dominik','Jan','Michal','David','Martin'],['Novák','Svoboda','Dvořák','Černý','Procházka','Kučera','Veselý','Horák','Němec','Marek','Pokorný','Král','Beneš','Fiala']],
+ dk:[['Mads','Rasmus','Frederik','Mikkel','Andreas','Kasper','Jonas','Emil','Oliver','Magnus','Christian','Simon','Nikolaj','Jesper'],['Jensen','Nielsen','Hansen','Pedersen','Andersen','Christensen','Larsen','Sørensen','Rasmussen','Jørgensen','Madsen','Kristensen','Olsen','Poulsen']],
+ ch:[['Luca','Noah','Fabian','Nico','Silvan','Remo','Joel','Yannick','Dario','Kevin','Michel','Cédric','Marco','Severin'],['Meier','Keller','Huber','Brunner','Baumann','Frei','Gerber','Moser','Widmer','Steiner','Zimmermann','Bühler','Graf','Roth']],
+ rs:[['Nikola','Marko','Stefan','Luka','Aleksandar','Miloš','Nemanja','Filip','Dušan','Vuk','Strahinja','Lazar','Uroš','Bogdan'],['Jovanović','Petrović','Nikolić','Marković','Đorđević','Stojanović','Ilić','Pavlović','Milošević','Kostić','Savić','Popović','Lukić','Tomić']],
+ ro:[['Andrei','Alexandru','Mihai','Ionuț','Florin','Răzvan','Cristian','Bogdan','Vlad','Darius','Ștefan','Adrian','Gabriel','Sorin'],['Popescu','Ionescu','Dumitru','Stan','Stoica','Gheorghe','Munteanu','Constantin','Matei','Rusu','Diaconu','Lungu','Ene','Barbu']],
+ pl:[['Jakub','Kacper','Mateusz','Bartosz','Michał','Piotr','Kamil','Szymon','Tomasz','Filip','Paweł','Łukasz','Dawid','Wojciech'],['Nowak','Kowalski','Wiśniewski','Wójcik','Kamiński','Lewandowicz','Zieliński','Szymański','Woźniak','Dąbrowski','Kozłowski','Mazur','Krawczyk','Kaczmarek']],
+ en:[['James','Harry','Jack','George','Oliver','Charlie','Thomas','Alfie','Joe','Sam','Ben','Callum','Mason','Lewis'],['Smith','Jones','Taylor','Brown','Walker','Wright','Hughes','Clarke','Hall','Turner','Cooper','Ward','Bennett','Parker']]};
+const FDSU={madrid:'es',paris:'fr',lizbon:'pt',berlin:'de',munih:'de',milano:'it',roma:'it',glasgow:'sc',bruksel:'be',prag:'cz',kopenhag:'dk',zurih:'ch',belgrad:'rs',bukres:'ro',varsova:'pl',londra:'en'};
+const fdUlkeKod=club=>{const f=FDEST.find(u=>u.c===club);return FDSU[f?f.s:'londra']||'en'};
+const fdAdTR=()=>`${pick(NAMES)} ${pick(SURN)}`;
+const fdAdU=u=>{const P=FDAD[u]||FDAD.en;return`${pick(P[0])} ${pick(P[1])}`};
+/* tip: 'oyuncu' | 'hoca' | 'bsk'. Avrupa'da kadronun çoğu yerli, bir kısmı başka ülkelerden; arada bir Türk olur. */
+const fdAd=(tip='oyuncu',F=S.fut)=>{const var0=fdAd0(tip,F);if(tip!=='oyuncu'||!F||!F.tm)return var0;let n=var0,g=0;while(F.tm.some(t=>t.ad===n)&&g++<15)n=fdAd0(tip,F);return n};
+const fdAd0=(tip,F)=>{if(!F||F.lv!==5)return fdAdTR();const u=fdUlkeKod(F.club);if(tip==='bsk')return fdAdU(u);
+  const r=Math.random();if(tip==='hoca')return r<.7?fdAdU(u):r<.95?fdAdU(pick(Object.keys(FDAD).filter(k=>k!==u))):fdAdTR();
+  return r<.68?fdAdU(u):r<.94?fdAdU(pick(Object.keys(FDAD).filter(k=>k!==u))):fdAdTR()};
+/* eski kayıtlar: Avrupa kulübünde Türk isimli kadroyu yerelleştir */
+function fdYerel(F){if(!F||F.lv!==5||F.adYer===F.club||!F.tm)return;F.adYer=F.club;const gr=new Set();F.tm.forEach(t=>{let n=fdAd0('oyuncu',F),g=0;while(gr.has(n)&&g++<15)n=fdAd0('oyuncu',F);gr.add(n);t.ad=n});if(F.hoca)F.hoca.ad=fdAd('hoca',F);if(F.bsk&&F.bskc===F.club)F.bsk.ad=fdAd('bsk',F)}
+
 function fdEns(F){if(!F||F.ret||F.youth)return;const K=FKL[F.lv];
-  if(!F.tm||F.tmc!==F.club){const yeni=!!F.tmc;F.tmc=F.club;const pos=['KL','DF','DF','DF','OS','OS','OS','FV','FV'];const tips=['sessiz','sakaci','kiskanc','genc','emektar','sessiz','sakaci','sessiz','genc'];
+  if(!F.tm||F.tmc!==F.club){const yeni=!!F.tmc;F.tmc=F.club;F.adYer=F.club;const pos=['KL','DF','DF','DF','OS','OS','OS','FV','FV'];const tips=['sessiz','sakaci','kiskanc','genc','emektar','sessiz','sakaci','sessiz','genc'];
     F.tm=pos.map((p,i)=>({id:'t'+R(1e5,1e6),ad:fdAd(),pos:p,r:clamp(K.base+R(-6,9),20,95),yas:tips[i]==='genc'?R(18,21):tips[i]==='emektar'?R(31,35):R(22,30),rel:R(38,56),tip:tips[i]}));
+    {const gr=new Set();F.tm.forEach(t=>{let g=0;while(gr.has(t.ad)&&g++<15)t.ad=fdAd0('oyuncu',F);gr.add(t.ad)})}
     const yas=F.tm.slice().sort((a,b)=>b.yas-a.yas)[0];yas.tip='kaptan';const ust=F.tm.filter(t=>t!==yas).sort((a,b)=>b.r-a.r)[0];ust.tip='yildiz';ust.r=clamp(ust.r+5,20,97);
-    F.hoca={ad:fdAd(),rel:R(42,58),stil:pick(Object.keys(FDSTIL))};F.yon=50;F.tar=48;F.kap=0;if(yeni)F.mkt=null}
+    F.hoca={ad:fdAd('hoca',F),rel:R(42,58),stil:pick(Object.keys(FDSTIL))};F.yon=50;F.tar=48;F.kap=0;if(yeni)F.mkt=null}
+  if(F.lv===5&&F.tmc===F.club&&F.adYer!==F.club)fdYerel(F);
   if(F.yon==null)F.yon=50;if(F.tar==null)F.tar=48}
 const fdKim=(F)=>Math.round(F.tm.reduce((t,x)=>t+x.rel,0)/F.tm.length);
 /* hocanın gözündeki güç: ilişki ve krampon */
@@ -9726,7 +9755,7 @@ EXTRA.fdhoca=()=>{const F=S.fut;fdEns(F);const H=F.hoca,d=fdLeft()<=0;let h=`<di
   if(F.pos!=='KL')h+=row('data-x="fd:hoca:mevki"','🔄','Mevki değişikliği iste',`${PNM[F.pos]} → ${PNM[{FV:'OS',OS:'FV',DF:'OS'}[F.pos]]}`,'',d);
   if(!F.kap)h+=row('data-x="fd:hoca:kaptan"','©️','Kaptanlık iste','','',d);
   h+=row('data-x="fd:hoca:elestir"','🎙','Hocayı basına eleştir','','',d);return['📋 Teknik direktör',h]};
-EXTRA.fdkulup=()=>{const F=S.fut;fdEns(F);try{flEns(F)}catch(e){}if(!F.bsk||F.bskc!==F.club){F.bsk={ad:fdAd(),tarz:pick(Object.keys(FDBSK))};F.bskc=F.club}const d=fdLeft()<=0;let h=`<div class="sum"><div><span>Başkan</span><b>${F.bsk.ad}</b></div><div><span>Yönetim tarzı</span><b>${FDBSK[F.bsk.tarz]}</b></div><div><span>Yönetimle aran</span><b>${fdRad(F.yon)}</b></div><div><span>Taraftar</span><b>${fdRad(F.tar)}</b></div><div><span>Sözleşme</span><b>${Math.max(0,F.con)} yıl · ${fmtS(F.wage)}/yıl</b></div><div><span>Menajer</span><b>${F.men?'Var':'Yok'}</b></div></div>`;
+EXTRA.fdkulup=()=>{const F=S.fut;fdEns(F);try{flEns(F)}catch(e){}if(!F.bsk||F.bskc!==F.club){F.bsk={ad:fdAd('bsk',F),tarz:pick(Object.keys(FDBSK))};F.bskc=F.club}const d=fdLeft()<=0;let h=`<div class="sum"><div><span>Başkan</span><b>${F.bsk.ad}</b></div><div><span>Yönetim tarzı</span><b>${FDBSK[F.bsk.tarz]}</b></div><div><span>Yönetimle aran</span><b>${fdRad(F.yon)}</b></div><div><span>Taraftar</span><b>${fdRad(F.tar)}</b></div><div><span>Sözleşme</span><b>${Math.max(0,F.con)} yıl · ${fmtS(F.wage)}/yıl</b></div><div><span>Menajer</span><b>${F.men?'Var':'Yok'}</b></div></div>`;
   h+=row('data-x="fd:yon:zam"','💼','Zam iste','','',d)+row('data-x="fd:yon:uzat"','✍️','Sözleşme uzatma iste','','',d)+row('data-x="fd:yon:taraftar"','📣','Taraftar etkinliğine katıl','','',d);
   h+=row('data-x="fd:yon:liste"','📄',F.tlist?'Transfer listesinden çık':'Transfer listesine konmak iste',F.tlist?'Kalmak istediğini söyle':'Gitmek istediğini yönetime söyle','',false);
   h+=row('data-x="fd:yon:menajer"','🤝',F.men?'Menajerinle yollarını ayır':'Menajer tut',F.men?'':'Transferde maaşının %10\'u komisyon; daha çok teklif, daha iyi pazarlık','',false);return['🏢 Kulüp ve taraftar',h]};
@@ -9798,7 +9827,7 @@ function flEns(F){if(!F||F.ret||F.youth)return null;let L=F.lig;
   flTamamla(F,LGQR[flSi()][0]);flKupaTam(F);return L}
 /* transfer dönemleri: hoca, yönetim ve kadro değişir */
 const FDBSK={sampiyon:'Şampiyonluk vaadiyle gelen',tasarruf:'Tasarrufçu',altyapi:'Altyapıcı'};
-function flYeniHoca(F,neden,yeniBsk){const e=F.hoca&&F.hoca.ad;F.hoca={ad:fdAd(),rel:R(40,55),stil:pick(Object.keys(FDSTIL))};F.forma=0;
+function flYeniHoca(F,neden,yeniBsk){const e=F.hoca&&F.hoca.ad;F.hoca={ad:fdAd('hoca',F),rel:R(40,55),stil:pick(Object.keys(FDSTIL))};F.forma=0;
   log(`📋 ${F.club}: ${e?`teknik direktör ${e} ${neden}. `:''}Yeni hoca ${F.hoca.ad} (${FDSTIL[F.hoca.stil].toLocaleLowerCase('tr-TR')}).`,'dim');news(`${trDe(F.club)} yeni teknik direktör: ${F.hoca.ad}`,1);
   if(!Q.length)queue({nofb:true,back:'futkar',title:'📋 Yeni teknik direktör',text:`${F.hoca.ad} ilk antrenmanda kadroyu topladı: "Burada kimsenin forması garanti değil."${yeniBsk?' Yeni başkanın getirdiği isim.':''}`,choices:[
     {t:'İlk antrenmanda kendini göster',fn:()=>{F.hoca.rel=clamp(F.hoca.rel+R(6,10));add('health',-2);log('Yeni hocanın gözüne girdin.','good')}},
@@ -9810,12 +9839,12 @@ function flKadro(F,n){const K=FKL[F.lv],L=F.lig,out=[],inn=[];const ad=t=>`${t.a
     if(t.pos===F.pos&&t.r>F.r)log(`⚠️ ${F.club} senin mevkine ${t.ad} isimli oyuncuyu aldı. Güç ${t.r}; forma için rekabet var.`,'bad')}
   if(L&&L.club===F.club){const me=L.c[flMe(L)];if(me){const tmk=F.tm.reduce((t,x)=>t+x.r,0)/F.tm.length;me.k=clamp(Math.round(me.k*.6+(tmk*.6+FKL[F.lv].base*.4)*.4),20,97)}}
   if(out.length)log(`🔄 ${F.club} transfer dönemi. Gidenler: ${out.join(', ')}. Gelenler: ${inn.join(', ')}.`,'dim')}
-function flYonetim(F){const L=F.lig;if(!L||L.club!==F.club)return;const si=flSi(),K=FKL[F.lv];if(!F.bsk||F.bskc!==F.club){F.bsk={ad:fdAd(),tarz:pick(Object.keys(FDBSK))};F.bskc=F.club}
+function flYonetim(F){const L=F.lig;if(!L||L.club!==F.club)return;const si=flSi(),K=FKL[F.lv];if(!F.bsk||F.bskc!==F.club){F.bsk={ad:fdAd('bsk',F),tarz:pick(Object.keys(FDBSK))};F.bskc=F.club}
   const sr=flSira(L),pos=sr.findIndex(c=>c.n===L.club)+1,bek=L.c.slice().sort((a,b)=>b.k-a.k).findIndex(c=>c.n===L.club)+1,oyn=L.ok.filter(Boolean).length;
   const son=(F.szs||[]).slice(-1)[0],sezonSonu=si===0&&F._yeniSz;F._yeniSz=0;let hocaGitti=false;
   /* başkanlık seçimi: yaz döneminde, sezon kötü geçtiyse daha olası */
   if(sezonSonu){let p=.25;if(son&&son.c===F.club){if(son.pos>=LGN-1)p+=.4;else if(son.pos>=7)p+=.2;if(son.pos===1)p-=.15}
-    if(ch(p)){const e=F.bsk.ad;F.bsk={ad:fdAd(),tarz:pick(Object.keys(FDBSK))};F.yon=R(42,56);log(`🗳 ${F.club} olağan genel kurulunda başkan ${e} kaybetti. Yeni başkan ${F.bsk.ad} (${FDBSK[F.bsk.tarz].toLocaleLowerCase('tr-TR')}).`,'gold');news(`${trIn(F.club)} yeni başkanı ${F.bsk.ad}`,1);
+    if(ch(p)){const e=F.bsk.ad;F.bsk={ad:fdAd('bsk',F),tarz:pick(Object.keys(FDBSK))};F.yon=R(42,56);log(`🗳 ${F.club} olağan genel kurulunda başkan ${e} kaybetti. Yeni başkan ${F.bsk.ad} (${FDBSK[F.bsk.tarz].toLocaleLowerCase('tr-TR')}).`,'gold');news(`${trIn(F.club)} yeni başkanı ${F.bsk.ad}`,1);
       const me=L.c[flMe(L)];
       if(F.bsk.tarz==='sampiyon'){if(me)me.k=clamp(me.k+3,20,97);log(`💰 Yeni başkan kasayı açtı: kadroya yıldız takviyesi geliyor.`,'dim')}
       if(F.bsk.tarz==='tasarruf'){if(me)me.k=clamp(me.k-2,20,97);if(F.wage>fkWage(F)*1.15||F.r<K.base-4){F.tlist=1;F.yon=clamp(F.yon-8);log('📄 Yeni yönetim maaş yükünü düşürmek istiyor; transfer listesine konuldun.','bad')}}
@@ -9901,7 +9930,7 @@ let IOCUR=null;
 function ioOyna(i){const F=S.fut;if(!ioOn())return;ioFix(F);const x=F.fx.l[i];if(!x||x.r)return;if(F.fx.l.findIndex(z=>!z.r)!==i)return toast('Önce sıradaki maçı oyna');
   if(x.kad==='yok'||x.ban||x.sakat||F.pos==='KL'){ioSimOne(F,x);ioSonuc(F,x);return ioGoster(F,x,F.pos==='KL'?'Kaleci maçları otomatik oynanır.':x.kad==='yok'?'Kadroda yoktun; maçı tribünden izledin.':x.ban?'Cezalıydın; maçı tribünden izledin.':'Sakattın; maçı tribünden izledin.')}
   closeSheet();IOCUR={i,q:F.fx.q};
-  ioLoad(()=>{if(!IOCUR)return;const K=FKL[F.lv],k1=ioKol(F.club),k2=ioKol(x.o,k1),ad=[];while(ad.length<10){const n=pick(NAMES);if(!ad.includes(n)&&n!==S.first)ad.push(n)}
+  ioLoad(()=>{if(!IOCUR)return;const K=FKL[F.lv],k1=ioKol(F.club),k2=ioKol(x.o,k1),ad=[];try{fdEns(F);(F.tm||[]).filter(t=>t.pos!=='KL').forEach(t=>{const p=t.ad.split(' '),n=F.lv===5?p.slice(1).join(' '):p[0];if(n&&!ad.includes(n)&&n!==S.first)ad.push(n)})}catch(e){}let g0=0;while(ad.length<10&&g0++<60){const n=F.lv===5?fdAd('oyuncu',F).split(' ').slice(1).join(' '):pick(NAMES);if(!ad.includes(n)&&n!==S.first)ad.push(n)}
     document.body.classList.add('io11on');try{window.__fit&&window.__fit()}catch(e){}
     try{window.Match.start({names:ad,me:ioKod(F.club),opp:ioKod(x.o),meAd:F.club,oppAd:x.o,no:F.no||{FV:9,OS:8,DF:4,KL:1}[F.pos]||10,lig:`${x.kt!=null?flKupaAd(F)+' '+LGKT[x.kt]:K.n+(x.rd!=null?' · '+(x.rd+1)+'. hafta':'')} · ${x.ev?'İç saha':'Deplasman'}`.toLocaleUpperCase('tr-TR'),colMe:x.ev?k1[0]:k1[0],colMe2:k1[1],colOpp:k2[0],colOpp2:k2[1],diff:ioDiff(F,x),energy:clamp((S.health||80)/100,.45,1),bench:x.kad==='yedek',skill:ioSkill(F),captain:!!F.kap||(F.r>=K.base+6&&F.apps>=60),ofs:{FV:.08,OS:.04,DF:.015,KL:0}[F.pos]||.04,perk:(()=>{const b=FDK[F.bt||0];return b&&fdKSahip(F,F.bt||0)?{after:!!b.after,d90:!!b.d90}:{}})(),onEnd:r=>ioBitti(r)})}catch(e){console.error(e);ioBitti(null)}})}
 /* Maç ortasında çık: o ana kadarki skor ve istatistikle kalan dakikalar hesaplanır */
