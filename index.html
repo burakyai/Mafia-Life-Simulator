@@ -554,7 +554,7 @@ body.t-baba .yr p.news{font-family:"Cinzel",serif;font-style:normal;border-left-
 <script>
 /* ============ Sürüm ve otomatik güncelleme (GitHub) ============ */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-const APPV='2026.12.18-2110';
+const APPV='2026.12.20-0030';
 (function(){try{if(!/github\.io$/.test(location.hostname))return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}).catch(()=>{})}catch(e){}})();
 /* ============ Yardımcılar ============ */
 const $=id=>document.getElementById(id);
@@ -3042,7 +3042,7 @@ const abDest=id=>DEST.find(x=>x.id===id);
 const fdSehir=club=>{const f=FDEST.find(u=>u.c===club);return CITIES.find(c=>c.id===(f?f.s:'londra'))||CITIES[1]};
 const fdUlkeOf=club=>{const c=fdSehir(club);return{ic:c.fl,n:c.n}};
 /* futbolcunun kulübü yurt dışındaysa o şehirde yaşar; Türkiye'ye dönünce İstanbul'a döner */
-function fdUlke(F){if(!F||F.youth)return;
+function fdUlke(F){if(!feat('futsezon')||!F||F.youth)return;
   if(!F.ret&&F.lv===5){const c=fdSehir(F.club);if(S.city!==c.id||S.abroad){if(S.abroad){abSell();S.abroad=null}else if(S.city&&S.city!=='istanbul')abSell();S.city=c.id;F.fcity=c.id;S.ab={home:null,car:null,vekil:null,with:false,q:0};
       log(`${c.fl} Yeni şehrin ${c.n}. Ailen ve dostların Türkiye'de kaldı; aranızdaki bağ zamanla zayıflar. Şehir ekranından arayabilir, para gönderebilir, uçakla gidip görebilir ya da aileni yanına alabilirsin.`,'gold');news(`${S.first} ${S.last} Avrupa'ya transfer oldu: ${F.club}`,2)}}
   else if(F.fcity&&S.city===F.fcity&&!F.ret){abSell();S.city='istanbul';F.fcity=null;log(`🇹🇷 ${F.club} ile anlaştın ve İstanbul'a döndün.`,'gold')}}
@@ -6923,6 +6923,13 @@ ACT.glb=i=>{i=+i;const g=GLS[i];if(!g||glNo(i))return;S.gls=S.gls||[];
 
 /* ============ GM (yaratıcı) modu ============ */
 const GM_H='ec3de83a81f47b4eb54b7ec1';
+/* ===== Aylık güncelleme anahtarları =====
+   true = bu sürümde oyunculara açık. Kapalı paketler oyunda hiç görünmez.
+   Test: GM modunda "Gelecek paketleri aç" (TestFlight ve PC test sürümünde çalışır, App Store'da kapalı).
+   Takvim: futsezon Ocak 2027 · siyaset Şubat 2027 · konvoy Mart 2027 */
+const FEAT={futsezon:false,siyaset:false,konvoy:false};
+const FEATAD={futsezon:'⚽ Futbol Sezonu: maç motoru, lig, fikstür, kupa, futbol dünyası, Avrupa',siyaset:'🏛 Siyaset: partiler, seçimler, Meclis, Cumhurbaşkanlığı',konvoy:'🚘 Konvoy: araçlar, korumalar, yol mini oyunu'};
+const feat=k=>!!FEAT[k]||(()=>{try{return !!(S&&S.gmFeat&&gmOK())}catch(e){return false}})();
 const gmOK=()=>{try{return localStorage.getItem('mafya-gm')==='1'&&(!isApp()||isTestBuild())}catch(e){return false}};
 let GMP=[];
 const gmAt=()=>GMP.reduce((o,k)=>o&&o[k],S);
@@ -6935,6 +6942,7 @@ ACT.gmmg=k=>{if(!gmOK())return;closeSheet();const back=()=>setTimeout(()=>{toast
   else if(k[0]==='d'){const lv=+k[1];mgFight(cb,{duel:1,lv,p:.25,title:['Sokak dövüşü','Rakibin adamı','İntikam','Son hesaplaşma'][lv]})}
   else if(k==='cat')mgShoot(cb,{p:.5,r:1,al:2,title:'Çatışma'});else mgShoot(cb,{p:.07,r:4,al:0,title:'Ölümcül çatışma'})},80)};
 EXTRA.gm=()=>{if(!gmOK())return['GM','<p class="note">Kapalı.</p>'];let h='';
+  {const kap=Object.keys(FEAT).filter(k=>!FEAT[k]);if(kap.length)h+=`<div class="sec">📦 Gelecek paketler (test)</div><p class="note">App Store'da kapalı olanlar: ${kap.map(k=>FEATAD[k]).join(' · ')}. Burada açarsan yalnızca bu test sürümünde görünür.</p>`+row('data-x="gmfeat"',S.gmFeat?'🔓':'🔒',S.gmFeat?'Gelecek paketler açık':'Gelecek paketleri aç',S.gmFeat?'Kapatmak için dokun':'Futbol Sezonu, Siyaset, Konvoy','›',false)}
   if(!GMP.length){h+='<p class="note" style="color:#6cf">🛠 Yaratıcı mod. Burada yaptığın her değişiklik anında kayda işlenir. Yanlış bir değer oyunu bozabilir; emin olmadığın alanlara dokunma.</p>';
     const Q_=[['money','💰'],['black','🖤'],['health','❤️'],['happy','😊'],['respect','🎖'],['heat','🚨'],['fame','⭐'],['age','🎂'],['kb','🕶'],['guz','💎'],['zek','🧠']];
     h+='<div class="sec">Yol</div>'+row('data-x="gmrutbe:"','🎖','Unvan / rütbe','Dokun: seç (Ayakçı, Tetikçi, Kabadayı…)',rankN(rank()),false)+row('data-x="gmask:"','🪖','Askerlik','Dokun: durum ve askerî rütbe',askDurum(),false)+row('data-x="gmyol:"','⚖️','Yol',`Dokun: değiştir`,S.yol==='kabadayi'?'Kabadayı':S.yol==='mafya'?'Mafya':'Seçilmedi',false)+(S.yol==='kabadayi'?row('data-x="gmhz:"','🕊️','Mahalle Huzuru','',String(S.huzur===undefined?50:S.huzur),false)+row('data-x="gmyz:"','🖤','Yozlaşma','',String(S.yoz||0),false)+row('data-x="gmkt:"','🗺️','Kabadayılık aşaması','Dokun: değiştir',KTN[S.kT||0],false):'');
@@ -9682,7 +9690,8 @@ function fdMkt(F){if(F.mkt&&F.mkt.q===QS())return F.mkt;const l=[];if(!fdPen()){
 function fdTransfer(F,o){F.hist=F.hist||[];F.hist.push(F.club);const eski=F.club;F.club=o.c;F.lv=o.lv;F.wage=o.w;F.con=o.yil;F.tr=(F.tr||0)+1;const im=Math.round(o.w*.3);S.money+=im;S.taxW=(S.taxW||0)+im;
   if(F.men){const kom=Math.round(o.w*.1);S.money-=kom;}F.tlist=0;F.tm=null;fdEns(F);F.mkt={q:QS(),l:[]};try{fdUlke(F)}catch(e){}F.fx=null;try{ioFix(F)}catch(e){}add('happy',8);
   log(`✈️ ${eski}'den ${o.c}'e transfer oldun. ${o.yil} yıllık sözleşme, yıllık ${fmt(o.w)}, imza parası ${fmt(im)}${F.men?' (menajer komisyonu düşüldü)':''}.`,'gold');if(o.lv>=4)news(`${S.first} ${S.last} ${o.c} ile anlaştı`,o.lv===5?3:2)}
-ACT.fd=a=>{const F=S.fut;if(!F||F.ret||F.youth)return;fdEns(F);const p=String(a).split(':'),op=p[0],x=p[1],y=p[2];const back=k=>setTimeout(()=>{if(!Q.length)openSheet(k)},60);
+ACT.gmfeat=()=>{if(!gmOK())return;S.gmFeat=!S.gmFeat;toast(S.gmFeat?'Gelecek paketler açıldı (test)':'Gelecek paketler kapandı');save&&save();openSheet('gm')};
+ACT.fd=a=>{const F=S.fut;if(!feat('futsezon')||!F||F.ret||F.youth)return;fdEns(F);const p=String(a).split(':'),op=p[0],x=p[1],y=p[2];const back=k=>setTimeout(()=>{if(!Q.length)openSheet(k)},60);
   /* kramponlar */
   if(op==='kal'){const i=+x,b=FDK[i];if(!b||fdKSahip(F,i)&&!b.d90)return;if(b.d90){closeSheet();return queue({nofb:true,back:'fdkramp',title:'⚽ Doksan',text:`Kaleyi bulan her vuruşun üst köşeye gider. Bu sezonluk ${FD90.sezon} maç ya da sınırsız.`,choices:[
       {t:`Bu sezon ${FD90.sezon} maç`,sub:`🎟 ${FD90.t} bilet`,fn:()=>{if(!tixUse(FD90.t))return;F.d90={left:FD90.sezon,inf:0};if(F.bt!==5)F.btPrev=F.bt||0;F.bt=5;log('⚽ Doksan ayağında: bu sezon 10 maç.','gold');back('fdkramp')}},
@@ -9726,7 +9735,7 @@ ACT.fd=a=>{const F=S.fut;if(!F||F.ret||F.youth)return;fdEns(F);const p=String(a)
 };
 const fdRad=r=>r>=75?'Çok yakın':r>=58?'İyi':r>=40?'Normal':r>=25?'Soğuk':'Kötü';
 /* çeyreklik akış: ilişkiler yavaşça ortalamaya döner, olaylar */
-function fdQ(){const F=S.fut;if(!F||F.ret||F.youth)return;fdEns(F);F.forma=Math.max(0,(F.forma||0)-2);
+function fdQ(){const F=S.fut;if(!feat('futsezon')||!F||F.ret||F.youth)return;fdEns(F);F.forma=Math.max(0,(F.forma||0)-2);
   F.tm.forEach(t=>fdRel(t,(50-t.rel)*.04));if(F.hoca)F.hoca.rel=clamp(Math.round(F.hoca.rel+(50-F.hoca.rel)*.05));
   const rt=(F.rts||[]).slice(-5);const avg=rt.length?rt.reduce((a,b)=>a+b,0)/rt.length:6.3;F.tar=clamp(Math.round(F.tar+(avg-6.3)*3+(50-F.tar)*.04));F.yon=clamp(Math.round(F.yon+(avg-6.3)*2+(50-F.yon)*.04));
   if(F.yon<20&&!F.tlist){F.tlist=1;log(`📄 ${F.club} yönetimi seni transfer listesine koydu.`,'bad')}
@@ -9739,7 +9748,7 @@ function fdQ(){const F=S.fut;if(!F||F.ret||F.youth)return;fdEns(F);F.forma=Math.
   if(!F.men&&ch(.4))ev.push(()=>queue({nofb:true,title:'🤝 Menajer',text:'Tanınmış bir menajer seninle çalışmak istiyor. Transferlerde maaşının %10\'unu alacak.',choices:[{t:'Anlaş',fn:()=>{F.men=1;log('Menajerinle anlaştın.','good')}},{t:'Kendi işimi kendim yaparım',fn:()=>{}}]}));
   pick(ev)()}
 /* ---- Sayfalar ---- */
-function fdH(F){fdEns(F);const kim=fdKim(F),mk=fdMkt(F),bt=F.bt||0;let h='<div class="sec">🌍 Futbol dünyan</div>';
+function fdH(F){if(!feat('futsezon'))return '';fdEns(F);const kim=fdKim(F),mk=fdMkt(F),bt=F.bt||0;let h='<div class="sec">🌍 Futbol dünyan</div>';
   h+=row('data-go="fdtakim"','👟','Takım arkadaşların',`Takım içi uyum: ${fdRad(kim)}${F.kap?' · Kaptan sensin':''}`,'›',false);
   h+=row('data-go="fdhoca"','📋',`Teknik direktör: ${F.hoca.ad}`,`${FDSTIL[F.hoca.stil]} · aranız ${fdRad(F.hoca.rel).toLocaleLowerCase('tr-TR')}`,'›',false);
   h+=row('data-go="fdkulup"','🏢','Kulüp ve taraftar',`Yönetim ${fdRad(F.yon).toLocaleLowerCase('tr-TR')} · taraftar ${fdRad(F.tar).toLocaleLowerCase('tr-TR')}${F.tlist?' · transfer listesindesin':''}`,'›',false);
@@ -9858,7 +9867,7 @@ function flYonetim(F){const L=F.lig;if(!L||L.club!==F.club)return;const si=flSi(
   /* kadro değişimi */
   if(si===0)flKadro(F,R(2,3));else if(si===2&&ch(.7))flKadro(F,R(1,2))}
 /* çeyrek başında: lig güncelle, sezon sonu, transfer dönemi değişiklikleri */
-function flQ(){const F=S.fut;if(!F||F.ret||F.youth)return;try{flEns(F)}catch(e){console.error(e)}try{if(F.lig&&(flSi()===0||flSi()===2||F.lig.ok.filter(Boolean).length>=4))flYonetim(F)}catch(e){console.error(e)}}
+function flQ(){const F=S.fut;if(!feat('futsezon')||!F||F.ret||F.youth)return;try{flEns(F)}catch(e){console.error(e)}try{if(F.lig&&(flSi()===0||flSi()===2||F.lig.ok.filter(Boolean).length>=4))flYonetim(F)}catch(e){console.error(e)}}
 /* kaydet: oyuncunun fikstür maçı bitince */
 function flKayit(F,x){const L=F.lig;if(!L||x.lk||!x.r||L.club!==F.club||x.lc!==L.key)return;x.lk=1;
   if(x.rd!=null)return flHafta(F,x.rd,x.r.s);
@@ -9887,8 +9896,8 @@ const ioHash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;r
 const ioKol=(n,not)=>{let i=ioHash(n)%IOPAL.length;if(not&&IOPAL[i][0]===not[0])i=(i+3)%IOPAL.length;return IOPAL[i]};
 const ioKod=n=>{const w=String(n).toLocaleUpperCase('tr-TR').replace(/[^A-ZÇĞİÖŞÜ ]/g,'').split(/\s+/).filter(Boolean);if(!w.length)return 'TAK';return w.length>1?w[0].slice(0,2)+w[1][0]:w[0].slice(0,3)};
 const IOKAD={ilk:'İlk 11',yedek:'Yedek kulübesi',yok:'Kadroda yoksun'};
-const ioOn=()=>{const F=S.fut;return !!(F&&!F.ret&&!F.youth)};
-function ioFix(F){if(!F||F.ret||F.youth)return;if(F.fx&&F.fx.q===QS())return;const K=FKL[F.lv],l=[];
+const ioOn=()=>{const F=S.fut;return feat('futsezon')&&!!(F&&!F.ret&&!F.youth)};
+function ioFix(F){if(!feat('futsezon')||!F||F.ret||F.youth)return;if(F.fx&&F.fx.q===QS())return;const K=FKL[F.lv],l=[];
   let L=null;try{L=flEns(F)}catch(e){console.error(e)}
   let fe=F.r;try{fdEns(F);fe=fdEff(F)}catch(e){}const st=fe>=K.base-2?1:fe>=K.base-8?.5:.15;
   const kad=()=>st===1?'ilk':st===.5?(ch(.55)?'ilk':'yedek'):(ch(.35)?'yedek':ch(.5)?'yok':'yedek');
@@ -9948,7 +9957,7 @@ function ioGoster(F,x,not){const r=x.r,ev=x.ev,sk=`${ev?F.club:x.o} ${ev?r.s[0]:
 ACT.io=a=>{const [op,v]=String(a).split(':');const F=S.fut;if(!ioOn())return;ioFix(F);
   if(op==='oyna')return ioOyna(+v);
   if(op==='simall'){let n=0;F.fx.l.forEach(x=>{if(!x.r){ioSimOne(F,x);ioSonuc(F,x);n++}});const o=F.fx.l.filter(x=>x.r&&x.r.on);log(`⚽ ${n} maç simüle edildi.`,'dim');return done()}};
-function ioListe(F){ioFix(F);const L=(F.fx&&F.fx.l)||[];let h='<div class="sec">⚽ Bu çeyreğin maçları</div>';
+function ioListe(F){if(!feat('futsezon'))return '';ioFix(F);const L=(F.fx&&F.fx.l)||[];let h='<div class="sec">⚽ Bu çeyreğin maçları</div>';
   try{const G=F.lig;if(G&&G.club===F.club){const sr=flSira(G),ps=sr.findIndex(c=>c.n===G.club)+1,me=sr[ps-1];h+=row('data-go="fdlig"','🏆','Lig ve fikstür',`${FKL[F.lv].n} · ${ps}. sıra · ${flPu(me)} puan · ${G.ok.filter(Boolean).length}/${LGR}. hafta`,'›',false)}}catch(e){}
   if(!L.length)return h+`<p class="note">${F.inj>0?'Sakatlığın yüzünden bu çeyrek forma giyemiyorsun.':'Bu çeyreğin maçları oynandı. Yeni fikstür gelecek çeyrek.'}</p>`;
   const sira=L.findIndex(x=>!x.r);
@@ -10670,7 +10679,7 @@ $('nUndo').onclick=undo;
    partiye alınmaz, aday olamaz. Siyasetçiyken bu dünyaya adım atan partisinden ihraç edilir, görevini kaybeder ve
    siyaset kapıları ömür boyu kapanır. Polis gibi kamu görevlileri aday olmak için önce istifa eder; askerliğini
    yapmamış erkek aday olamaz. */
-const SIYASET_ON=true;
+
 const SYP=[
   {id:'ufuk',n:'Ufuk Partisi',k:'UFP',c:'#e8912d',y:'Merkez sağ',d:'Büyük şehirlerde güçlü, iş dünyasına yakın',v:33},
   {id:'hsp',n:'Halkın Sesi Partisi',k:'HSP',c:'#d23c36',y:'Merkez sol',d:'Sahil kentlerinde ve emekçi semtlerde güçlü',v:27},
@@ -10725,7 +10734,7 @@ function sy(){return S.sy}
 const syKirli=()=>!!(inUW()||rank()>0||(S.black||0)>0||(S.stats&&S.stats.crimes>0)||(S.jailYears||0)>0||S.jail);
 const syAktif=()=>!!(S.sy&&(S.sy.p||S.sy.gor)&&!S.sy.yasak);
 /* Seçilme yeterliliği. tip: 'uye' parti üyeliği, 'aday' adaylık. Dönen metin engel; boş dize engel yok. */
-function syEngel(tip){if(!SIYASET_ON)return 'Siyaset bu sürümde kapalı.';
+function syEngel(tip){if(!feat('siyaset'))return 'Siyaset bu sürümde kapalı.';
   if(S.sy&&S.sy.yasak)return S.sy.yasak;
   if(S.age<18)return 'Parti üyeliği 18 yaşında açılır.';
   if(syKirli()&&!S.jail)return 'Yeraltı dünyasıyla bağın var. Suç kaydı, kara para ya da yeraltı unvanı olan kimse partiye alınmaz, aday olamaz.';
@@ -10763,7 +10772,7 @@ let SYONAY=false;
 function syUyar(go){if(!syAktif()||SYONAY)return go();closeSheet();queue({nofb:true,title:'🏛 Siyasi kariyerin biter',text:`${syUnvan()} olarak bu adımı atarsan ${SYPf(S.sy.p).n} seni ihraç eder${S.sy.gor?', görevin düşürülür':''}. Yeraltına giren bir daha siyasete dönemez.`,choices:[{t:'Vazgeç',fn:()=>{}},{t:'Yine de yap',fn:()=>{SYONAY=true;try{go()}finally{SYONAY=false}syKontrol('yeraltı bağlantısı')}}]})}
 
 /* ---- Çeyreklik akış ---- */
-function syQ(){if(!SIYASET_ON||!S.sy||!(S.sy.p||S.sy.gor))return;const s=S.sy;if(s.yasak)return;
+function syQ(){if(!feat('siyaset')||!S.sy||!(S.sy.p||S.sy.gor))return;const s=S.sy;if(s.yasak)return;
   syKontrol('yeraltı bağlantısı');if(s.yasak)return;
   if(s.aday&&s.aday.kampQ!==undefined&&s.aday.kampQ<QS()){try{syOyla(s.aday,s.aday.kamp||0)}catch(e){console.error(e);s.aday=null}}
   try{syPartiQ()}catch(e){console.error(e)}try{syKasaQ()}catch(e){console.error(e)}
@@ -11467,7 +11476,7 @@ function dvButce(){const b={id:'butce',n:`${syYil()+1} Merkezi Yönetim Bütçe 
     {t:'Pazarlıksız oylamaya sun',fn:()=>oyla({})}]})}
 
 /* ---- Çeyreklik akış ---- */
-function dvQ(){if(!SIYASET_ON||!S.sy)return;const s=S.sy,W=syW();dvU();tbS();
+function dvQ(){if(!feat('siyaset')||!S.sy)return;const s=S.sy,W=syW();dvU();tbS();
   if(W.savas&&!dvCB()){try{dvSavasQ()}catch(e){console.error(e)}}
   if(s.yasak||!s.gor)return;const t=s.gor.t;
   if(t==='cb'){const D=dvD();if(!D.ter||D.ter<s.gor.bas||!Object.keys(D.kab).length){D.ter=QS();return dvKabineKur()}
@@ -11558,7 +11567,7 @@ EXTRA.devlet=()=>{if(!dvCB())return['Devlet','<p class="note">Bu ekran Cumhurba�
   h+=row('data-go="dvdis"','🌍','Dış ilişkiler','Ziyaret, ticaret, ittifak, kriz ve savaş','›',false);
   h+=row('data-go="dvic"','🏗','İç işler','Bütçe, büyük projeler, kararnameler','›',false);
   h+=row('data-go="tbmm"','🏛','Meclis (TBMM)','Sandalyeler, kanun teklifleri, oylamalar','›',false);
-  h+=row('data-go="konvoy"','🚘','Konvoy','Polis eskortu, zırhlı araçlar, özel tim','›',false);
+  if(feat('konvoy'))h+=row('data-go="konvoy"','🚘','Konvoy','Polis eskortu, zırhlı araçlar, özel tim','›',false);
   h+='<p class="note">Cumhurbaşkanlığı Hükümet Sisteminde yürütme Cumhurbaşkanındadır; başbakan yoktur. Bakanlar, kurumların başındaki kişiler ve kriz yaşanan ülkeler hayalidir.</p>';
   return['Devlet yönetimi',h]};
 EXTRA.dvkabine=()=>{const D=dvD();let h='<p class="note">Bir makama dokun: yeni isimler arasından atama yaparsın. Liyakatli bakanlar alanlarını hızla iyileştirir; sadakati düşük olanlar istifa edip seni eleştirebilir.</p>';
@@ -11590,14 +11599,14 @@ const KNA={
  otobus:{n:'Otobüs',ic:'🚌',sp:7,c:9e6,z:1,hp:130,gr:['sy','is'],d:'Kampanya ya da ekip otobüsü; yavaş ve büyük'}};
 const knyMax=()=>knyGr().includes('cb')?18:8,knyPolMax=()=>knyGr().includes('cb')?8:4;const KNMAX0=8,KNKOR=()=>M(45000),KNTIM=()=>M(60000);
 function knyGr(){const g=[];try{if(inUW())g.push('uw')}catch(e){}const s=S.sy;if(s&&s.p&&!s.yasak)g.push('sy');if(s&&s.gor&&['cb','bakan','bsb'].includes(s.gor.t)&&!s.yasak)g.push('pol');if(s&&s.gor&&s.gor.t==='cb'&&!s.yasak)g.push('cb');try{if(netWorth()>=M(5e7)||S.co||S.firms&&S.firms.length||S.hold)g.push('is')}catch(e){}return g}
-const knyAcik=()=>S.age>=18&&!S.jail&&knyGr().length>0;
+const knyAcik=()=>feat('konvoy')&&S.age>=18&&!S.jail&&knyGr().length>0;
 const knyOK=k=>{const a=KNA[k],g=knyGr();return a&&a.gr.some(x=>g.includes(x))};
 function knyD(){if(!S.kny)S.kny={a:[],kor:0,tim:0,yol:0};return S.kny}
 const knyKap=()=>{const D=knyD();return{kol:D.a.reduce((t,v)=>t+(KNA[v.t].kol||0),0),tim:D.a.reduce((t,v)=>t+(KNA[v.t].tim||0),0)}};
 const knyVal=v=>Math.round(M(KNA[v.t].c)*v.hp/KNA[v.t].hp);
 /* devlet araçları makam bitince geri alınır */
 function knyTemiz(){const D=knyD(),g=knyGr();const once=D.a.length;D.a=D.a.filter(v=>!KNA[v.t].pol||g.includes('pol'));if(D.a.length<once)log('🚓 Makamın sona erdi; polis eskortu konvoyundan ayrıldı.','dim');const k=knyKap();D.kor=Math.min(D.kor,k.kol);D.tim=Math.min(D.tim,k.tim)}
-function knyQ(){if(!S.kny)return;knyTemiz();const D=knyD();if(!D.a.length)return;
+function knyQ(){if(!S.kny||!feat('konvoy'))return;knyTemiz();const D=knyD();if(!D.a.length)return;
   const bak=D.a.filter(v=>!KNA[v.t].pol).reduce((t,v)=>t+M(KNA[v.t].c)*.006,0),mas=D.kor*KNKOR()+D.tim*KNTIM(),top=Math.round(bak+mas);
   if(top>0){if(canPay(top))pay(top);else{D.kor=0;D.tim=0;log('🛡 Maaşları ödenemeyen korumalar ve özel tim işi bıraktı.','bad')}}
   /* bir yere gitmen gerekiyor */
@@ -11709,7 +11718,7 @@ function knyBitir(vardi,neden){const G=KG;if(!G||G.end)return;G.end=true;G.kapat
   log(`🚘 Konvoy: ${G.h.n} · ${vardi?'vardın':'yarıda döndün'}${G.hit?` · ${G.hit} çarpma`:''}${kayip.length?` · ${kayip.length} araç kaybedildi`:''}${G.pusuS?` · pusu ${G.pusuS==='iyi'?'atlatıldı':'ağır geçti'}`:''}`,vardi?'good':'dim');
   setTimeout(()=>{queue({nofb:true,back:'konvoy',title:vardi?'🚘 Vardın':'🚘 Konvoy döndü',text:`${neden||G.h.n}${odul?`<br>${odul}`:''}${G.hit?`<br>Yolda ${G.hit} kez çarpıldı.`:''}${kayip.length?`<br><b>Kaybedilen araçlar:</b> ${kayip.map(v=>KNA[v.t].n).join(', ')}.`:''}${G.yara?'<br>Korumalarından yaralananlar oldu; bir süre görev yapamayacaklar.':''}${G.ben?'<br><b>Sen de yaralandın.</b>':''}${hasar.length?`<br>Hasarlı araçların onarımı garajda: ${fmt(hasar.reduce((t,v)=>t+knyOnarim(v),0))}.`:''}`,choices:[{t:'Devam',fn:()=>{afterChange()}}]})},300)}
 const knyOnarim=v=>Math.round(M(KNA[v.t].c)*(1-v.hp/KNA[v.t].hp)*.5);
-ACT.kny=a=>{const [op,x]=String(a).split(':');const D=knyD(),back=()=>setTimeout(()=>{if(!Q.length)openSheet('konvoy')},60);if(!knyAcik())return;
+ACT.kny=a=>{if(!feat('konvoy'))return;const [op,x]=String(a).split(':');const D=knyD(),back=()=>setTimeout(()=>{if(!Q.length)openSheet('konvoy')},60);if(!knyAcik())return;
   if(op==='al'){const A=KNA[x];if(!A||!knyOK(x))return;if(D.a.length>=knyMax())return toast(`Konvoy en fazla ${knyMax()} araç`);if(A.pol&&D.a.filter(v=>KNA[v.t].pol).length>=knyPolMax())return toast(`En fazla ${knyPolMax()} polis aracı tahsis edilir`);const c=M(A.c);if(c&&!canPay(c))return toast('Paran yetmiyor');if(c)pay(c);D.a.push({t:x,hp:A.hp,id:Date.now()+''+R(0,999)});log(`${A.ic} Konvoya ${A.n} eklendi${c?` (${fmt(c)})`:''}.`,'dim');return done()}
   if(op==='sat'){const i=D.a.findIndex(v=>v.id===x);if(i<0)return;const v=D.a[i],A=KNA[v.t];const p=A.pol?0:Math.round(knyVal(v)*.6);D.a.splice(i,1);S.money+=p;const k=knyKap();D.kor=Math.min(D.kor,k.kol);D.tim=Math.min(D.tim,k.tim);log(`${A.ic} ${A.n} konvoydan çıkarıldı${p?`; ${fmt(p)}'ye satıldı`:''}.`,'dim');return done()}
   if(op==='baskan'){if(!knyGr().includes('cb'))return;const H={motor:4,polis:4,zirhli:2,vip:3,suv:4,mini:1},eks=[];Object.entries(H).forEach(([t,n])=>{const var_=D.a.filter(v=>v.t===t).length;for(let i=var_;i<n;i++)eks.push(t)});const yer=knyMax()-D.a.length;const al=eks.slice(0,Math.max(0,yer)),c=al.reduce((t,k)=>t+M(KNA[k].c),0);if(!al.length)return toast('Konvoyun zaten tam');closeSheet();
@@ -11730,7 +11739,7 @@ PARENT.konvoy='varlik';
 
 
 
-function syRowH(){if(!SIYASET_ON||S.age<16)return'';const s=S.sy,e=syEngel('uye');let t,d;
+function syRowH(){if(!feat('siyaset')||S.age<16)return'';const s=S.sy,e=syEngel('uye');let t,d;
   if(s&&s.yasak){t='Siyaset';d='Sana kapalı · yeraltı geçmişi'}else if(s&&(s.p||s.gor)){t=s.p?`${SYPf(s.p).k} · ${syUnvan()}`:`${SYG[s.gor.t].n} (bağımsız)`;d=s.p?`Teşkilat %${Math.round(s.org)} · Halk %${Math.round(s.halk)}${s.aday?' · Adaysın':''}`:`Halk %${Math.round(s.halk)}`}
   else{t='Siyaset';d=e||'Bir partiye üye ol: gençlik kolları, il ve ilçe başkanlığı, meclis'}
   return '<div class="sec">Siyaset</div>'+row('data-go="siyaset"','🏛',t,d,'›',false)}
