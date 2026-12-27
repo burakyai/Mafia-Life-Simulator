@@ -14,14 +14,19 @@ on:
       surum:
         description: "Sürüm numarası (App Store'da görünen)"
         type: string
-        default: "1.0.2"
+        default: "1.0.5"
+      sunucu:
+        description: "Mac sunucusu (biri doluysa diğerini seç)"
+        type: choice
+        default: macos-26-intel
+        options: [macos-26-intel, macos-15-intel, macos-26, macos-15]
   push:
     branches: [main]
     paths: ["app/**", ".github/workflows/ios.yml"]
 
 jobs:
   ios:
-    runs-on: macos-15
+    runs-on: ${{ inputs.sunucu || 'macos-26-intel' }}
     timeout-minutes: 45
     env:
       HAS_KEYS: ${{ secrets.APPSTORE_API_KEY != '' && secrets.APPSTORE_KEY_ID != '' && secrets.APPSTORE_ISSUER_ID != '' && secrets.APPLE_TEAM_ID != '' }}
